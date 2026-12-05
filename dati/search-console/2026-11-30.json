@@ -1,0 +1,46 @@
+{
+  "data": "2026-11-30",
+  "siti": {
+    "https://arriva-to.it/": {
+      "dettaglio": [],
+      "pagine": []
+    },
+    "https://arrivato.flbanca.it/": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 18.0,
+          "query": "fermata 203"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 7,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 3.71
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 5,
+          "page": "https://arrivato.flbanca.it/come-arrivare/",
+          "posizione": 2.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 7,
+          "page": "https://arrivato.flbanca.it/come-arrivare/villaggio-di-natale.html",
+          "posizione": 5.43
+        }
+      ]
+    }
+  }
+}

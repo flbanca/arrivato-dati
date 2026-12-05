@@ -1,0 +1,28 @@
+{
+  "data": "2026-11-27",
+  "siti": {
+    "https://arriva-to.it/": {
+      "dettaglio": [],
+      "pagine": []
+    },
+    "https://arrivato.flbanca.it/": {
+      "dettaglio": [],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 1.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://arrivato.flbanca.it/come-arrivare/",
+          "posizione": 2.0
+        }
+      ]
+    }
+  }
+}

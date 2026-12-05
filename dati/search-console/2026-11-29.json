@@ -1,0 +1,56 @@
+{
+  "data": "2026-11-29",
+  "siti": {
+    "https://arriva-to.it/": {
+      "dettaglio": [],
+      "pagine": []
+    },
+    "https://arrivato.flbanca.it/": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 79.5,
+          "query": "a che ora arriva"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 25.0,
+          "query": "linea 30 gtt tempo reale"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 7,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 26.86
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://arrivato.flbanca.it/come-arrivare/",
+          "posizione": 2.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://arrivato.flbanca.it/come-arrivare/villaggio-di-natale.html",
+          "posizione": 3.0
+        }
+      ]
+    }
+  }
+}

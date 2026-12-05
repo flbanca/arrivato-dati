@@ -1,0 +1,35 @@
+{
+  "data": "2026-11-28",
+  "siti": {
+    "https://arriva-to.it/": {
+      "dettaglio": [],
+      "pagine": []
+    },
+    "https://arrivato.flbanca.it/": {
+      "dettaglio": [],
+      "pagine": [
+        {
+          "clic": 1,
+          "ctr": 0.5,
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/come-arrivare/",
+          "posizione": 2.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 1.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/come-arrivare/villaggio-di-natale.html",
+          "posizione": 3.0
+        }
+      ]
+    }
+  }
+}

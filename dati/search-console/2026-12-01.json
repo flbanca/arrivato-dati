@@ -1,0 +1,56 @@
+{
+  "data": "2026-12-01",
+  "siti": {
+    "https://arriva-to.it/": {
+      "dettaglio": [],
+      "pagine": []
+    },
+    "https://arrivato.flbanca.it/": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 8.0,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 8.0,
+          "query": "gtt arrivi in fermata in tempo reale"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 1,
+          "ctr": 0.1111,
+          "impressioni": 9,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 2.56
+        },
+        {
+          "clic": 1,
+          "ctr": 0.1667,
+          "impressioni": 6,
+          "page": "https://arrivato.flbanca.it/come-arrivare/",
+          "posizione": 2.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 6,
+          "page": "https://arrivato.flbanca.it/come-arrivare/villaggio-di-natale.html",
+          "posizione": 3.0
+        }
+      ]
+    }
+  }
+}
