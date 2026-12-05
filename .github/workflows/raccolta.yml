@@ -1,0 +1,79 @@
+name: Raccolta
+
+# Ogni mattina alle 7 di Torino scarica i numeri di Search Console, Instagram, Facebook e Cloudflare.
+# Due avvii (05 e 06 UTC) per coprire ora legale e solare e i ritardi del cron: il primo passo fa proseguire
+# solo dalle 7 in poi e solo se oggi la raccolta non c'è ancora.
+on:
+  schedule:
+    - cron: "0 5 * * *"
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      da:
+        description: "Prima data per lo storico (AAAA-MM-GG), facoltativa"
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: raccolta
+  cancel-in-progress: false
+
+jobs:
+  raccolta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20  # serve al passo successivo per vedere se la raccolta di oggi c'è già
+
+      - name: Solo dalle 7 di Torino e una volta al giorno
+        id: ora
+        run: |
+          oggi=$(TZ=Europe/Rome date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "$(TZ=Europe/Rome date +%H)" -lt 7 ] || git log --oneline -20 | grep -q "raccolta del $oggi"; then
+              echo "salta=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.ora.outputs.salta != 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Raccogli
+        if: steps.ora.outputs.salta != 'true'
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          META_INSIGHTS_TOKEN: ${{ secrets.META_INSIGHTS_TOKEN }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          DA: ${{ inputs.da }}
+        run: python -m raccolta ${DA:+--da "$DA"}
+
+      # Prima si salvano i dati, poi si segnala: un errore di gh non deve far perdere la raccolta del giorno.
+      - name: Salva
+        if: ${{ !cancelled() && steps.ora.outputs.salta != 'true' }}
+        run: |
+          git add dati
+          git diff --cached --quiet && exit 0
+          git config user.name "arrivato-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "dati: raccolta del $(TZ=Europe/Rome date +%F)"
+          for tentativo in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "Push non riuscito dopo 3 tentativi"
+          exit 1
+
+      - name: Segnala le fonti che non rispondono
+        if: ${{ !cancelled() && steps.ora.outputs.salta != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m raccolta.segnala dati/esito.json
