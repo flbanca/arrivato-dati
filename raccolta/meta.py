@@ -1,6 +1,7 @@
 # raccolta/meta.py
 # Instagram e Pagina Facebook: numeri per post (per 30 giorni dall'uscita) e totali del profilo.
 import datetime as dt
+import re
 import urllib.parse
 
 from .comune import ROMA, ErroreFonte, http_json, leggi_json, scrivi_json
@@ -19,10 +20,11 @@ def _get(percorso, token, http, **parametri):
     return http(f"{G}/{percorso}?{urllib.parse.urlencode({**parametri, 'access_token': token})}")
 
 
-def _tutte(percorso, token, http, **parametri):
+def _tutte(percorso, token, http, ferma=None, **parametri):
+    """Segue la paginazione; con `ferma(elemento)` si arresta alla pagina in cui l'ultimo elemento è fuori finestra."""
     r = _get(percorso, token, http, **parametri)
     dati = list(r.get("data", []))
-    while r.get("paging", {}).get("next"):
+    while r.get("paging", {}).get("next") and not (ferma and dati and ferma(dati[-1])):
         r = http(r["paging"]["next"])
         dati += r.get("data", [])
     return dati
@@ -42,13 +44,15 @@ def insights(percorso, metriche, token, http, **extra):
             r = _get(percorso, token, http, metric=",".join(metriche), **extra)
             return {m["name"]: _valore(m) for m in r.get("data", [])}, mancanti
         except ErroreFonte as e:
-            nomi = {x.strip(" ,.:\"'") for x in str(e).replace("[", " ").replace("]", " ").split()}
-            # la metrica rifiutata è quella chiesta che non compare nell'elenco dei valori ammessi del messaggio
-            if "must be one of" in str(e):
-                ammesse = str(e).split("must be one of", 1)[1]
-                tolta = next((m for m in metriche if m not in ammesse), None)
-            else:
-                tolta = next((m for m in metriche if m in nomi), None)
+            msg = str(e)
+            tolta = None
+            m = re.search(r"\bmetric(?:\[\d+\])?\s+must be one of", msg)
+            if m:
+                ammesse = {x.strip(" ,.:;\"'{}()[]") for x in re.split(r"[\s,]+", msg[m.end():])}
+                tolta = next((x for x in metriche if x not in ammesse), None)
+            elif "must be one of" not in msg:
+                nomi = {x.strip(" ,.:;\"'{}()[]") for x in re.split(r"[\s,]+", msg)}
+                tolta = next((x for x in metriche if x in nomi), None)
             if not tolta:
                 raise
             metriche.remove(tolta)
@@ -76,7 +80,8 @@ def _recente(ts, oggi, giorni_vita):
 
 def raccogli_instagram(ig, token, oggi, cartella, http=http_json, giorni_vita=30):
     coda = _coda(http, "ig")
-    media = _tutte(f"{ig}/media", token, http, fields="id,timestamp,media_product_type,permalink", limit=50)
+    vecchio = lambda m: not _recente(m["timestamp"], oggi, giorni_vita)  # noqa: E731
+    media = _tutte(f"{ig}/media", token, http, ferma=vecchio, fields="id,timestamp,media_product_type,permalink", limit=50)
     media += _tutte(f"{ig}/stories", token, http, fields="id,timestamp,media_product_type,permalink")
     scritti = []
     for m in media:
@@ -86,7 +91,10 @@ def raccogli_instagram(ig, token, oggi, cartella, http=http_json, giorni_vita=30
         percorso = f"{cartella}/{m['id']}.json"
         scheda = leggi_json(percorso) or {"media_id": m["id"], "coda": coda.get(m["id"]), "tipo": tipo,
                                           "pubblicato": m["timestamp"], "permalink": m.get("permalink"), "misure": {}}
-        valori, mancanti = insights(f"{m['id']}/insights", METRICHE.get(tipo, METRICHE["FEED"]), token, http)
+        try:
+            valori, mancanti = insights(f"{m['id']}/insights", METRICHE.get(tipo, METRICHE["FEED"]), token, http)
+        except ErroreFonte:
+            continue  # per esempio una storia scaduta tra l'elenco e la richiesta: si salta e si va avanti
         scheda["misure"][oggi.isoformat()] = valori
         if mancanti:
             scheda["non_disponibili"] = sorted(set(scheda.get("non_disponibili", [])) | set(mancanti))
@@ -110,7 +118,8 @@ def raccogli_facebook(pagina, token, oggi, cartella, http=http_json, giorni_vita
     coda = _coda(http, "fb")
     campi = "id,created_time,permalink_url,shares,comments.summary(true).limit(0),reactions.summary(true).limit(0)"
     scritti = []
-    for p in _tutte(f"{pagina}/posts", token_pagina, http, fields=campi, limit=50):
+    for p in _tutte(f"{pagina}/posts", token_pagina, http, ferma=lambda p: not _recente(p["created_time"], oggi, giorni_vita),
+                    fields=campi, limit=50):
         if not _recente(p["created_time"], oggi, giorni_vita):
             continue
         percorso = f"{cartella}/{p['id']}.json"

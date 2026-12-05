@@ -93,6 +93,55 @@ class Instagram(unittest.TestCase):
         self.assertEqual(valori, {"reach": 3})
         self.assertEqual(mancanti, ["saved"])
 
+    def test_insights_nome_contenuto_in_un_altro_va_tolto(self):
+        def http(url, **k):
+            q = parti(url)[1]
+            if "views" in q["metric"].split(","):
+                raise ErroreFonte('GET x: HTTP 400 {"error":{"message":"(#100) metric[1] must be one of the following values: reach, profile_views."}}')
+            return {"data": [{"name": m, "values": [{"value": 1}]} for m in q["metric"].split(",")]}
+
+        valori, mancanti = meta.insights("111/insights", ["reach", "views"], "T", http)
+        self.assertEqual(valori, {"reach": 1})
+        self.assertEqual(mancanti, ["views"])
+
+    def test_insights_errore_su_altro_parametro_si_propaga(self):
+        def http(url, **k):
+            raise ErroreFonte('GET x: HTTP 400 {"error":{"message":"(#100) period must be one of the following values: day, lifetime"}}')
+
+        with self.assertRaises(ErroreFonte):
+            meta.insights("IG/insights", ["reach", "views"], "T", http)
+
+    def test_storia_scaduta_non_ferma_la_raccolta(self):
+        base = FintaMeta()
+
+        def http(url, **k):
+            if url != meta.CODA and parti(url)[0] == "444/insights":
+                raise ErroreFonte('GET x: HTTP 400 {"error":{"message":"Unsupported get request. Object with ID 444 does not exist"}}')
+            return base(url, **k)
+
+        with tempfile.TemporaryDirectory() as d:
+            scritti = meta.raccogli_instagram("IG", "T", dt.date(2026, 12, 5), d, http)
+            self.assertEqual(sorted(scritti), ["111", "account"])
+            self.assertFalse(os.path.exists(os.path.join(d, "444.json")))
+
+    def test_paginazione_si_ferma_oltre_la_finestra(self):
+        base = FintaMeta()
+        richieste = []
+
+        def http(url, **k):
+            richieste.append(url)
+            if url == "PAGINA2":
+                raise AssertionError("seconda pagina richiesta")
+            if url != meta.CODA and parti(url)[0] == "IG/media":
+                r = base(url, **k)
+                r["paging"] = {"next": "PAGINA2"}
+                return r
+            return base(url, **k)
+
+        with tempfile.TemporaryDirectory() as d:
+            meta.raccogli_instagram("IG", "T", dt.date(2026, 12, 5), d, http)
+        self.assertNotIn("PAGINA2", richieste)
+
 
 class Facebook(unittest.TestCase):
     def test_post_della_pagina(self):
