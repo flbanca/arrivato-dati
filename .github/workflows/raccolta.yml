@@ -63,7 +63,7 @@ jobs:
       - name: Salva
         if: ${{ !cancelled() && steps.ora.outputs.salta != 'true' }}
         run: |
-          git add dati resoconti pubblico
+          git add dati resoconti pubblico docs
           git diff --cached --quiet && exit 0
           git config user.name "arrivato-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

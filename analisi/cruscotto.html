@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arrivaTO, i numeri</title>
+<meta name="description" content="Quante volte Google mostra arrivaTO, chi arriva sul sito e come vanno i post: i numeri veri, aggiornati ogni mattina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, da tabellone orari; i numeri contano, le parole spiegano.
+   IDEA: un tabellone delle partenze, ma per i numeri della settimana.
+   PICTURE: il grafico di Google giorno per giorno, grande, in alto.
+   COLOUR and TYPE: bianco, nero, rosso segnale per una sola cosa; Archivo larga per i numeri.
+   LAYOUT: margine sinistro rigido, riga spessa in alto, numeri grandi appesi a sinistra. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#dcdcdc,#2c2c2c);--acc:light-dark(#e4002b,#ff4d6a);--bar:light-dark(#0b0b0b,#e8e8e8);--soft:light-dark(#f3f3f3,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px);border-top:8px solid var(--ink)}
+h1{font:800 clamp(30px,5vw,48px)/1.05 Archivo,sans-serif;font-stretch:112%;margin:0 0 12px;text-wrap:balance}
+.lead{max-width:62ch;margin:0 0 28px;font-size:17px}
+.lead b{font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-top:2px solid var(--ink);margin-bottom:36px}
+.kpi{padding:14px 16px 16px 0;border-bottom:1px solid var(--line)}
+.kpi .n{font:800 clamp(34px,5vw,52px)/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.kpi .l{font-weight:600;margin-top:6px}
+.kpi .s{color:var(--mut);font-size:14px}
+h2{font:800 22px/1.2 Archivo,sans-serif;font-stretch:112%;margin:0 0 4px}
+.note{color:var(--mut);font-size:14px;margin:0 0 14px;max-width:70ch}
+section{margin-bottom:44px}
+.cols{display:flex;align-items:flex-end;gap:6px;height:240px;border-bottom:2px solid var(--ink);padding-top:22px}
+.col{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.col .b{width:100%;max-width:44px;background:var(--bar);border-radius:3px 3px 0 0}
+.col .b.c{background:var(--acc)}
+.col .v{font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:4px;white-space:nowrap}
+.col .v.empty{color:var(--mut)}
+.days{display:flex;gap:6px;margin-top:6px}
+.days span{flex:1 1 0;text-align:center;font-size:13px;color:var(--mut);white-space:nowrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--bar)}
+.legend i.c{background:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px}
+.hrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hrow .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow .name a{color:inherit}
+.hrow .track{background:var(--soft);height:14px;border-radius:2px}
+.hrow .fill{background:var(--bar);height:100%;border-radius:2px}
+.hrow .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hrow .sub{display:block;color:var(--mut);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+details{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+@media(max-width:600px){.cols{gap:3px;height:200px}.col .v{font-size:11px}.days span{font-size:11px}.days span.skip{visibility:hidden}.hrow{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.5em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>arrivaTO, i numeri</h1>
+<p class="lead" id="lead">Riepilogo dei dati raccolti finora.</p>
+
+<div class="kpis" id="kpis"></div>
+
+<section>
+<h2>Quante volte Google ha mostrato il sito, giorno per giorno</h2>
+<p class="note">Dominio nuovo e vecchio sommati. In rosso i giorni con almeno un clic, con il numero di clic sotto. I giorni di Google sono quelli del Pacifico; gli ultimi 2-3 arrivano in ritardo.</p>
+<div class="cols" id="gcols" role="img" aria-label="Impressioni su Google per giorno"></div>
+<div class="days" id="gdays"></div>
+<div class="legend"><span><i></i>impressioni</span><span><i class="c"></i>giorno con clic</span></div>
+</section>
+
+<div class="two">
+<section>
+<h2>Post Instagram per copertura</h2>
+<p class="note" id="postnote">Persone raggiunte da ogni post. I post più vecchi hanno avuto più tempo.</p>
+<div id="posts"></div>
+</section>
+<section>
+<h2>Da dove arrivano le visite al sito</h2>
+<p class="note">Dal 4 dicembre, da Cloudflare Web Analytics. «(diretto)»: link scritto a mano, app o segnalibro.</p>
+<div id="prov"></div>
+</section>
+</div>
+
+<section>
+<h2>Cosa cercano le persone quando Google ci mostra</h2>
+<p class="note">Le ricerche dal 22 novembre, dalla più vista. Google non mostra le ricerche fatte da pochissime persone.</p>
+<div class="scroll"><table><thead><tr><th>Ricerca</th><th>Pagina mostrata</th><th class="r">Impressioni</th><th class="r">Clic</th><th class="r">Posizione</th></tr></thead><tbody id="ric"></tbody></table></div>
+</section>
+
+<section>
+<h2>Pagine su Google, dal 22 novembre</h2>
+<p class="note">Posizione media: 1 è il primo risultato.</p>
+<div class="scroll"><table><thead><tr><th>Pagina</th><th class="r">Impressioni</th><th class="r">Clic</th><th class="r">Posizione</th></tr></thead><tbody id="pag"></tbody></table></div>
+</section>
+
+<details>
+<summary>Da dove vengono questi numeri</summary>
+<p>arrivaTO è un'app gratuita e non ufficiale per i mezzi GTT di Torino. Ogni mattina alle 7 il repository pubblico <a href="https://github.com/flbanca/arrivato-dati">arrivato-dati</a> raccoglie Search Console, Cloudflare Web Analytics (senza cookie), Instagram e la Pagina Facebook, e rigenera questa pagina (ultimo aggiornamento: <span id="agg"></span>). Ogni lunedì un resoconto legge i numeri e propone al massimo cinque correzioni, ognuna con l'effetto atteso e la data in cui verificarlo: il metodo è in <a href="https://github.com/flbanca/arrivato-dati/blob/main/metodo.md">metodo.md</a>.</p>
+<p>Visite al sito e account Instagram si misurano dal 4 dicembre. Le percentuali di crescita compaiono solo quando entrambe le settimane hanno almeno 5 giorni di dati. Sono tutti numeri aggregati: nessun dato su singole persone.</p>
+</details>
+</div>
+<script>
+{
+/*DATI*/
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = (v) => v == null || v === "" ? "n.d." : Number(v).toLocaleString("it-IT");
+const gm = (s) => { const [y, m, d] = s.split("-").map(Number); return d + "/" + m; };
+const val = (v) => v === "" || v == null ? null : +v;
+
+const G = D.giorni.map((r) => ({ d: r.data, i: val(r.google_impressioni), c: val(r.google_clic) }));
+const conDati = G.filter((r) => r.i != null);
+const ult = G.findIndex((r) => r.d === conDati[conDati.length - 1].d);
+const ora = G.slice(Math.max(0, ult - 6), ult + 1), prima = G.slice(Math.max(0, ult - 13), Math.max(0, ult - 6));
+const somma = (rr, k) => rr.reduce((s, r) => s + (r[k] || 0), 0);
+const gPrima = prima.filter((r) => r.i != null).length;
+const imp7 = somma(ora, "i"), clic7 = somma(ora, "c"), impP = somma(prima, "i");
+const confronto = gPrima >= 5 && impP ? `${imp7 >= impP ? "+" : ""}${Math.round((imp7 - impP) / impP * 100)}% rispetto ai 7 giorni prima` : `nessun confronto: prima ci sono dati per ${gPrima} ${gPrima === 1 ? "giorno" : "giorni"}`;
+
+const sito = D.giorni.filter((r) => r.sito_visite !== "");
+const vis = sito.reduce((s, r) => s + +r.sito_visite, 0), pv = sito.reduce((s, r) => s + +r.sito_pagine_viste, 0);
+const ig = D.giorni.filter((r) => r.ig_follower !== "");
+const igu = ig[ig.length - 1];
+
+document.querySelector("h1").textContent = `Google ci ha mostrato ${nf(imp7)} volte negli ultimi 7 giorni con dati`;
+document.getElementById("lead").innerHTML = `Dal ${esc(gm(ora[0].d))} al ${esc(gm(ora[ora.length - 1].d))}: <b>${esc(nf(imp7))}</b> impressioni e <b>${esc(nf(clic7))}</b> clic, ${esc(confronto)}. Numeri ancora piccoli: bastano pochi giorni per cambiarli molto.`;
+
+const kpi = (n, l, s) => `<div class="kpi"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`;
+document.getElementById("kpis").innerHTML = [
+  kpi(nf(imp7), "impressioni su Google", `${gm(ora[0].d)}–${gm(ora[ora.length - 1].d)} · ${confronto}`),
+  kpi(nf(clic7), "clic da Google", `stessi giorni · ${nf(somma(prima, "c"))} nei 7 giorni prima`),
+  kpi(nf(vis), "visite al sito", sito.length ? `${nf(pv)} pagine viste · dal ${gm(sito[0].data)}, ${sito.length} ${sito.length === 1 ? "giorno" : "giorni"}` : "nessun giorno ancora"),
+  kpi(igu ? nf(igu.ig_follower) : "n.d.", "follower su Instagram", igu ? `al ${gm(igu.data)} · ${nf(igu.ig_visite_profilo)} visite al profilo, ${nf(igu.ig_tocchi_link)} tocchi sul link` : ""),
+].join("");
+
+const maxI = Math.max(1, ...G.map((r) => r.i || 0));
+document.getElementById("gcols").innerHTML = G.map((r) => r.i == null
+  ? `<div class="col" title="${esc(gm(r.d))}: nessun dato"><div class="v empty">·</div></div>`
+  : `<div class="col" title="${esc(gm(r.d))}: ${esc(nf(r.i))} impressioni, ${esc(nf(r.c))} clic"><div class="v">${esc(nf(r.i))}</div><div class="b${r.c ? " c" : ""}" style="height:${(r.i / maxI * 100).toFixed(1)}%"></div></div>`).join("");
+document.getElementById("gdays").innerHTML = G.map((r, i) => `<span class="${i % 2 ? "skip" : ""}">${esc(gm(r.d))}${r.c ? "<br>" + esc(nf(r.c)) + " clic" : ""}</span>`).join("");
+
+const righe = (el, rows, nome, v, sub) => {
+  const m = Math.max(1, ...rows.map(v));
+  document.getElementById(el).innerHTML = rows.map((r) => `<div class="hrow"><div class="name">${nome(r)}${sub ? `<span class="sub">${esc(sub(r))}</span>` : ""}</div><div class="track"><div class="fill" style="width:${(v(r) / m * 100).toFixed(1)}%"></div></div><div class="num">${esc(nf(v(r)))}</div></div>`).join("");
+};
+const P = D.post.map((r) => ({ ...r, cop: +r.copertura || 0 })).sort((a, b) => b.cop - a.cop).slice(0, 12);
+const link = (r) => /^https:\/\//.test(r.link) ? `<a href="${esc(r.link)}">${esc(r.post)}</a>` : esc(r.post);
+righe("posts", P, link, (r) => r.cop, (r) => `${gm(r.pubblicato)} · ${r.tipo} · ${nf(r.visualizzazioni)} visualizzazioni, ${nf(r.salvati)} salvati, ${nf(r.condivisioni)} condivisioni`);
+const misura = D.post.map((r) => r.misurato_il).sort().pop() || D.aggiornato;
+document.getElementById("postnote").textContent = `Persone raggiunte da ogni post fino al ${gm(misura)}. I post più vecchi hanno avuto più tempo. I primi 12 su ${D.post.length}.`;
+righe("prov", D.prov.map((r) => ({ ...r, v: +r.visite })).sort((a, b) => b.v - a.v), (r) => esc(r.provenienza), (r) => r.v);
+
+document.getElementById("pag").innerHTML = D.pag.map((r) => `<tr><td>${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(String(r.posizione_media).replace(".", ","))}</td></tr>`).join("");
+document.getElementById("ric").innerHTML = D.ricerche.map((r) => `<tr><td>${esc(r.ricerca)}</td><td>${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(String(r.posizione_media).replace(".", ","))}</td></tr>`).join("");
+document.getElementById("agg").textContent = gm(D.aggiornato);
+}
+</script>
+</body>
+</html>

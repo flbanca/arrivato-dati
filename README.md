@@ -1,6 +1,22 @@
 # arrivato-dati
 
-Repository privato di arrivaTO per la raccolta dei numeri di sito e social (Search Console, Instagram, Facebook, Cloudflare). Ogni giorno raccoglie dati che restano privati e non vengono mai pubblicati grezzi: solo ciò che sta nella cartella `pubblico/` può essere mostrato, come vetrina. Come si accede alle fonti è descritto in `docs/accessi.md`; le decisioni di progetto sono nella specifica `docs/superpowers/specs/2026-12-05-pipeline-dati-contenuti-design.md` del repository `flbanca/arrivato`.
+I numeri veri di [arrivaTO](https://arriva-to.it), un'app gratuita e non ufficiale per i mezzi GTT di Torino, e il modo in cui li usiamo per decidere.
+
+**La pagina con i grafici:** https://flbanca.github.io/arrivato-dati/. Si aggiorna ogni mattina.
+
+## Perché è aperto
+
+È una case history. Mostra come un progetto piccolo misura quello che fa: quante volte Google lo mostra e per quali ricerche, chi arriva sul sito, come vanno i post. Mostra anche come corregge il tiro dai dati invece che a gusto. Dati, codice e resoconti sono tutti qui, compresi gli errori.
+
+Sono tutti numeri aggregati, nessun dato su singole persone. Le ricerche sono quelle che Search Console mostra a chi gestisce il sito: Google ha già tolto quelle fatte da pochissime persone. Le visite al sito vengono da Cloudflare Web Analytics, che non usa cookie.
+
+## Come funziona
+
+1. **Ogni mattina alle 7** il workflow `Raccolta` scarica Search Console, Cloudflare Web Analytics, Instagram e la Pagina Facebook (cartella `raccolta/`, Python con la sola libreria standard). Poi salva i file in `dati/` e rigenera la pagina in `docs/`. Se una fonte non risponde, apre una issue.
+2. **Ogni lunedì** un resoconto legge i numeri della settimana, segue `metodo.md` e propone al massimo 5 azioni. Ognuna ha la prova, l'effetto atteso e la data in cui verificarlo. Le azioni vivono in `azioni.json`, e quelle che non hanno funzionato si dicono.
+3. **Niente va online da solo:** ogni modifica al sito o ai social è una pull request che la owner approva.
+
+Come si accede alle fonti è descritto in `docs/accessi.md`. Le decisioni di progetto sono nella specifica `docs/superpowers/specs/2026-12-05-pipeline-dati-contenuti-design.md` del repository `flbanca/arrivato`.
 
 ## Giorni e storico
 
@@ -12,7 +28,8 @@ Repository privato di arrivaTO per la raccolta dei numeri di sito e social (Sear
 Ogni mattina, dopo la raccolta, `python -m analisi` scrive i numeri dell'ultima settimana completa (lunedì-domenica, giorni di Torino):
 
 - `resoconti/AAAA-Sxx-numeri.md`: solo numeri, sempre uguali a parità di dati. Google usa la finestra da sabato a venerdì, perché Search Console arriva con 2-3 giorni di ritardo;
-- `pubblico/settimane.csv`: una riga per settimana con i totali, senza il testo delle ricerche. È la base per una vetrina pubblica.
+- `pubblico/settimane.csv`: una riga per settimana con i totali, comoda per i grafici di lungo periodo;
+- `docs/index.html`: la pagina con i grafici, servita da GitHub Pages.
 
 Come leggerli:
 
