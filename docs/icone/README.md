@@ -1,0 +1,1 @@
+Icone del selettore del tema (brightness_auto, light_mode, dark_mode): Material Symbols Rounded, pacchetto npm @material-symbols/svg-400 versione 0.49.0, lo stesso pack del sito arriva-to.it. Licenza Apache 2.0 (LICENSE.txt). Sono incluse in linea nella pagina: nessuna richiesta a Google.
