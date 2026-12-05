@@ -57,4 +57,7 @@ class Cruscotto(unittest.TestCase):
         out = f"{self.r}/i.html"
         cruscotto.scrivi(f"{self.r}/dati", out, dt.date(2026, 12, 5))
         with open(out, encoding="utf-8") as f:
-            self.assertEqual(f.read().count("</script>"), 1)
+            html = f.read()
+        # Il testo raccolto non aggiunge chiusure: tante chiusure quante aperture del modello.
+        self.assertEqual(html.count("</script>"), html.count("<script>"))
+        self.assertIn("<\\/script><b>", html)

@@ -6,6 +6,7 @@
 <title>arrivaTO, i numeri</title>
 <meta name="description" content="Quante volte Google mostra arrivaTO, chi arriva sul sito e come vanno i post: i numeri veri, aggiornati ogni mattina.">
 <link rel="icon" href="icona.png">
+<script>try{const t=localStorage.getItem("tema");if(t==="chiaro"||t==="scuro")document.documentElement.dataset.tema=t}catch(e){}</script>
 <style>
 /* Stessi token dell'app e del sito (docs/design/README.md nel repo flbanca/arrivato). */
 @font-face{font-family:"Manrope";src:url("fonts/manrope-500.woff2") format("woff2");font-weight:500;font-display:swap}
@@ -23,7 +24,17 @@
   --glass:rgba(255,255,255,.72);--rim:rgba(255,255,255,.95);--hair:rgba(0,0,0,.09);
   --shadow:0 10px 30px rgba(16,32,64,.10);
 }
-@media (prefers-color-scheme:dark){:root{
+/* Tema: automatico (segue il sistema), chiaro o scuro, scelto dal selettore in alto. */
+:root[data-tema=scuro]{color-scheme:dark;
+  --ink:#F5F5F7;--ink-soft:#D1D1D6;--ink-mute:#A1A1AA;
+  --on-bd-mute:#C4CCDF;--on-bd-accent:#A8C8FF;
+  --accent-text:#7AAAFF;--tint:#14284F;--good:#4ADE80;
+  --bd-top:#0A1224;--bd-bottom:#101C38;--blob-blue:#2048A8;--blob-lilac:#4A33A0;--blob-sky:#174F80;
+  --glass:rgba(28,32,44,.62);--rim:rgba(255,255,255,.10);--hair:rgba(255,255,255,.10);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+:root[data-tema=chiaro]{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-tema=chiaro]){color-scheme:dark;
   --ink:#F5F5F7;--ink-soft:#D1D1D6;--ink-mute:#A1A1AA;
   --on-bd-mute:#C4CCDF;--on-bd-accent:#A8C8FF;
   --accent-text:#7AAAFF;--tint:#14284F;--good:#4ADE80;
@@ -31,7 +42,8 @@
   --glass:rgba(28,32,44,.62);--rim:rgba(255,255,255,.10);--hair:rgba(255,255,255,.10);
   --shadow:0 10px 30px rgba(0,0,0,.35);
 }}
-@media (prefers-contrast:more){:root{--glass:light-dark(#fff,#1c202c);--rim:var(--ink-mute)}}
+@media (prefers-contrast:more){:root{--glass:#fff;--rim:var(--ink-mute)}:root[data-tema=scuro]{--glass:#1c202c}}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){:root:not([data-tema=chiaro]){--glass:#1c202c}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;color-scheme:light dark}
 body{margin:0;min-height:100vh;font:500 17px/1.55 "Manrope","Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
@@ -50,6 +62,16 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-
 nav .links{display:flex;gap:18px;font-size:15px}
 nav .links a{color:var(--on-bd-mute);text-decoration:none}
 nav .links a:hover{color:var(--on-bd-accent)}
+.tema{display:inline-flex;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--shadow)}
+.tema button{font:600 14px/1 "Manrope",sans-serif;color:var(--on-bd-mute);background:none;border:0;border-radius:999px;padding:9px 14px;min-height:36px;cursor:pointer}
+.tema button[aria-pressed=true]{background:linear-gradient(180deg,var(--tile-a),var(--tile-b));color:#fff}
+.tema button:focus-visible,th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.destra{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+th button::after{content:"";width:0;height:0;border:4px solid transparent;opacity:.35;border-top-color:currentColor;margin-top:4px}
+th[aria-sort=ascending] button::after{opacity:1;border-top-color:transparent;border-bottom-color:currentColor;margin-top:-4px}
+th[aria-sort=descending] button::after{opacity:1}
+th[aria-sort] {color:var(--accent-text)}
 .kicker{font:800 14px/1 "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--on-bd-accent);margin:0 0 12px}
 h1{font:700 clamp(30px,4.6vw,46px)/1.1 "Sora","Manrope",sans-serif;letter-spacing:-.03em;margin:0 0 14px;max-width:22ch;text-wrap:balance}
 .lede{font-size:19px;color:var(--on-bd-mute);margin:0 0 28px;max-width:60ch}
@@ -100,7 +122,8 @@ footer a{color:var(--on-bd-accent)}
 <div class="wrap">
 <nav>
   <a class="brand" href="https://arriva-to.it/"><img src="icona.png" alt="" width="40" height="40">arrivaTO <span>i numeri</span></a>
-  <div class="links"><a href="https://github.com/flbanca/arrivato-dati">Dati e codice</a><a href="https://github.com/flbanca/arrivato-dati/blob/main/metodo.md">Metodo</a></div>
+  <div class="destra"><div class="links"><a href="https://github.com/flbanca/arrivato-dati">Dati e codice</a><a href="https://github.com/flbanca/arrivato-dati/blob/main/metodo.md">Metodo</a></div>
+  <div class="tema" role="group" aria-label="Tema"><button type="button" data-t="auto">Automatico</button><button type="button" data-t="chiaro">Chiaro</button><button type="button" data-t="scuro">Scuro</button></div></div>
 </nav>
 
 <p class="kicker">Ultimi 7 giorni con dati</p>
@@ -131,14 +154,14 @@ footer a{color:var(--on-bd-accent)}
 
 <section class="card">
 <h2>Cosa cercano le persone quando Google ci mostra</h2>
-<p class="note">Le ricerche dal 22 novembre, dalla più vista. Google non mostra le ricerche fatte da pochissime persone. Posizione media: 1 è il primo risultato.</p>
-<div class="scroll"><table><thead><tr><th>Ricerca</th><th class="p">Pagina mostrata</th><th class="r">Impressioni</th><th class="r">Clic</th><th class="r">Posizione</th></tr></thead><tbody id="ric"></tbody></table></div>
+<p class="note">Le ricerche dal 22 novembre, dalla più vista. Google non mostra le ricerche fatte da pochissime persone. Posizione media: 1 è il primo risultato. Clicca su un'intestazione per ordinare.</p>
+<div class="scroll"><table><thead><tr><th data-k="ricerca">Ricerca</th><th class="p" data-k="pagina">Pagina mostrata</th><th class="r" data-k="impressioni" data-n>Impressioni</th><th class="r" data-k="clic" data-n>Clic</th><th class="r" data-k="posizione_media" data-n>Posizione</th></tr></thead><tbody id="ric"></tbody></table></div>
 </section>
 
 <section class="card">
 <h2>Pagine su Google, dal 22 novembre</h2>
-<p class="note">Posizione media: 1 è il primo risultato.</p>
-<div class="scroll"><table><thead><tr><th>Pagina</th><th class="r">Impressioni</th><th class="r">Clic</th><th class="r">Posizione</th></tr></thead><tbody id="pag"></tbody></table></div>
+<p class="note">Posizione media: 1 è il primo risultato. Clicca su un'intestazione per ordinare.</p>
+<div class="scroll"><table><thead><tr><th data-k="pagina">Pagina</th><th class="r" data-k="impressioni" data-n>Impressioni</th><th class="r" data-k="clic" data-n>Clic</th><th class="r" data-k="posizione_media" data-n>Posizione</th></tr></thead><tbody id="pag"></tbody></table></div>
 </section>
 
 <footer>
@@ -198,8 +221,47 @@ const misura = D.post.map((r) => r.misurato_il).sort().pop() || D.aggiornato;
 document.getElementById("postnote").textContent = `Persone raggiunte da ogni post fino al ${gm(misura)}. I post più vecchi hanno avuto più tempo. I primi ${P.length} su ${D.post.length}.`;
 righe("prov", D.prov.map((r) => ({ ...r, v: +r.visite })).sort((a, b) => b.v - a.v), (r) => esc(r.provenienza), (r) => r.v);
 
-document.getElementById("ric").innerHTML = D.ricerche.map((r) => `<tr><td>${esc(r.ricerca)}</td><td class="p">${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(pos(r.posizione_media))}</td></tr>`).join("");
-document.getElementById("pag").innerHTML = D.pag.map((r) => `<tr><td>${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(pos(r.posizione_media))}</td></tr>`).join("");
+// Tabelle ordinabili: clic sull'intestazione; un secondo clic inverte. I valori mancanti vanno sempre in fondo.
+const tabella = (id, rows, riga) => {
+  const tb = document.getElementById(id), ths = [...tb.closest("table").querySelectorAll("th[data-k]")];
+  let k = null, su = false;
+  const disegna = () => {
+    const out = [...rows];
+    if (k) {
+      const num = ths.find((th) => th.dataset.k === k).hasAttribute("data-n");
+      out.sort((a, b) => {
+        const x = a[k], y = b[k];
+        if (x == null || x === "") return 1;
+        if (y == null || y === "") return -1;
+        const c = num ? x - y : String(x).localeCompare(String(y), "it");
+        return su ? c : -c;
+      });
+    }
+    tb.innerHTML = out.map(riga).join("");
+    ths.forEach((th) => th.dataset.k === k ? th.setAttribute("aria-sort", su ? "ascending" : "descending") : th.removeAttribute("aria-sort"));
+  };
+  ths.forEach((th) => {
+    th.innerHTML = `<button type="button">${th.innerHTML}</button>`;
+    th.querySelector("button").addEventListener("click", () => {
+      // Testo e posizione partono dal basso verso l'alto (A-Z, 1 = primo); i conteggi dal più grande.
+      const primo = !th.hasAttribute("data-n") || th.dataset.k === "posizione_media";
+      if (k === th.dataset.k) su = !su; else { k = th.dataset.k; su = primo; }
+      disegna();
+    });
+  });
+  disegna();
+};
+tabella("ric", D.ricerche, (r) => `<tr><td>${esc(r.ricerca)}</td><td class="p">${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(pos(r.posizione_media))}</td></tr>`);
+tabella("pag", D.pag, (r) => `<tr><td>${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(pos(r.posizione_media))}</td></tr>`);
+
+const radice = document.documentElement, bottoni = [...document.querySelectorAll(".tema button")];
+const segna = () => bottoni.forEach((b) => b.setAttribute("aria-pressed", String((radice.dataset.tema || "auto") === b.dataset.t)));
+bottoni.forEach((b) => b.addEventListener("click", () => {
+  if (b.dataset.t === "auto") delete radice.dataset.tema; else radice.dataset.tema = b.dataset.t;
+  try { localStorage.setItem("tema", b.dataset.t); } catch (e) {}
+  segna();
+}));
+segna();
 document.getElementById("agg").textContent = gm(D.aggiornato);
 }
 </script>
