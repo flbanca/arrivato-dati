@@ -55,18 +55,25 @@ jobs:
           DA: ${{ inputs.da }}
         run: python -m raccolta ${DA:+--da "$DA"}
 
-      - name: Segnala le fonti che non rispondono
-        if: steps.ora.outputs.salta != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python -m raccolta.segnala dati/esito.json
-
+      # Prima si salvano i dati, poi si segnala: un errore di gh non deve far perdere la raccolta del giorno.
       - name: Salva
-        if: steps.ora.outputs.salta != 'true'
+        if: ${{ !cancelled() && steps.ora.outputs.salta != 'true' }}
         run: |
           git add dati
           git diff --cached --quiet && exit 0
           git config user.name "arrivato-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "dati: raccolta del $(TZ=Europe/Rome date +%F)"
-          git push
+          for tentativo in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "Push non riuscito dopo 3 tentativi"
+          exit 1
+
+      - name: Segnala le fonti che non rispondono
+        if: ${{ !cancelled() && steps.ora.outputs.salta != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m raccolta.segnala dati/esito.json
