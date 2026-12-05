@@ -33,7 +33,10 @@ def main(argv=None, http=http_json, oggi=None):
     a = ap.parse_args(argv)
     sett = a.settimana or settimana_di_default(oggi or oggi_roma())
     try:
-        coda = http(CODA).get("posts", [])
+        risposta = http(CODA)
+        if not isinstance(risposta, dict) or not isinstance(risposta.get("posts"), list):
+            raise ValueError("la risposta non è un oggetto con la lista «posts»")
+        coda = risposta["posts"]
     except (ErroreFonte, OSError, ValueError) as e:
         print(f"coda dei post: {e}", file=sys.stderr)
         coda = None
