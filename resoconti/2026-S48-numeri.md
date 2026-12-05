@@ -33,7 +33,7 @@ Giorni con dati dell'account: 0 su 7 (settimana prima: 0 su 7).
 | Copertura (somma dei giorni) | n.d. | n.d. | n.d. (dati per 0 giorni) |
 | Visite al profilo | n.d. | n.d. | n.d. (dati per 0 giorni) |
 | Tocchi sul link | n.d. | n.d. | n.d. (dati per 0 giorni) |
-| Follower a fine settimana | n.d. | n.d. |  |
+| Follower a fine settimana (contati alle 7 del giorno dopo) | n.d. | n.d. |  |
 
 ### Post della settimana
 
@@ -47,13 +47,13 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 26/11 | REELS | 2026-11-25-reel-vicino | 9 | 22 (mediana 55) | 29 | 0 | 0 |
 | 27/11 | FEED | 2026-11-24-scendi-qui | 8 | 18 (mediana 29,5) | 32 | 0 | 0 |
 | 27/11 | FEED | 2026-11-26-nuovo-in-citta | 8 | 21 (mediana 29,5) | 40 | 0 | 0 |
-| 28/11 | FEED | 2026-11-28-maratona | 7 | 18 (mediana 29,5) | 29 | 0 | 0 |
-| 28/11 | FEED | 2026-11-21-stelle | 7 | 143 (mediana 29,5) | 179 | 0 | 1 |
+| 28/11 | FEED | 2026-11-28-maratona | 7 | 19 (mediana 29,5) | 31 | 0 | 0 |
+| 28/11 | FEED | 2026-11-21-stelle | 7 | 144 (mediana 29,5) | 181 | 0 | 1 |
 | 29/11 | FEED | 2026-11-29-panettoni | 6 | 16 (provvisorio) | 27 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
-Misura a 7 giorni dalla pubblicazione. Mediana: stessi tipi di post degli ultimi 28 giorni, solo misure ad almeno 7 giorni.
+Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione. Mediana: stessi tipi di post degli ultimi 28 giorni, solo misure ad almeno 7 giorni.
 
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|

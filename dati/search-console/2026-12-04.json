@@ -25,9 +25,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 1,
+          "impressioni": 4,
           "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
-          "posizione": 5.0
+          "posizione": 8.0
         },
         {
           "clic": 0,
@@ -46,9 +46,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 5,
+          "impressioni": 7,
           "page": "https://arriva-to.it/eventi/villaggio-di-natale-2026.html",
-          "posizione": 2.0
+          "posizione": 3.71
         }
       ]
     },
@@ -128,6 +128,16 @@
           "clic": 0,
           "country": "ita",
           "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 6.0,
+          "query": "gtt orari arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
           "device": "DESKTOP",
           "impressioni": 1,
           "page": "https://arrivato.flbanca.it/",
@@ -148,10 +158,10 @@
       "pagine": [
         {
           "clic": 1,
-          "ctr": 0.0244,
-          "impressioni": 41,
+          "ctr": 0.0227,
+          "impressioni": 44,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 7.88
+          "posizione": 7.77
         },
         {
           "clic": 0,
@@ -170,9 +180,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 3,
+          "impressioni": 6,
           "page": "https://arrivato.flbanca.it/come-arrivare/villaggio-di-natale.html",
-          "posizione": 4.0
+          "posizione": 6.0
         }
       ]
     }
