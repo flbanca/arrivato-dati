@@ -18,8 +18,8 @@ def riga(radice, data):
     r = {c: "" for c in CAMPI}
     r["data"] = data
     sc = leggi_json(f"{radice}/search-console/{data}.json")
-    if sc:
-        pagine = [x for s in sc["siti"].values() for x in s["pagine"]]
+    pagine = [x for s in sc["siti"].values() for x in s["pagine"]] if sc else []
+    if pagine:  # file senza righe = Google non ha ancora dati per quel giorno, non zero
         r["google_impressioni"] = sum(x["impressioni"] for x in pagine)
         r["google_clic"] = sum(x["clic"] for x in pagine)
     ig = leggi_json(f"{radice}/instagram/account/{data}.json")

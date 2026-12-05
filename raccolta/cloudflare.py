@@ -1,5 +1,7 @@
-# Cloudflare Web Analytics (senza cookie): visite per pagina, provenienza, dispositivo e paese, per giorno.
-from .comune import ErroreFonte, http_json, scrivi_json
+# Cloudflare Web Analytics (senza cookie): visite per pagina, provenienza, dispositivo e paese, per giorno di Torino.
+import datetime as dt
+
+from .comune import ROMA, ErroreFonte, http_json, scrivi_json
 
 API = "https://api.cloudflare.com/client/v4"
 HOST = "arriva-to.it"
@@ -26,10 +28,17 @@ def site_tag(account, token, http=http_json):
     raise ErroreFonte(f"Cloudflare: nessun sito Web Analytics per {HOST}")
 
 
+def limiti(giorno):
+    """Mezzanotte di Torino di `giorno` e del giorno dopo, in UTC (la dimensione `date` di Cloudflare è in UTC)."""
+    def utc(d):
+        return dt.datetime.combine(d, dt.time(), ROMA).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return utc(giorno), utc(giorno + dt.timedelta(days=1))
+
+
 def visite(account, tag, giorno, token, http=http_json):
-    g = giorno.isoformat()
+    da, a = limiti(giorno)
     r = http(f"{API}/graphql", metodo="POST", intestazioni=_auth(token), dati={
-        "query": QUERY, "variables": {"account": account, "filtro": {"siteTag": tag, "date_geq": g, "date_leq": g}}})
+        "query": QUERY, "variables": {"account": account, "filtro": {"siteTag": tag, "datetime_geq": da, "datetime_lt": a}}})
     if r.get("errors"):
         raise ErroreFonte("Cloudflare: " + "; ".join(e.get("message", "") for e in r["errors"]))
     gruppi = r["data"]["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"]

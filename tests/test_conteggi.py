@@ -21,3 +21,13 @@ class Conteggi(unittest.TestCase):
             self.assertEqual(righe[1], "2026-12-03,60,3,,,,,,")
             self.assertEqual(righe[2], "2026-12-04,,,300,12,3,120,12,15")
             self.assertFalse(conteggi.scrivi(r))
+
+    def test_search_console_senza_righe_non_e_zero(self):
+        with tempfile.TemporaryDirectory() as r:
+            scrivi_json(f"{r}/search-console/2026-12-04.json", {"data": "2026-12-04", "siti": {
+                "https://arriva-to.it/": {"pagine": [], "dettaglio": []}}})
+            scrivi_json(f"{r}/cloudflare/2026-12-04.json", {"data": "2026-12-04", "righe": [{"visite": 9, "pagine_viste": 12}]})
+            conteggi.scrivi(r)
+            with open(os.path.join(r, "conteggi.csv")) as f:
+                righe = f.read().splitlines()
+            self.assertEqual(righe[1], "2026-12-04,,,,,,,9,12")

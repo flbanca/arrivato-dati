@@ -9,14 +9,19 @@ def titolo(fonte):
     return f"raccolta: {fonte} non risponde"
 
 
+def riquadro(testo):
+    # Recinto a tilde: i backtick nel messaggio non rompono la formattazione.
+    return "~~~~\n" + testo.replace("~~~~", "~ ~ ~ ~") + "\n~~~~"
+
+
 def azioni(esito, aperte):
     out = []
     for fonte, testo in esito.items():
         if testo.startswith("errore"):
             if fonte in aperte:
-                out.append(("commenta", aperte[fonte], f"Ancora in errore:\n\n```\n{testo}\n```"))
+                out.append(("commenta", aperte[fonte], "Ancora in errore:\n\n" + riquadro(testo)))
             else:
-                out.append(("apri", fonte, f"La raccolta da {fonte} non è riuscita:\n\n```\n{testo}\n```"))
+                out.append(("apri", fonte, f"La raccolta da {fonte} non è riuscita:\n\n" + riquadro(testo)))
         elif testo.startswith("ok") and fonte in aperte:
             out.append(("chiudi", aperte[fonte], f"Di nuovo a posto: {testo}"))
     return out

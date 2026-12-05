@@ -36,7 +36,12 @@ class Cloudflare(unittest.TestCase):
         self.assertEqual(righe[0], {"percorso": "/come-arrivare/", "provenienza": "l.instagram.com", "dispositivo": "mobile", "paese": "IT", "pagine_viste": 12, "visite": 9})
         variabili = visto[-1][1]["variables"]
         self.assertEqual(variabili["account"], "ACC")
-        self.assertEqual(variabili["filtro"], {"siteTag": "TAG", "date_geq": "2026-12-04", "date_leq": "2026-12-04"})
+        self.assertEqual(variabili["filtro"], {"siteTag": "TAG", "datetime_geq": "2026-12-03T23:00:00Z", "datetime_lt": "2026-12-04T23:00:00Z"})
+
+    def test_limiti_del_giorno_di_torino(self):
+        self.assertEqual(cf.limiti(dt.date(2026, 12, 5)), ("2026-12-04T23:00:00Z", "2026-12-05T23:00:00Z"))  # ora solare
+        self.assertEqual(cf.limiti(dt.date(2026, 7, 1)), ("2026-06-30T22:00:00Z", "2026-07-01T22:00:00Z"))  # ora legale
+        self.assertEqual(cf.limiti(dt.date(2026, 3, 29)), ("2026-03-28T23:00:00Z", "2026-03-29T22:00:00Z"))  # giorno di 23 ore
 
     def test_errore_graphql(self):
         http, _ = finta(errori="unknown field")
