@@ -30,7 +30,7 @@ Serve il segreto `META_INSIGHTS_TOKEN`.
 Servono i segreti `CF_API_TOKEN` e `CF_ACCOUNT_ID`.
 
 1. Vai su dash.cloudflare.com → My Profile → API Tokens → Create Token → Custom token.
-2. Permesso: «Account · Account Analytics · Read». Risorse: solo il tuo account.
+2. Permessi, tutti e due in sola lettura: «Account · Account Analytics · Read» (i numeri delle visite) e «Account · Account Settings · Read» (serve per trovare il sito di Web Analytics). Risorse: solo il tuo account.
 3. Crea il token, copialo e incollalo nel segreto `CF_API_TOKEN` (vedi sezione 4).
 4. Ora serve l'Account ID, per il segreto `CF_ACCOUNT_ID`:
    1. Apri dash.cloudflare.com e scegli il tuo account.
