@@ -1,0 +1,9 @@
+{
+  "impressioni_min_28g": 100,
+  "ctr_basso": 0.02,
+  "posizione_da": 8,
+  "posizione_a": 20,
+  "query_min_28g": 20,
+  "post_finestra_giorni": 28,
+  "post_eta_giorni": 7
+}
