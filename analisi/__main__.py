@@ -46,7 +46,7 @@ def main(argv=None, http=http_json, oggi=None):
     md, riga = resoconto.numeri(sett, os.path.join(a.radice, "dati"), coda, azioni, soglie)
     cambiato = _scrivi_se_cambia(os.path.join(a.radice, "resoconti", f"{sett}-numeri.md"), md)
     pubblico = resoconto.aggiorna_pubblico(os.path.join(a.radice, "pubblico", "settimane.csv"), riga)
-    pagina = cruscotto.scrivi(os.path.join(a.radice, "dati"), os.path.join(a.radice, "docs", "index.html"), oggi or oggi_roma())
+    pagina = cruscotto.scrivi(os.path.join(a.radice, "dati"), os.path.join(a.radice, "docs", "index.html"), oggi or oggi_roma(), coda)
     print(f"{sett}: numeri {'aggiornati' if cambiato else 'invariati'}, pubblico {'aggiornato' if pubblico else 'invariato'}, "
           f"pagina {'aggiornata' if pagina else 'invariata'}")
     return 0
