@@ -36,11 +36,26 @@ class Cruscotto(unittest.TestCase):
         # Le storie non entrano: spariscono dopo 24 ore e non hanno un link stabile.
         self.assertEqual(D["post"], [{"post": "2026-12-01-gita", "pubblicato": "2026-12-01", "tipo": "post", "copertura": 90,
                                       "visualizzazioni": 150, "salvati": 2, "condivisioni": 1, "misurato_il": "2026-12-05",
-                                      "link": "https://www.instagram.com/p/AAA/"}])
+                                      "link": "https://www.instagram.com/p/AAA/", "immagine": None, "titolo": None}])
         self.assertEqual(D["prov"], [{"provenienza": "(diretto)", "visite": 4}, {"provenienza": "l.instagram.com", "visite": 2}])
         self.assertEqual(D["pag"], [{"pagina": "/come-arrivare/", "impressioni": 40, "clic": 2, "posizione_media": 2.5}])
         self.assertEqual(D["ricerche"], [{"ricerca": "gtt tempo reale", "impressioni": 30, "clic": 1, "posizione_media": 6.0, "pagina": "/"}])
         self.assertEqual(D["aggiornato"], "2026-12-05")
+
+    def test_miniatura_e_titolo_dalla_coda(self):
+        coda = [{"id": "2026-12-01-gita", "type": "carousel", "images": ["img/gita-01.jpg", "img/gita-02.jpg"],
+                 "caption": "Gita in tram della domenica: il 13 da piazza Castello alla Gran Madre, poi su ai Cappuccini.\n\n1. Sali..."},
+                {"id": "altro", "image": "../segreto.jpg", "caption": "x"}]
+        p = cruscotto.dati(f"{self.r}/dati", dt.date(2026, 12, 5), coda)["post"][0]
+        # L'immagine viene dal nostro sito: i link alle immagini di Instagram scadono.
+        self.assertEqual(p["immagine"], "https://arriva-to.it/social/img/gita-01.jpg")
+        self.assertEqual(p["tipo"], "carosello")  # per Instagram era FEED
+        self.assertEqual(p["titolo"], "Gita in tram della domenica: il 13 da piazza Castello alla Gran…")
+        self.assertEqual(cruscotto._dalla_coda(coda)["altro"]["immagine"], None)  # percorso strano: niente miniatura
+        self.assertEqual(cruscotto._dalla_coda([{"id": "r", "cover": "img/c.jpg", "video": "video/v.mp4"}])["r"]["immagine"],
+                         "https://arriva-to.it/social/img/c.jpg")
+        lungo = "Weekend a Torino tra mercatini mostre concerti e passeggiate lungo il fiume con tutta la famiglia e gli amici"
+        self.assertEqual(cruscotto._titolo(lungo), "Weekend a Torino tra mercatini mostre concerti e passeggiate lungo il…")
 
     def test_pagina(self):
         out = f"{self.r}/docs/index.html"

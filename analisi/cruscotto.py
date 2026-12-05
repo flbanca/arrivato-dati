@@ -3,12 +3,39 @@ import csv
 import datetime as dt
 import json
 import os
+import re
 
 from analisi import google, sito, social
 
 INIZIO = dt.date(2026, 11, 22)  # primo giorno di Search Console
 MODELLO = os.path.join(os.path.dirname(__file__), "cruscotto.html")
 TIPI = {"FEED": "post", "CAROUSEL_ALBUM": "carosello", "REELS": "reel"}
+SITO_SOCIAL = "https://arriva-to.it/social/"
+TIPI_CODA = {"feed": "post", "carousel": "carosello", "reel": "reel"}
+IMMAGINE = re.compile(r"^img/[A-Za-z0-9._-]+\.(jpg|jpeg|png)$")
+
+
+def _dalla_coda(coda):
+    """Per ogni post della coda: la miniatura (sul nostro sito, non su Instagram: quei link scadono) e il titolo."""
+    out = {}
+    for p in coda or []:
+        if not isinstance(p, dict) or not isinstance(p.get("id"), str):
+            continue
+        img = p.get("cover") or p.get("image") or (p.get("images") or [None])[0]
+        prima = str(p.get("caption") or "").strip().split("\n")[0]
+        out[p["id"]] = {"immagine": SITO_SOCIAL + img if isinstance(img, str) and IMMAGINE.match(img) else None,
+                        "titolo": _titolo(prima)}
+        if p.get("type") in TIPI_CODA:  # Instagram chiama FEED anche i caroselli: la coda sa cos'erano
+            out[p["id"]]["tipo"] = TIPI_CODA[p["type"]]
+    return out
+
+
+def _titolo(riga, n=70):
+    """La prima frase della didascalia, accorciata a parola intera."""
+    riga = re.split(r"(?<=[.!?])\s", riga, maxsplit=1)[0].rstrip(".")
+    if len(riga) <= n:
+        return riga
+    return riga[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
 def _giorni(fino_a):
@@ -16,7 +43,8 @@ def _giorni(fino_a):
     return [INIZIO + dt.timedelta(days=i) for i in range(max(n, 0))]
 
 
-def _post(cartella):
+def _post(cartella, coda=None):
+    extra = _dalla_coda(coda)
     out = []
     for p in social.carica(cartella):
         if p.get("tipo") == "STORY" or not p.get("misure"):
@@ -26,7 +54,8 @@ def _post(cartella):
         out.append({"post": p.get("coda") or p["media_id"], "pubblicato": p["giorno"].isoformat(),
                     "tipo": TIPI.get(p.get("tipo"), "post"), "copertura": m.get("reach"),
                     "visualizzazioni": m.get("views"), "salvati": m.get("saved"), "condivisioni": m.get("shares"),
-                    "misurato_il": giorno, "link": p.get("permalink")})
+                    "misurato_il": giorno, "link": p.get("permalink"),
+                    **extra.get(p.get("coda"), {"immagine": None, "titolo": None})})
     return sorted(out, key=lambda r: r["pubblicato"])
 
 
@@ -34,7 +63,7 @@ def _pos(v):
     return round(v, 1) if v is not None else None
 
 
-def dati(radice_dati, oggi):
+def dati(radice_dati, oggi, coda=None):
     giorni = _giorni(oggi - dt.timedelta(days=1))
     try:
         with open(os.path.join(radice_dati, "conteggi.csv"), encoding="utf-8") as f:
@@ -47,7 +76,7 @@ def dati(radice_dati, oggi):
     prov = sorted(sito.per_provenienza(os.path.join(radice_dati, "cloudflare"), giorni).items(), key=lambda kv: (-kv[1], kv[0]))
     return {
         "giorni": conteggi,
-        "post": _post(os.path.join(radice_dati, "instagram")),
+        "post": _post(os.path.join(radice_dati, "instagram"), coda),
         "prov": [{"provenienza": k, "visite": v} for k, v in prov],
         "pag": [{"pagina": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"])}
                 for k, v in pagine[:30]],
@@ -57,12 +86,12 @@ def dati(radice_dati, oggi):
     }
 
 
-def scrivi(radice_dati, percorso, oggi):
+def scrivi(radice_dati, percorso, oggi, coda=None):
     """Scrive la pagina; True se il contenuto è cambiato."""
     with open(MODELLO, encoding="utf-8") as f:
         modello = f.read()
     # "</" spezzato: nessun testo raccolto può chiudere lo <script> della pagina.
-    blocco = "const D = " + json.dumps(dati(radice_dati, oggi), ensure_ascii=False).replace("</", "<\\/") + ";"
+    blocco = "const D = " + json.dumps(dati(radice_dati, oggi, coda), ensure_ascii=False).replace("</", "<\\/") + ";"
     testo = modello.replace("/*DATI*/", blocco)
     if os.path.exists(percorso):
         with open(percorso, encoding="utf-8") as f:
