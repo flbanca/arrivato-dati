@@ -190,3 +190,11 @@ class Redazione(unittest.TestCase):
             self.assertNotIn(pezzo, msg)
         self.assertIn("token ***", msg)
         self.assertIn("id ***", msg)
+
+    def test_esito_vecchio_cancellato_se_la_raccolta_si_ferma(self):
+        with tempfile.TemporaryDirectory() as r, \
+                mock.patch.object(principale.conteggi, "scrivi", side_effect=RuntimeError("rotto")):
+            scrivi_json(f"{r}/esito.json", {"giorno": "2026-12-04", "fonti": {"google": "ok"}})
+            with self.assertRaises(RuntimeError):
+                principale.esegui([], {}, adesso=ADESSO, radice=r)
+            self.assertFalse(os.path.exists(f"{r}/esito.json"))

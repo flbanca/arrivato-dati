@@ -153,7 +153,7 @@ def _sezione_social(radice, sett, soglie):
          variazione(acc[c], acc_p[c], acc["giorni"], acc_p["giorni"])]
         for nome, c in (("Copertura (somma dei giorni)", "copertura_somma"), ("Visite al profilo", "visite_profilo"),
                         ("Tocchi sul link", "tocchi_link"))
-    ] + [["Follower a fine settimana", _num(acc["follower"]), _num(acc_p["follower"]), ""]])
+    ] + [["Follower a fine settimana (contati alle 7 del giorno dopo)", _num(acc["follower"]), _num(acc_p["follower"]), ""]])
     eta = soglie["post_eta_giorni"]
     finestra = soglie["post_finestra_giorni"]
     # La mediana conta solo le misure prese ad almeno `eta` giorni: un post di ieri la abbasserebbe.
@@ -165,7 +165,7 @@ def _sezione_social(radice, sett, soglie):
     r += _tabella_post(post, eta, med) if post else ["Nessun post pubblicato."]
     post_p = social.della_settimana(ig, prima)
     r += ["", f"### Post della settimana prima (misure a {eta} giorni)", "",
-          f"Misura a {eta} giorni dalla pubblicazione. Mediana: stessi tipi di post degli ultimi {finestra} giorni, "
+          f"Per ogni post vale la prima misura presa ad almeno {eta} giorni dalla pubblicazione. Mediana: stessi tipi di post degli ultimi {finestra} giorni, "
           f"solo misure ad almeno {eta} giorni.", ""]
     r += _tabella_post(post_p, eta, med) if post_p else ["Nessun post pubblicato."]
     post_fb = social.della_settimana(fb, giorni)

@@ -23,3 +23,16 @@ class Azioni(unittest.TestCase):
 
     def test_titolo(self):
         self.assertEqual(segnala.titolo("google"), "raccolta: google non risponde")
+
+    def test_esito_mancante_e_un_errore_della_raccolta(self):
+        esito = segnala.leggi("/percorso/che/non/esiste.json")
+        self.assertEqual(list(esito), ["raccolta"])
+        self.assertTrue(esito["raccolta"].startswith("errore"))
+
+    def test_esito_presente_chiude_la_issue_della_raccolta(self):
+        import tempfile, json as j
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            j.dump({"giorno": "2026-12-06", "fonti": {"google": "ok"}}, f)
+        esito = segnala.leggi(f.name)
+        self.assertEqual(esito, {"google": "ok", "raccolta": "ok"})
+        self.assertEqual(segnala.azioni(esito, {"raccolta": 7}), [("chiudi", 7, "Di nuovo a posto: ok")])

@@ -65,3 +65,18 @@ class SearchConsole(unittest.TestCase):
         http, _ = finta_api(RIGHE, siti=())
         with tempfile.TemporaryDirectory() as d, self.assertRaises(sc.ErroreFonte):
             sc.raccogli([dt.date(2026, 12, 1)], "T", d, http)
+
+    def test_un_giorno_in_errore_non_ferma_gli_altri(self):
+        base, _ = finta_api(RIGHE)
+
+        def http(url, metodo="GET", dati=None, **k):
+            if dati and dati["startDate"] == "2026-12-01":
+                raise sc.ErroreFonte("HTTP 500")
+            return base(url, metodo=metodo, dati=dati, **k)
+
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(sc.ErroreFonte) as e:
+                sc.raccogli([dt.date(2026, 12, 1), dt.date(2026, 12, 2)], "T", d, http)
+            self.assertIn("2026-12-01", str(e.exception))
+            self.assertTrue(os.path.exists(os.path.join(d, "2026-12-02.json")))
+            self.assertFalse(os.path.exists(os.path.join(d, "2026-12-01.json")))

@@ -246,11 +246,20 @@ class AzioniMalformate(unittest.TestCase):
         md, _ = resoconto.numeri("2026-S49", tempfile.mkdtemp(), [], self.VOCI, SOGLIE)
         self.assertIn("- voce non valida in azioni.json: data-storta", md)
         self.assertIn("- voce non valida in azioni.json: posizione 5", md)
+        self.assertIn("vale la prima misura presa ad almeno 7 giorni", md)
+        self.assertIn("Follower a fine settimana (contati alle 7 del giorno dopo)", md)
 
     def test_file_che_non_e_una_lista(self):
         self.assertEqual([e for e, _ in azioni.malformate({"id": "x"})], ["il file non è una lista"])
         self.assertEqual(azioni.da_verificare({"id": "x"}, D(2026, 12, 7)), [])
 
+
+    def test_id_doppi_non_valgono(self):
+        voci = [{"id": "a", "stato": "aperta", "verifica": "2026-12-07"},
+                {"id": "a", "stato": "aperta", "verifica": "2026-12-14"},
+                {"id": "b", "stato": "aperta", "verifica": "2026-12-07"}]
+        self.assertEqual([x["id"] for x in azioni.aperte(voci)], ["b"])
+        self.assertEqual([e for e, _ in azioni.malformate(voci)], ["a (id doppio)", "a (id doppio)"])
 
 class CodaStorta(unittest.TestCase):
     def test_coda_che_non_e_un_oggetto_con_posts(self):

@@ -82,6 +82,9 @@ def esegui(argv, ambiente, http=http_json, adesso=None, radice="dati"):
     p.add_argument("--da", type=dt.date.fromisoformat, help="prima data per lo storico")
     a = p.parse_args(argv)
     oggi = oggi_roma(adesso)
+    # Un esito di ieri non deve sopravvivere a una raccolta che si ferma a metà.
+    if os.path.exists(f"{radice}/esito.json"):
+        os.remove(f"{radice}/esito.json")
     ieri = oggi - dt.timedelta(days=1)
     cartelle = {f: f"{radice}/{f}" for f in ("search-console", "instagram", "facebook", "cloudflare")}
     # Meta non dipende da --da: senza post salvati si prendono tutti, poi solo quelli degli ultimi 30 giorni.

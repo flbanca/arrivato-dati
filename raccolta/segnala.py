@@ -31,9 +31,17 @@ def _gh(*args, entrata=None):
     return subprocess.run(["gh", *args], input=entrata, capture_output=True, text=True, check=True).stdout
 
 
+def leggi(percorso):
+    try:
+        with open(percorso, encoding="utf-8") as f:
+            # "raccolta: ok" chiude la issue aperta il giorno in cui l'esito mancava.
+            return {**json.load(f)["fonti"], "raccolta": "ok"}
+    except (OSError, ValueError, KeyError):
+        return {"raccolta": "errore: la raccolta si è fermata prima di scrivere l'esito (vedi il log del workflow)"}
+
+
 def main():
-    with open(sys.argv[1], encoding="utf-8") as f:
-        esito = json.load(f)["fonti"]
+    esito = leggi(sys.argv[1])
     elenco = json.loads(_gh("issue", "list", "--state", "open", "--limit", "100", "--json", "number,title"))
     aperte = {f: i["number"] for i in elenco for f in esito if i["title"] == titolo(f)}
     for azione, chi, testo in azioni(esito, aperte):
