@@ -18,8 +18,14 @@ def _valida(a):
     return True
 
 
+def _doppi(azioni):
+    ids = [a["id"] for a in _voci(azioni) if _valida(a)]
+    return {i for i in ids if ids.count(i) > 1}
+
+
 def aperte(azioni):
-    return [a for a in _voci(azioni) if _valida(a) and a.get("stato") == "aperta"]
+    doppi = _doppi(azioni)
+    return [a for a in _voci(azioni) if _valida(a) and a["id"] not in doppi and a.get("stato") == "aperta"]
 
 
 def da_verificare(azioni, oggi):
@@ -27,12 +33,14 @@ def da_verificare(azioni, oggi):
 
 
 def malformate(azioni):
-    """Le voci senza `id`, senza `verifica` o con una data storta, come (id oppure «posizione n», voce)."""
+    """Le voci senza `id`, senza `verifica`, con una data storta o con un id doppio, come (id oppure «posizione n», voce)."""
     if not isinstance(azioni, list):
         return [("il file non è una lista", azioni)]
-    out = []
+    out, doppi = [], _doppi(azioni)
     for n, a in enumerate(_voci(azioni), start=1):
         if _valida(a):
+            if a["id"] in doppi:
+                out.append((f"{a['id']} (id doppio)", a))
             continue
         ident = a.get("id") if isinstance(a, dict) else None
         out.append((ident if isinstance(ident, str) and ident else f"posizione {n}", a))

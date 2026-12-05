@@ -4,6 +4,7 @@ import datetime as dt
 from .comune import ROMA, ErroreFonte, http_json, scrivi_json
 
 API = "https://api.cloudflare.com/client/v4"
+LIMITE = 5000  # righe massime per richiesta: se arrivano tutte, la finestra si divide a metà
 HOST = "arriva-to.it"
 QUERY = """query Visite($account: String!, $filtro: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
   viewer { accounts(filter: {accountTag: $account}) {
@@ -35,16 +36,35 @@ def limiti(giorno):
     return utc(giorno), utc(giorno + dt.timedelta(days=1))
 
 
-def visite(account, tag, giorno, token, http=http_json):
-    da, a = limiti(giorno)
+def _gruppi(account, tag, da, a, token, http):
     r = http(f"{API}/graphql", metodo="POST", intestazioni=_auth(token), dati={
-        "query": QUERY, "variables": {"account": account, "filtro": {"siteTag": tag, "datetime_geq": da, "datetime_lt": a}}})
+        "query": QUERY, "variables": {"account": account, "filtro": {"siteTag": tag, "datetime_geq": _iso(da), "datetime_lt": _iso(a)}}})
     if r.get("errors"):
         raise ErroreFonte("Cloudflare: " + "; ".join(e.get("message", "") for e in r["errors"]))
     gruppi = r["data"]["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"]
-    return [{"percorso": x["dimensions"]["requestPath"], "provenienza": x["dimensions"]["refererHost"] or "",
-             "dispositivo": x["dimensions"]["deviceType"], "paese": x["dimensions"]["countryName"],
-             "pagine_viste": x["count"], "visite": x["sum"]["visits"]} for x in gruppi]
+    if len(gruppi) < LIMITE:
+        return gruppi
+    if a - da <= dt.timedelta(minutes=15):
+        raise ErroreFonte(f"Cloudflare: più di {LIMITE} righe anche in 15 minuti ({_iso(da)})")
+    meta = da + (a - da) / 2
+    return _gruppi(account, tag, da, meta, token, http) + _gruppi(account, tag, meta, a, token, http)
+
+
+def _iso(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def visite(account, tag, giorno, token, http=http_json):
+    da, a = (dt.datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ") for x in limiti(giorno))
+    somme = {}
+    for x in _gruppi(account, tag, da, a, token, http):
+        d = x["dimensions"]
+        chiave = (d["requestPath"], d["refererHost"] or "", d["deviceType"], d["countryName"])
+        v = somme.setdefault(chiave, [0, 0])
+        v[0] += x["count"]
+        v[1] += x["sum"]["visits"]
+    return [{"percorso": k[0], "provenienza": k[1], "dispositivo": k[2], "paese": k[3], "pagine_viste": v[0], "visite": v[1]}
+            for k, v in somme.items()]
 
 
 def raccogli(giorni, account, token, cartella, http=http_json):

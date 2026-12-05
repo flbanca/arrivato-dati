@@ -54,3 +54,23 @@ class Cloudflare(unittest.TestCase):
             self.assertEqual(cf.raccogli([dt.date(2026, 12, 4)], "ACC", "T", d, http), ["2026-12-04"])
             with open(os.path.join(d, "2026-12-04.json")) as f:
                 self.assertEqual(len(json.load(f)["righe"]), 2)
+
+    def test_oltre_il_limite_divide_la_finestra(self):
+        richieste = []
+
+        def riga(p):
+            return {"count": 1, "sum": {"visits": 1}, "dimensions": {"requestPath": p, "refererHost": "", "deviceType": "mobile", "countryName": "IT"}}
+
+        def http(url, metodo="GET", dati=None, intestazioni=None, **k):
+            f = dati["variables"]["filtro"]
+            richieste.append((f["datetime_geq"], f["datetime_lt"]))
+            if len(richieste) == 1:  # giorno intero: pieno, va diviso
+                return {"data": {"viewer": {"accounts": [{"rumPageloadEventsAdaptiveGroups": [riga("/x")] * cf.LIMITE}]}}}
+            return {"data": {"viewer": {"accounts": [{"rumPageloadEventsAdaptiveGroups": [riga("/a"), riga("/b")]}]}}}
+
+        righe = cf.visite("ACC", "TAG", dt.date(2026, 12, 4), "T", http)
+        self.assertEqual(richieste, [("2026-12-03T23:00:00Z", "2026-12-04T23:00:00Z"),
+                                     ("2026-12-03T23:00:00Z", "2026-12-04T11:00:00Z"),
+                                     ("2026-12-04T11:00:00Z", "2026-12-04T23:00:00Z")])
+        # Le stesse dimensioni nelle due metà si sommano.
+        self.assertEqual(sorted((r["percorso"], r["visite"]) for r in righe), [("/a", 2), ("/b", 2)])

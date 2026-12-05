@@ -123,6 +123,8 @@ class Instagram(unittest.TestCase):
             scritti = meta.raccogli_instagram("IG", "T", dt.date(2026, 12, 5), d, http)
             self.assertEqual(sorted(scritti), ["111", "account"])
             self.assertFalse(os.path.exists(os.path.join(d, "444.json")))
+            with open(os.path.join(d, "account", "2026-12-04.json")) as f:
+                self.assertEqual(json.load(f)["non_misurati"], ["444"])
 
     def test_paginazione_si_ferma_oltre_la_finestra(self):
         base = FintaMeta()

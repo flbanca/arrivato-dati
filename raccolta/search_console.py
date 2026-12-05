@@ -42,11 +42,17 @@ def raccogli(giorni, token, cartella, http=http_json):
     elenco = siti(token, http)
     if not elenco:
         raise ErroreFonte("Search Console: l'account di servizio non vede nessuna proprietà (va aggiunto come utente)")
-    scritti = []
+    scritti, errori = [], []
     for g in giorni:
-        dati = {"data": g.isoformat(), "siti": {
-            s: {"pagine": interroga(s, g, ["page"], token, http), "dettaglio": interroga(s, g, DETTAGLIO, token, http)}
-            for s in elenco}}
+        try:
+            dati = {"data": g.isoformat(), "siti": {
+                s: {"pagine": interroga(s, g, ["page"], token, http), "dettaglio": interroga(s, g, DETTAGLIO, token, http)}
+                for s in elenco}}
+        except ErroreFonte as e:  # un giorno che non risponde non ferma gli altri; si riprova alla raccolta dopo
+            errori.append(f"{g.isoformat()}: {e}")
+            continue
         if scrivi_json(f"{cartella}/{g.isoformat()}.json", dati):
             scritti.append(g.isoformat())
+    if errori:
+        raise ErroreFonte(f"Search Console: {len(errori)} giorni non scaricati ({len(scritti)} aggiornati). " + "; ".join(errori))
     return scritti

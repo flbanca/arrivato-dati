@@ -16,11 +16,13 @@ Se `gh` non funziona (non installato, non autenticato, senza accesso a uno dei t
 
 1. **I dati di oggi.** In `flbanca/arrivato-dati`, `git fetch origin` e poi `git log origin/main --oneline -30`. Deve esserci il commit `dati: raccolta del <oggi>`, con la data di oggi a Torino (`TZ=Europe/Rome date +%F`).
    - Se non c'è, aspetta: `git fetch origin` ogni 10 minuti, per al massimo 60 minuti.
+   - Se la sessione non può aspettare (niente attese possibili), non aspettare: fermati subito e scrivi nella issue «Resoconto settimana xx» che i dati di oggi non c'erano ancora.
    - Se dopo 60 minuti manca ancora, apri la issue «Resoconto settimana xx» (o aggiorna quella aperta) scrivendo che mancano i dati di oggi, e fermati.
    - Non rigenerare mai i numeri da dati vecchi.
 2. **Il file dei numeri.** È `resoconti/<ultima settimana completa>-numeri.md` (per esempio `2026-S49-numeri.md` il lunedì 7 dicembre 2026), preso da `origin/main` dopo quel commit. Non modificarlo.
 3. **Il resoconto precedente non ancora unito.** Esegui `gh pr list --repo flbanca/arrivato-dati --state open --search "head:dati/resoconto-"`.
    - Se c'è una PR aperta, il nuovo ramo parte da quel ramo, non da `main`. Il resoconto precedente e `azioni.json` si prendono da quel ramo.
+   - Il file dei numeri invece si prende sempre da `origin/main` (su quel ramo è vecchio): `git checkout origin/main -- resoconti/<settimana>-numeri.md`.
    - In cima alla descrizione della nuova PR scrivi «Dipende dalla #N, ancora da unire», con il numero della PR precedente.
    - Se non ce n'è, il ramo parte da `origin/main`.
 

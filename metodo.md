@@ -15,6 +15,7 @@ Ogni settimana si fa la stessa analisi. Per migliorarla si modifica questo file,
 1. **Numeri.** Questa settimana contro la settimana prima.
    - Google: impressioni, clic, CTR e posizione per guida. Solo per Google c'è anche la media delle 4 settimane prima, calcolata sulle settimane che hanno dati (il file dice quante).
    - Social: copertura, salvati, condivisioni, visite al profilo e tocchi sul link. Confronto solo con la settimana prima.
+   - I follower «a fine settimana» sono quelli contati alla raccolta delle 7 del lunedì, non a mezzanotte: tra le due ore possono cambiare di poco.
    - Sito: visite e provenienze. Confronto solo con la settimana prima.
    - Riportare quanti giorni hanno dati, da entrambe le parti. La percentuale compare solo se tutte e due le settimane hanno almeno 5 giorni su 7; altrimenti il file scrive «n.d. (dati per N giorni)»: dirlo e non trarre conclusioni.
    - «n.d.» vuol dire che non ci sono dati, non che il valore è 0. Non scriverlo mai come 0.

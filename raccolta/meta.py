@@ -83,7 +83,7 @@ def raccogli_instagram(ig, token, oggi, cartella, http=http_json, giorni_vita=30
     vecchio = lambda m: not _recente(m["timestamp"], oggi, giorni_vita)  # noqa: E731
     media = _tutte(f"{ig}/media", token, http, ferma=vecchio, fields="id,timestamp,media_product_type,permalink", limit=50)
     media += _tutte(f"{ig}/stories", token, http, fields="id,timestamp,media_product_type,permalink")
-    scritti = []
+    scritti, non_misurati = [], []
     for m in media:
         if not _recente(m["timestamp"], oggi, giorni_vita):
             continue
@@ -94,6 +94,7 @@ def raccogli_instagram(ig, token, oggi, cartella, http=http_json, giorni_vita=30
         try:
             valori, mancanti = insights(f"{m['id']}/insights", METRICHE.get(tipo, METRICHE["FEED"]), token, http)
         except ErroreFonte:
+            non_misurati.append(m["id"])
             continue  # per esempio una storia scaduta tra l'elenco e la richiesta: si salta e si va avanti
         scheda["misure"][oggi.isoformat()] = valori
         if mancanti:
@@ -108,6 +109,8 @@ def raccogli_instagram(ig, token, oggi, cartella, http=http_json, giorni_vita=30
     valori["follower_alla_raccolta"] = _get(ig, token, http, fields="followers_count").get("followers_count")
     if mancanti:
         valori["non_disponibili"] = mancanti
+    if non_misurati:
+        valori["non_misurati"] = non_misurati
     if scrivi_json(f"{cartella}/account/{ieri.isoformat()}.json", {"data": ieri.isoformat(), **valori}):
         scritti.append("account")
     return scritti
