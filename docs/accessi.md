@@ -32,7 +32,11 @@ Servono i segreti `CF_API_TOKEN` e `CF_ACCOUNT_ID`.
 1. Vai su dash.cloudflare.com → My Profile → API Tokens → Create Token → Custom token.
 2. Permesso: «Account · Account Analytics · Read». Risorse: solo il tuo account.
 3. Crea il token, copialo e incollalo nel segreto `CF_API_TOKEN` (vedi sezione 4).
-4. Torna alla home, apri un dominio qualsiasi: nella colonna di destra della panoramica c'è l'Account ID. Copialo nel segreto `CF_ACCOUNT_ID`.
+4. Ora serve l'Account ID, per il segreto `CF_ACCOUNT_ID`:
+   1. Apri dash.cloudflare.com e scegli il tuo account.
+   2. L'Account ID è la stringa di 32 caratteri (lettere e numeri) nell'indirizzo della pagina, subito dopo `dash.cloudflare.com/`. In alternativa: nella Home, apri il menu con i tre puntini accanto al nome dell'account e scegli «Copia ID account».
+   3. Attenzione a non usare lo «Zone ID»: è un'altra cosa.
+   4. Su GitHub: repo arrivato-dati → Settings → Secrets and variables → Actions → New repository secret. Nome `CF_ACCOUNT_ID`, valore la stringa copiata.
 
 ## 4. Dove mettere i segreti
 
@@ -42,3 +46,9 @@ Servono i segreti `CF_API_TOKEN` e `CF_ACCOUNT_ID`.
 4. Ripeti per ogni segreto: `GSC_SERVICE_ACCOUNT`, `META_INSIGHTS_TOKEN`, `CF_API_TOKEN`, `CF_ACCOUNT_ID`.
 
 Finché un segreto manca, quella fonte viene saltata e le altre continuano. Se una fonte smette di rispondere, la raccolta apre da sola una issue «raccolta: <fonte> non risponde» e la chiude quando torna a posto.
+
+## 5. Dopo aver inserito i segreti
+
+Non serve fare altro. La prima raccolta si accorge che mancano i dati e scarica da sola lo storico (Search Console dal 22 novembre, Cloudflare dal 4 dicembre, tutti i post di Instagram e Facebook); da lì in poi ogni mattina aggiunge solo i giorni nuovi.
+
+Se non vuoi aspettare la mattina dopo, puoi avviarla subito: su github.com/flbanca/arrivato-dati apri Actions → Raccolta → Run workflow, lascia vuoto il campo della data e clicca il pulsante verde Run workflow.
