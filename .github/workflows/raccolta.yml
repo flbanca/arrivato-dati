@@ -55,11 +55,15 @@ jobs:
           DA: ${{ inputs.da }}
         run: python -m raccolta ${DA:+--da "$DA"}
 
+      - name: Numeri della settimana
+        if: ${{ !cancelled() && steps.ora.outputs.salta != 'true' }}
+        run: python -m analisi
+
       # Prima si salvano i dati, poi si segnala: un errore di gh non deve far perdere la raccolta del giorno.
       - name: Salva
         if: ${{ !cancelled() && steps.ora.outputs.salta != 'true' }}
         run: |
-          git add dati
+          git add dati resoconti pubblico
           git diff --cached --quiet && exit 0
           git config user.name "arrivato-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

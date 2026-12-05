@@ -1,0 +1,51 @@
+# python -m analisi [--settimana AAAA-Sxx]: scrive i numeri dell'ultima settimana completa e la riga pubblica.
+import argparse
+import json
+import os
+import sys
+
+from analisi import resoconto, settimane
+from raccolta.comune import ErroreFonte, http_json, leggi_json, oggi_roma
+
+CODA = "https://raw.githubusercontent.com/flbanca/arrivato-app/main/social/posts.json"
+QUI = os.path.dirname(__file__)
+
+
+def settimana_di_default(oggi):
+    return settimane.ultima_completa(oggi)
+
+
+def _scrivi_se_cambia(percorso, testo):
+    if os.path.exists(percorso):
+        with open(percorso, encoding="utf-8") as f:
+            if f.read() == testo:
+                return False
+    os.makedirs(os.path.dirname(percorso), exist_ok=True)
+    with open(percorso, "w", encoding="utf-8") as f:
+        f.write(testo)
+    return True
+
+
+def main(argv=None, http=http_json, oggi=None):
+    ap = argparse.ArgumentParser(prog="python -m analisi")
+    ap.add_argument("--settimana")
+    ap.add_argument("--radice", default=".")
+    a = ap.parse_args(argv)
+    sett = a.settimana or settimana_di_default(oggi or oggi_roma())
+    try:
+        coda = http(CODA).get("posts", [])
+    except (ErroreFonte, OSError, ValueError) as e:
+        print(f"coda dei post: {e}", file=sys.stderr)
+        coda = None
+    with open(os.path.join(QUI, "soglie.json"), encoding="utf-8") as f:
+        soglie = json.load(f)
+    azioni = leggi_json(os.path.join(a.radice, "azioni.json")) or []
+    md, riga = resoconto.numeri(sett, os.path.join(a.radice, "dati"), coda, azioni, soglie)
+    cambiato = _scrivi_se_cambia(os.path.join(a.radice, "resoconti", f"{sett}-numeri.md"), md)
+    pubblico = resoconto.aggiorna_pubblico(os.path.join(a.radice, "pubblico", "settimane.csv"), riga)
+    print(f"{sett}: numeri {'aggiornati' if cambiato else 'invariati'}, pubblico {'aggiornato' if pubblico else 'invariato'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
