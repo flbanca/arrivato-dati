@@ -153,7 +153,6 @@ footer a{color:var(--on-bd-accent)}
 
 <section class="card">
 <h2>Da dove arrivano le visite al sito</h2>
-<p class="note">Dal 4 dicembre. «(diretto)» vuol dire indirizzo scritto a mano, link dall'app o segnalibro.</p>
 <div id="prov"></div>
 </section>
 
@@ -189,7 +188,7 @@ const ora = G.slice(Math.max(0, ult - 6), ult + 1), prima = G.slice(Math.max(0, 
 const somma = (rr, k) => rr.reduce((s, r) => s + (r[k] || 0), 0);
 const gPrima = prima.filter((r) => r.i != null).length;
 const imp7 = somma(ora, "i"), clic7 = somma(ora, "c"), impP = somma(prima, "i");
-const confronto = gPrima >= 5 && impP ? `${imp7 >= impP ? "+" : ""}${Math.round((imp7 - impP) / impP * 100)}% rispetto ai 7 giorni prima` : "ancora troppo pochi giorni per un confronto";
+const confronto = gPrima >= 5 && impP ? `${imp7 >= impP ? "+" : ""}${Math.round((imp7 - impP) / impP * 100)}% rispetto ai 7 giorni prima` : "";
 const dal = ora.length ? gm(ora[0].d) : "", al = ora.length ? gm(ora[ora.length - 1].d) : "";
 
 const sito = D.giorni.filter((r) => r.sito_visite !== "");
@@ -198,11 +197,11 @@ const ig = D.giorni.filter((r) => r.ig_follower !== "");
 const igu = ig[ig.length - 1];
 
 document.querySelector("h1").textContent = `Google ci ha mostrato ${nf(imp7)} volte in 7 giorni`;
-document.getElementById("lead").innerHTML = `Dal ${esc(dal)} al ${esc(al)} il sito è comparso <b>${esc(nf(imp7))}</b> volte nelle ricerche e <b>${esc(nf(clic7))}</b> persone ci hanno cliccato (${esc(confronto)}).`;
+document.getElementById("lead").innerHTML = `Dal ${esc(dal)} al ${esc(al)} il sito è comparso <b>${esc(nf(imp7))}</b> volte nelle ricerche e <b>${esc(nf(clic7))}</b> persone ci hanno cliccato${confronto ? ` (${esc(confronto)})` : ""}.`;
 
 const kpi = (n, l, s) => `<div class="card kpi"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`;
 document.getElementById("kpis").innerHTML = [
-  kpi(nf(imp7), "volte nelle ricerche di Google", `${dal}–${al} · ${confronto}`),
+  kpi(nf(imp7), "volte nelle ricerche di Google", confronto ? `${dal}–${al} · ${confronto}` : `${dal}–${al}`),
   kpi(nf(clic7), "clic da Google", `stessi giorni · ${nf(somma(prima, "c"))} nei 7 giorni prima`),
   kpi(nf(vis), "visite al sito", sito.length ? `${nf(pv)} pagine viste · dal ${gm(sito[0].data)}, ${sito.length} ${sito.length === 1 ? "giorno" : "giorni"}` : "nessun giorno ancora"),
   kpi(igu ? nf(igu.ig_follower) : "n.d.", "follower su Instagram", igu ? `al ${gm(igu.data)} · ${nf(igu.ig_visite_profilo)} visite al profilo, ${nf(igu.ig_tocchi_link)} tocchi sul link` : ""),
@@ -227,7 +226,7 @@ document.getElementById("posts").innerHTML = P.map((r) => {
   return `<div class="prow">${img}<div class="testo"><div class="name">${t}</div><div class="sub">${esc(gm(r.pubblicato))} · ${esc(r.tipo)}</div><div class="track"><div class="fill" style="width:${(r.cop / maxP * 100).toFixed(1)}%"></div></div></div><div class="num">${esc(nf(r.cop))}<span>persone</span></div></div>`;
 }).join("");
 const misura = D.post.map((r) => r.misurato_il).sort().pop() || D.aggiornato;
-document.getElementById("postnote").textContent = `Quante persone hanno visto ogni post, contate al ${gm(misura)}. I post usciti prima hanno avuto più giorni. Qui i ${P.length} più visti su ${D.post.length}.`;
+document.getElementById("postnote").textContent = `Quante persone hanno visto ogni post, contate al ${gm(misura)}. Qui i ${P.length} più visti su ${D.post.length}.`;
 righe("prov", D.prov.map((r) => ({ ...r, v: +r.visite })).sort((a, b) => b.v - a.v), (r) => esc(r.provenienza), (r) => r.v);
 
 // Tabelle ordinabili: clic sull'intestazione; un secondo clic inverte. I valori mancanti vanno sempre in fondo.

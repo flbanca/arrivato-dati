@@ -69,6 +69,33 @@ class Instagram(unittest.TestCase):
             self.assertEqual(account["profile_views"], 7)
             self.assertEqual(account["follower_alla_raccolta"], 120)
 
+    def test_post_pubblicato_a_mano_riconosciuto_dalla_didascalia(self):
+        class ConManuale(FintaMeta):
+            def __call__(self, url, **k):
+                if url == meta.CODA:
+                    return {"posts": [{"id": "2026-11-17-intro", "caption": "Ciao Torino. Questa è arrivaTO.\n\nTi dice quando passa il bus."},
+                                      {"id": "2026-11-17-count", "caption": "Porta Nuova, linea 9 per Barriera Lanzo: tra 2 minuti."}]}
+                percorso, q = parti(url)
+                if percorso == "IG/media":
+                    self.chiamate.append((percorso, q))
+                    return {"data": [{"id": "111", "timestamp": "2026-12-04T17:15:00+0000", "media_product_type": "FEED",
+                                      "permalink": "https://instagram.com/p/a", "caption": "Ciao  Torino.\nQuesta è arrivaTO.\n\nTi dice quando passa il bus."}]}
+                if percorso == "IG/stories":
+                    return {"data": []}
+                return super().__call__(url, **k)
+        api = ConManuale()
+        with tempfile.TemporaryDirectory() as d:
+            # Già salvato da una raccolta precedente, senza coda: viene completato.
+            with open(os.path.join(d, "111.json"), "w") as f:
+                json.dump({"media_id": "111", "coda": None, "tipo": "FEED", "pubblicato": "2026-12-04T17:15:00+0000",
+                           "permalink": "https://instagram.com/p/a", "misure": {}}, f)
+            meta.raccogli_instagram("IG", "T", dt.date(2026, 12, 5), d, api)
+            with open(os.path.join(d, "111.json")) as f:
+                post = json.load(f)
+            self.assertEqual(post["coda"], "2026-11-17-intro")
+            self.assertNotIn("caption", post)  # la didascalia serve solo al confronto
+            self.assertIn("caption", api.chiamate[0][1]["fields"])
+
     def test_misure_si_accumulano_per_giorno(self):
         api = FintaMeta()
         with tempfile.TemporaryDirectory() as d:

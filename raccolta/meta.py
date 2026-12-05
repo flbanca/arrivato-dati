@@ -67,7 +67,18 @@ def _coda(http, chiave):
         if rid:
             out[rid] = p["id"]
             out[rid.split("_")[-1]] = p["id"]
+        testo = _testo(p.get("caption"))
+        if testo:
+            out.setdefault(testo, p["id"])
     return out
+
+
+def _testo(didascalia):
+    """Chiave per riconoscere un post dalla didascalia: serve per quelli pubblicati a mano, che nella coda non
+    hanno l'id di Instagram. Primi 60 caratteri, minuscoli, spazi uniti. La didascalia non viene salvata."""
+    if not isinstance(didascalia, str) or len(didascalia.strip()) < 20:
+        return None
+    return "testo:" + " ".join(didascalia.lower().split())[:60]
 
 
 def _quando(ts):
@@ -81,7 +92,7 @@ def _recente(ts, oggi, giorni_vita):
 def raccogli_instagram(ig, token, oggi, cartella, http=http_json, giorni_vita=30):
     coda = _coda(http, "ig")
     vecchio = lambda m: not _recente(m["timestamp"], oggi, giorni_vita)  # noqa: E731
-    media = _tutte(f"{ig}/media", token, http, ferma=vecchio, fields="id,timestamp,media_product_type,permalink", limit=50)
+    media = _tutte(f"{ig}/media", token, http, ferma=vecchio, fields="id,timestamp,media_product_type,permalink,caption", limit=50)
     media += _tutte(f"{ig}/stories", token, http, fields="id,timestamp,media_product_type,permalink")
     scritti, non_misurati = [], []
     for m in media:
@@ -89,8 +100,10 @@ def raccogli_instagram(ig, token, oggi, cartella, http=http_json, giorni_vita=30
             continue
         tipo = m.get("media_product_type", "FEED")
         percorso = f"{cartella}/{m['id']}.json"
-        scheda = leggi_json(percorso) or {"media_id": m["id"], "coda": coda.get(m["id"]), "tipo": tipo,
+        scheda = leggi_json(percorso) or {"media_id": m["id"], "coda": None, "tipo": tipo,
                                           "pubblicato": m["timestamp"], "permalink": m.get("permalink"), "misure": {}}
+        if not scheda.get("coda"):  # anche per i post già salvati: la coda può arrivare dopo
+            scheda["coda"] = coda.get(m["id"]) or coda.get(_testo(m.get("caption")))
         try:
             valori, mancanti = insights(f"{m['id']}/insights", METRICHE.get(tipo, METRICHE["FEED"]), token, http)
         except ErroreFonte:
