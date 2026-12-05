@@ -14,6 +14,11 @@ Ogni mattina, dopo la raccolta, `python -m analisi` scrive i numeri dell'ultima 
 - `resoconti/AAAA-Sxx-numeri.md`: solo numeri, sempre uguali a parità di dati. Google usa la finestra da sabato a venerdì, perché Search Console arriva con 2-3 giorni di ritardo;
 - `pubblico/settimane.csv`: una riga per settimana con i totali, senza il testo delle ricerche. È la base per una vetrina pubblica.
 
+Come leggerli:
+
+- `n.d.` (nel CSV una cella vuota) vuol dire che in quella finestra non c'è nessun giorno con dati: non è 0. Le colonne `*_giorni` dicono sempre quanti giorni hanno dati;
+- una variazione in percentuale compare solo se entrambe le settimane hanno almeno 5 giorni con dati su 7; altrimenti si legge «n.d. (dati per N giorni)».
+
 Il lunedì una sessione di Claude Code legge i numeri, `metodo.md` e `azioni.json`, e scrive `resoconti/AAAA-Sxx.md` con al massimo 5 azioni. Le istruzioni sono in `resoconti/istruzioni.md`. Le soglie sono in `analisi/soglie.json`.
 
 Per rifare i numeri di una settimana: `python -m analisi --settimana 2026-S49`.
