@@ -1,0 +1,44 @@
+# Accessi da configurare
+
+La raccolta giornaliera ha bisogno di quattro segreti, da inserire una volta sola su GitHub. Questa guida dice dove cliccare. Qui non ci sono valori veri: non incollarli mai in un file del repo.
+
+## 1. Google (Search Console)
+
+Serve il segreto `GSC_SERVICE_ACCOUNT`.
+
+1. Vai su console.cloud.google.com e crea un progetto (per esempio «arrivato-dati»).
+2. Menu → API e servizi → Libreria → cerca «Google Search Console API» → Abilita.
+3. Menu → IAM e amministrazione → Account di servizio → Crea account di servizio. Dagli un nome (per esempio «raccolta»); i ruoli si possono saltare.
+4. Apri l'account di servizio creato → scheda Chiavi → Aggiungi chiave → Crea nuova chiave → JSON. Il file si scarica sul Mac.
+5. Apri il file JSON, copia tutto il contenuto e incollalo nel segreto `GSC_SERVICE_ACCOUNT` (vedi sezione 4).
+6. Copia l'email dell'account di servizio (finisce con `iam.gserviceaccount.com`).
+7. Vai su search.google.com/search-console → Impostazioni → Utenti e autorizzazioni → Aggiungi utente: incolla l'email, permesso «Limitato». Ripeti per tutte e due le proprietà del sito.
+8. Cancella il file JSON dal Mac (anche dal Cestino).
+
+## 2. Meta (Instagram e Facebook)
+
+Serve il segreto `META_INSIGHTS_TOKEN`.
+
+1. Vai su business.facebook.com → Impostazioni business → Utenti → Utenti di sistema → «arrivato-bot».
+2. Clicca Genera token e scegli l'app «arrivaTO Publisher».
+3. Spunta i permessi `instagram_basic`, `instagram_manage_insights`, `pages_read_engagement`, `read_insights`.
+4. Copia il token e incollalo nel segreto `META_INSIGHTS_TOKEN` (vedi sezione 4).
+5. Il segreto `META_SYSTEM_TOKEN` resta com'è: non toccarlo.
+
+## 3. Cloudflare (visite al sito)
+
+Servono i segreti `CF_API_TOKEN` e `CF_ACCOUNT_ID`.
+
+1. Vai su dash.cloudflare.com → My Profile → API Tokens → Create Token → Custom token.
+2. Permesso: «Account · Account Analytics · Read». Risorse: solo il tuo account.
+3. Crea il token, copialo e incollalo nel segreto `CF_API_TOKEN` (vedi sezione 4).
+4. Torna alla home, apri un dominio qualsiasi: nella colonna di destra della panoramica c'è l'Account ID. Copialo nel segreto `CF_ACCOUNT_ID`.
+
+## 4. Dove mettere i segreti
+
+1. Vai su github.com/flbanca/arrivato-dati → Settings → Secrets and variables → Actions.
+2. Clicca New repository secret.
+3. Scrivi il nome esatto (per esempio `CF_API_TOKEN`), incolla il valore, clicca Add secret.
+4. Ripeti per ogni segreto: `GSC_SERVICE_ACCOUNT`, `META_INSIGHTS_TOKEN`, `CF_API_TOKEN`, `CF_ACCOUNT_ID`.
+
+Finché un segreto manca, quella fonte viene saltata e le altre continuano. Se una fonte smette di rispondere, la raccolta apre da sola una issue «raccolta: <fonte> non risponde» e la chiude quando torna a posto.

@@ -1,0 +1,23 @@
+import os
+import tempfile
+import unittest
+
+from raccolta import conteggi
+from raccolta.comune import scrivi_json
+
+
+class Conteggi(unittest.TestCase):
+    def test_una_riga_per_giorno_con_buchi_vuoti(self):
+        with tempfile.TemporaryDirectory() as r:
+            scrivi_json(f"{r}/search-console/2026-12-03.json", {"data": "2026-12-03", "siti": {
+                "https://arriva-to.it/": {"pagine": [{"page": "a", "clic": 2, "impressioni": 50, "ctr": 0, "posizione": 1}], "dettaglio": []},
+                "https://arrivato.flbanca.it/": {"pagine": [{"page": "b", "clic": 1, "impressioni": 10, "ctr": 0, "posizione": 1}], "dettaglio": []}}})
+            scrivi_json(f"{r}/instagram/account/2026-12-04.json", {"data": "2026-12-04", "reach": 300, "profile_views": 12, "website_clicks": 3, "follower_alla_raccolta": 120})
+            scrivi_json(f"{r}/cloudflare/2026-12-04.json", {"data": "2026-12-04", "righe": [{"visite": 9, "pagine_viste": 12}, {"visite": 3, "pagine_viste": 3}]})
+            self.assertTrue(conteggi.scrivi(r))
+            with open(os.path.join(r, "conteggi.csv")) as f:
+                righe = f.read().splitlines()
+            self.assertEqual(righe[0], ",".join(conteggi.CAMPI))
+            self.assertEqual(righe[1], "2026-12-03,60,3,,,,,,")
+            self.assertEqual(righe[2], "2026-12-04,,,300,12,3,120,12,15")
+            self.assertFalse(conteggi.scrivi(r))

@@ -1,0 +1,55 @@
+# Riepilogo giornaliero in CSV, ricalcolato da zero dai file di dati/ a ogni raccolta.
+import csv
+import glob
+import io
+import os
+
+from .comune import leggi_json
+
+CAMPI = ["data", "google_impressioni", "google_clic", "ig_copertura", "ig_visite_profilo", "ig_tocchi_link",
+         "ig_follower", "sito_visite", "sito_pagine_viste"]
+
+
+def _date(radice, sotto):
+    return {os.path.basename(p)[:-5] for p in glob.glob(f"{radice}/{sotto}/????-??-??.json")}
+
+
+def riga(radice, data):
+    r = {c: "" for c in CAMPI}
+    r["data"] = data
+    sc = leggi_json(f"{radice}/search-console/{data}.json")
+    if sc:
+        pagine = [x for s in sc["siti"].values() for x in s["pagine"]]
+        r["google_impressioni"] = sum(x["impressioni"] for x in pagine)
+        r["google_clic"] = sum(x["clic"] for x in pagine)
+    ig = leggi_json(f"{radice}/instagram/account/{data}.json")
+    if ig:
+        r["ig_copertura"] = ig.get("reach", "")
+        r["ig_visite_profilo"] = ig.get("profile_views", "")
+        r["ig_tocchi_link"] = ig.get("website_clicks", "")
+        r["ig_follower"] = ig.get("follower_alla_raccolta", "")
+    cf = leggi_json(f"{radice}/cloudflare/{data}.json")
+    if cf:
+        r["sito_visite"] = sum(x["visite"] for x in cf["righe"])
+        r["sito_pagine_viste"] = sum(x["pagine_viste"] for x in cf["righe"])
+    return r
+
+
+def scrivi(radice):
+    date = sorted(_date(radice, "search-console") | _date(radice, "instagram/account") | _date(radice, "cloudflare"))
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=CAMPI, lineterminator="\n")
+    w.writeheader()
+    for d in date:
+        w.writerow(riga(radice, d))
+    percorso = f"{radice}/conteggi.csv"
+    try:
+        with open(percorso, encoding="utf-8") as f:
+            if f.read() == buf.getvalue():
+                return False
+    except FileNotFoundError:
+        pass
+    os.makedirs(radice, exist_ok=True)
+    with open(percorso, "w", encoding="utf-8") as f:
+        f.write(buf.getvalue())
+    return True
