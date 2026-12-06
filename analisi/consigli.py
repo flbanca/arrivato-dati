@@ -205,6 +205,28 @@ def ig_tema_debole(c, s, oggi):
     return _tema(c, s, oggi, False)
 
 
+def _validi(c, s, oggi):
+    """I post che si possono confrontare: non sponsorizzati, usciti da più di una settimana, nelle ultime quattro."""
+    da, a = oggi - dt.timedelta(days=s["post_finestra_giorni"]), oggi - dt.timedelta(days=s["post_eta_giorni"])
+    return [p for p in c.get("post") or [] if not p.get("sponsorizzato") and p.get("copertura") is not None
+            and da <= dt.date.fromisoformat(p["pubblicato"]) <= a]
+
+
+def ig_condivisioni(c, s, oggi):
+    validi = _validi(c, s, oggi)
+    si = [p["copertura"] for p in validi if (p.get("condivisioni") or 0) > 0]
+    no = [p["copertura"] for p in validi if not (p.get("condivisioni") or 0)]
+    if min(len(si), len(no)) < s["condivisi_post_min"]:
+        return (f"Per capire quanto contano le condivisioni servono almeno {s['condivisi_post_min']} post condivisi "
+                f"e {s['condivisi_post_min']} no, usciti da più di una settimana.")
+    m_si, m_no = statistics.median(si), statistics.median(no)
+    if m_si < s["condivisi_forte"] * m_no:
+        return None
+    return {"fonte": "instagram", "titolo": "Fai più post da mandare a un amico",
+            "numeri": f"Un post condiviso almeno una volta arriva di solito a {_n(round(m_si))} persone, gli altri a {_n(round(m_no))}. "
+                      f"Nelle ultime quattro settimane sono stati condivisi {len(si)} post su {len(validi)}."}
+
+
 def ig_link(c, s, oggi):
     p = c.get("profilo")
     if not p or p["visite"] < s["profilo_visite_min"]:
@@ -220,7 +242,8 @@ def ig_link(c, s, oggi):
 REGOLE = [("ads-ferma", ads_ferma), ("ads-sposta", ads_sposta), ("ads-destinazione", ads_destinazione),
           ("coda-da-approvare", coda_da_approvare), ("coda-corta", coda_corta),
           ("google-vicina", google_vicina), ("google-titolo", google_titolo),
-          ("ig-tema-forte", ig_tema_forte), ("ig-tema-debole", ig_tema_debole), ("ig-link", ig_link)]
+          ("ig-condivisioni", ig_condivisioni), ("ig-tema-forte", ig_tema_forte), ("ig-tema-debole", ig_tema_debole),
+          ("ig-link", ig_link)]
 
 
 def consigli(contesto, soglie, oggi, regole=None):

@@ -141,6 +141,18 @@ class Instagram(unittest.TestCase):
         self.assertEqual(k.tema("Una gita in tram", temi), "Altri post")
         self.assertEqual(k.tema(None, temi), "Altri post")
 
+    def test_condivisioni(self):
+        p = lambda cop, cond, **k: {**post("Altri post", cop, **k), "condivisioni": cond}
+        pp = [p(150, 1), p(116, 2), p(110, 1), p(30, 0), p(26, 0), p(20, 0), p(22, None)]
+        self.assertEqual(k.ig_condivisioni({"post": pp}, S, OGGI), {
+            "fonte": "instagram", "titolo": "Fai più post da mandare a un amico",
+            "numeri": "Un post condiviso almeno una volta arriva di solito a 116 persone, gli altri a 24. Nelle ultime quattro settimane sono stati condivisi 3 post su 7."})
+        # Differenza piccola: niente consiglio. Meno di 3 condivisi, o solo sponsorizzati e recenti: si aspetta.
+        self.assertIsNone(k.ig_condivisioni({"post": [p(40, 1), p(45, 1), p(47, 1), p(30, 0), p(26, 0), p(24, 0)]}, S, OGGI))
+        self.assertRegex(k.ig_condivisioni({"post": pp[1:]}, S, OGGI), "^Per capire quanto contano le condivisioni")
+        fuori = [p(150, 1, sponsorizzato=True), p(116, 1, giorno="2026-12-02"), p(110, 1)] + pp[3:]
+        self.assertIsInstance(k.ig_condivisioni({"post": fuori}, S, OGGI), str)
+
     def test_link(self):
         self.assertEqual(k.ig_link({"profilo": {"visite": 100, "tocchi": 4}}, S, OGGI), {
             "fonte": "instagram", "titolo": "Rendi più chiaro il link nella bio di Instagram",
@@ -166,8 +178,8 @@ class Insieme(unittest.TestCase):
     def test_senza_dati_nessun_consiglio_e_nessun_errore(self):
         r = k.consigli({}, S, OGGI)
         self.assertEqual((r["consigli"], r["errori"]), ([], []))
-        # Dieci regole, otto frasi: le due sul calendario e le due sulle rubriche dicono la stessa cosa una volta sola.
-        self.assertEqual(len(r["in_attesa"]), 8)
+        # Undici regole, nove frasi: le due sul calendario e le due sulle rubriche dicono la stessa cosa una volta sola.
+        self.assertEqual(len(r["in_attesa"]), 9)
         for x in r["in_attesa"]:  # frasi intere: maiuscola e punto
             self.assertRegex(x["motivo"], r"^[A-ZÈ].*\.$")
         self.assertEqual([i for i, _ in k.REGOLE][:5], ["ads-ferma", "ads-sposta", "ads-destinazione", "coda-da-approvare", "coda-corta"])

@@ -279,6 +279,7 @@ def dati(radice_dati, oggi, coda=None):
         "post": post,
         "consigli": regole.consigli(contesto, soglie, oggi),
         "temi": regole.temi_tabella(contesto, soglie, oggi),
+        "rubriche": leggi_json(TEMI) or [],  # la pagina riconosce con le stesse regole la rubrica dei post in programma
         "imbuto": {str(n): _imbuto(conteggi, cartella_ads, ieri, n) for n in (7, 28)},
         "prov": [{"provenienza": k, "visite": v} for k, v in prov],
         "ai": [{"assistente": k, "visite": v} for k, v in ai],
