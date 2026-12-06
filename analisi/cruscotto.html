@@ -186,6 +186,8 @@ h2{font:700 21px/1.25 "Sora","Manrope",sans-serif;letter-spacing:-.01em;margin:0
 .pcal img,.pcal .vuota{width:96px;height:120px;border-radius:12px;object-fit:cover;background:var(--tint);display:block}
 .pcal .name{font-weight:600;font-size:15px;line-height:1.35}
 .pcal .sub{color:var(--ink-mute);font-size:13px;margin:4px 0 8px}
+.pcal .rub{display:block;color:var(--ink-soft);font-size:13px;line-height:1.4;margin:-2px 0 8px}
+.dlg #dlgrub{margin:10px 0 0}
 .pcal:focus-visible,.dlg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .dlg{width:min(940px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--rim);border-radius:24px;background:var(--bd-top);color:var(--ink);box-shadow:var(--shadow);overflow:auto}
 .dlg::backdrop{background:rgba(5,10,25,.6);backdrop-filter:blur(6px)}
@@ -320,7 +322,7 @@ footer a{color:var(--on-bd-accent)}
 <button type="button" class="freccia chiudi" id="dlgchiudi" aria-label="Chiudi"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></button>
 <div class="dlg-in">
 <div class="foto"><img id="dlgimg" alt=""><div class="giro" id="dlggiro"><button type="button" class="freccia" id="dlgprima" aria-label="Immagine prima"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg></button><span id="dlgconto" aria-live="polite"></span><button type="button" class="freccia" id="dlgdopo" aria-label="Immagine dopo"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg></button></div></div>
-<div><h3 id="dlgtitolo"></h3><div class="quando" id="dlgquando"></div><span id="dlgstato"></span><p class="dida" id="dlgdida"></p><p class="note" id="dlglink"></p></div>
+<div><h3 id="dlgtitolo"></h3><div class="quando" id="dlgquando"></div><span id="dlgstato"></span><p class="note" id="dlgrub"></p><p class="dida" id="dlgdida"></p><p class="note" id="dlglink"></p></div>
 </div>
 </dialog>
 </section>
@@ -508,7 +510,7 @@ const titolo = (r) => esc(r.titolo || `${r.tipo === "reel" ? "Reel" : "Post"} de
 document.getElementById("posts").innerHTML = P.map((r) => {
   const t = /^https:\/\//.test(r.link) ? `<a href="${esc(r.link)}">${titolo(r)}</a>` : titolo(r);
   const img = /^https:\/\/arriva-to\.it\//.test(r.immagine || "") ? `<img src="${esc(r.immagine)}" alt="" loading="lazy" width="56" height="70">` : `<span class="vuota"></span>`;
-  return `<div class="prow">${img}<div class="testo"><div class="name">${t}</div><div class="sub">${esc(gm(r.pubblicato))} · ${esc(r.tipo)}${r.tema && r.tema !== "Altri post" ? ` · ${esc(r.tema)}` : ""}${r.sponsorizzato ? ` · sponsorizzato` : ""}</div><div class="track"><div class="fill" style="width:${(r.cop / maxP * 100).toFixed(1)}%"></div></div></div><div class="num">${esc(nf(r.cop))}<span>persone</span></div></div>`;
+  return `<div class="prow">${img}<div class="testo"><div class="name">${t}</div><div class="sub">${esc(gm(r.pubblicato))} · ${esc(r.tipo)}${r.tema && r.tema !== "Altri post" ? ` · ${esc(r.tema)}` : ""}${r.sponsorizzato ? ` · sponsorizzato` : ""}${+r.condivisioni ? ` · ${+r.condivisioni === 1 ? "condiviso 1 volta" : `condiviso ${nf(r.condivisioni)} volte`}` : ""}</div><div class="track"><div class="fill" style="width:${(r.cop / maxP * 100).toFixed(1)}%"></div></div></div><div class="num">${esc(nf(r.cop))}<span>persone</span></div></div>`;
 }).join("");
 // Temi: la mediana della copertura per rubrica contro quella di tutti i post (la riga verticale).
 const TM = D.temi || { temi: [], tutti: null, post: 0 };
@@ -572,6 +574,18 @@ const miniCal = (x) => immaginiCal(x)[0] || "";
 const daApprovare = (x) => x.status === "scheduled" && x.approved !== true && Array.isArray(x.check_before) && x.check_before.length > 0;
 const statoCal = (x) => x.status === "published" ? ["uscito", "", false] : x.approved === true ? ["approvato", " ok", false]
   : daApprovare(x) ? ["da approvare", " attesa", true] : ["in programma", "", false];
+// Rubrica di un post in programma (stesse regole della raccolta) e a quante persone arrivano di solito i post usciti.
+const rubricaCal = (x) => {
+  if (x.type === "story") return "";
+  const prima = String(x.caption || "").trim().split("\n")[0];
+  const r = (D.rubriche || []).find((t) => (t.inizia_con || []).some((i) => prima.startsWith(i)));
+  if (!r) return "";
+  const m = ((D.temi || {}).temi || []).find((t) => t.tema === r.tema);
+  if (!m) return `Rubrica «${r.tema}»: non ci sono ancora numeri. Contiamo solo i post non sponsorizzati usciti da più di una settimana.`;
+  return m.pochi
+    ? `Rubrica «${r.tema}»: ${m.post === 1 ? "l'unico post che possiamo contare è arrivato" : `i ${m.post} post che possiamo contare sono arrivati di solito`} a ${nf(m.mediana)} persone.`
+    : `Rubrica «${r.tema}»: di solito arriva a ${nf(m.mediana)} persone, gli altri post a ${nf(D.temi.tutti)}.`;
+};
 const nomeCal = (x) => titoloCal(x.caption || x.alt_text || x.id).replace(/^Storia:\s*/, "");
 const dlg = document.getElementById("postdlg");
 let dlgFoto = [], dlgAlt = [], dlgN = 0;
@@ -592,6 +606,8 @@ const apriPost = (x) => {
   document.getElementById("dlgtitolo").textContent = nomeCal(x);
   document.getElementById("dlgquando").textContent = `${GIORNI[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()]} ${d} ${MESI[m - 1]}, ${x.publish_at.slice(11, 16)} · ${TIPI_CAL[x.type] || x.type}${x.type === "reel" ? " (copertina)" : ""}`;
   document.getElementById("dlgstato").innerHTML = `<span class="stato${cl}">${st}</span>`;
+  document.getElementById("dlgrub").textContent = rubricaCal(x);
+  document.getElementById("dlgrub").hidden = !rubricaCal(x);
   document.getElementById("dlgdida").textContent = String(x.caption || "").trim();
   const ig = x.result && x.result.ig && x.result.ig.url;
   document.getElementById("dlglink").innerHTML = typeof ig === "string" && ig.startsWith("https://www.instagram.com/") ? `<a href="${esc(ig)}" rel="noopener">Apri su Instagram</a>` : "";
@@ -619,7 +635,7 @@ fetch(CODA, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.st
       const foto = immaginiCal(x), [st, cl] = statoCal(x);
       const mini = foto[0] ? `<img src="${esc(foto[0])}" alt="" loading="lazy" width="96" height="120">` : `<span class="vuota"></span>`;
       const tipo = (TIPI_CAL[x.type] || x.type) + (foto.length > 1 ? `, ${foto.length} immagini` : "");
-      return `<button type="button" class="pcal" data-i="${i}">${mini}<span><span class="name">${esc(nomeCal(x))}</span><span class="sub" style="display:block">${esc(x.publish_at.slice(11, 16))} · ${esc(tipo)}</span><span class="stato${cl}">${st}</span></span></button>`;
+      return `<button type="button" class="pcal" data-i="${i}">${mini}<span><span class="name">${esc(nomeCal(x))}</span><span class="sub" style="display:block">${esc(x.publish_at.slice(11, 16))} · ${esc(tipo)}</span>${rubricaCal(x) ? `<span class="rub">${esc(rubricaCal(x))}</span>` : ""}<span class="stato${cl}">${st}</span></span></button>`;
     }).join("") : `<p class="note">Niente in programma.</p>`);
     box.querySelectorAll(".pcal").forEach((b) => b.addEventListener("click", () => apriPost(l[+b.dataset.i])));
   };
