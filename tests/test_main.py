@@ -82,7 +82,8 @@ class Esegui(unittest.TestCase):
 
 
 AMB_TUTTI = {"GSC_SERVICE_ACCOUNT": json.dumps({"client_email": "a", "private_key": "k"}), "CF_API_TOKEN": "t",
-             "CF_ACCOUNT_ID": "a", "META_INSIGHTS_TOKEN": "m"}
+             "CF_ACCOUNT_ID": "a", "META_INSIGHTS_TOKEN": "m", "ASC_KEY_ID": "K", "ASC_ISSUER_ID": "I",
+             "ASC_PRIVATE_KEY": "-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n"}
 
 
 class Finestre(unittest.TestCase):
@@ -112,7 +113,9 @@ class Finestre(unittest.TestCase):
                 mock.patch.object(principale.search_console, "raccogli", side_effect=sc), \
                 mock.patch.object(principale.cloudflare, "raccogli", side_effect=cf), \
                 mock.patch.object(principale.meta, "raccogli_instagram", side_effect=ig), \
-                mock.patch.object(principale.meta, "raccogli_facebook", side_effect=fb):
+                mock.patch.object(principale.meta, "raccogli_facebook", side_effect=fb), \
+                mock.patch.object(principale.app_store, "token", return_value="J"), \
+                mock.patch.object(principale.app_store, "raccogli", return_value=[]):
             if prepara:
                 prepara(r)
             esito = principale.esegui(list(argv), AMB_TUTTI, adesso=ADESSO, radice=r)
@@ -190,6 +193,23 @@ class Redazione(unittest.TestCase):
             self.assertNotIn(pezzo, msg)
         self.assertIn("token ***", msg)
         self.assertIn("id ***", msg)
+
+    def test_token_e_chiave_app_store_mascherati(self):
+        chiave = "-----BEGIN PRIVATE KEY-----\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49\n-----END PRIVATE KEY-----\n"
+        token = "eyJhbGciOiJFUzI1NiJ9.CORPO.FIRMA"
+
+        def raccogli(app, t, cartella, http, oggi=None):
+            raise principale.ErroreFonte(f"token {t} chiave {chiave}")
+
+        amb = {"ASC_KEY_ID": "KEYID12345", "ASC_ISSUER_ID": "issuer-uuid-1234", "ASC_PRIVATE_KEY": chiave}
+        with tempfile.TemporaryDirectory() as r, \
+                mock.patch.object(principale.app_store, "token", return_value=token), \
+                mock.patch.object(principale.app_store, "raccogli", side_effect=raccogli):
+            esito = principale.esegui([], amb, adesso=ADESSO, radice=r)
+        msg = esito["app-store"]
+        self.assertTrue(msg.startswith("errore: token ***"), msg)
+        for pezzo in (token, "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49"):
+            self.assertNotIn(pezzo, msg)
 
     def test_esito_vecchio_cancellato_se_la_raccolta_si_ferma(self):
         with tempfile.TemporaryDirectory() as r, \
