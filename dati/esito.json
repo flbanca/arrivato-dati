@@ -4,7 +4,7 @@
     "cloudflare": "ok",
     "facebook": "ok",
     "google": "ok",
-    "inserzioni": "errore: GET https://graph.facebook.com/v27.0/act_404959949561786: HTTP 403 {\"error\":{\"message\":\"(#200) Ad account owner has NOT grant ads_management or ads_read permission, refer to https:\\/\\/developers.facebook.com\\/docs\\/marketing-api\\/get-started\\/authorization\\/#permissions-and-features for details.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AIPeqsiuR4nViFON2O0vb0B\"}}",
+    "inserzioni": "ok",
     "instagram": "ok"
   },
   "giorno": "2026-12-06"

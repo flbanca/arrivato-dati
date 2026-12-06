@@ -1,0 +1,62 @@
+{
+  "data": "2026-12-05",
+  "righe": [
+    {
+      "annuncio": "Post di Instagram: Gita in tram della domenica:...",
+      "azioni": {
+        "comment": 1,
+        "link_click": 34,
+        "onsite_conversion.post_net_comment": 1,
+        "onsite_conversion.post_net_like": 3,
+        "onsite_conversion.post_net_save": 1,
+        "onsite_conversion.post_save": 1,
+        "page_engagement": 39,
+        "post_engagement": 39,
+        "post_interaction_gross": 5,
+        "post_interaction_net": 5,
+        "post_reaction": 3
+      },
+      "campagna": "Post di Instagram: Gita in tram della domenica:...",
+      "clic": 30,
+      "clic_link": 34,
+      "copertura": 445,
+      "id": "52561045819171",
+      "impressioni": 521,
+      "spesa": 1.81
+    },
+    {
+      "annuncio": "Post di Instagram: Weekend a Torino: 3 cose da...",
+      "azioni": {
+        "onsite_conversion.post_net_like": 7,
+        "page_engagement": 7,
+        "post_engagement": 7,
+        "post_interaction_gross": 7,
+        "post_interaction_net": 7,
+        "post_reaction": 7
+      },
+      "campagna": "Post di Instagram: Weekend a Torino: 3 cose da...",
+      "clic": 0,
+      "clic_link": 0,
+      "copertura": 95,
+      "id": "52561132803971",
+      "impressioni": 102,
+      "spesa": 0.9
+    },
+    {
+      "annuncio": "Post di Instagram: Due nuove stelle a Torino...",
+      "azioni": {
+        "link_click": 2,
+        "page_engagement": 2,
+        "post_engagement": 2
+      },
+      "campagna": "Post di Instagram: Due nuove stelle a Torino...",
+      "clic": 2,
+      "clic_link": 2,
+      "copertura": 34,
+      "id": "52560613918371",
+      "impressioni": 34,
+      "spesa": 0.14
+    }
+  ],
+  "valuta": "EUR"
+}

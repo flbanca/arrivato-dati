@@ -1,0 +1,60 @@
+{
+  "data": "2026-12-01",
+  "righe": [
+    {
+      "annuncio": "Post di Instagram: Come si usa arrivaTO · Avviso...",
+      "azioni": {
+        "onsite_conversion.post_net_like": 22,
+        "onsite_conversion.post_unlike": 2,
+        "page_engagement": 31,
+        "post_engagement": 31,
+        "post_interaction_gross": 24,
+        "post_interaction_net": 22,
+        "post_reaction": 24,
+        "video_view": 7
+      },
+      "campagna": "Post di Instagram: Come si usa arrivaTO · Avviso...",
+      "clic": 0,
+      "clic_link": 0,
+      "copertura": 111,
+      "id": "52560181855771",
+      "impressioni": 129,
+      "spesa": 5.39
+    },
+    {
+      "annuncio": "[01/12/2026] Promozione di Arrivato.app",
+      "azioni": {
+        "like": 10,
+        "onsite_conversion.post_net_like": 1,
+        "page_engagement": 11,
+        "post_engagement": 1,
+        "post_interaction_gross": 1,
+        "post_interaction_net": 1,
+        "post_reaction": 1
+      },
+      "campagna": "[01/12/2026] Promozione di Arrivato.app",
+      "clic": 4,
+      "clic_link": 0,
+      "copertura": 38,
+      "id": "52560181490771",
+      "impressioni": 42,
+      "spesa": 2.87
+    },
+    {
+      "annuncio": "Promozione del sito Web: www.fb.com/61596681000996",
+      "azioni": {
+        "link_click": 10,
+        "page_engagement": 10,
+        "post_engagement": 10
+      },
+      "campagna": "[01/12/2026] Promozione di www.fb.com/61596681000996",
+      "clic": 18,
+      "clic_link": 10,
+      "copertura": 307,
+      "id": "52560288052971",
+      "impressioni": 340,
+      "spesa": 0.66
+    }
+  ],
+  "valuta": "EUR"
+}

@@ -1,0 +1,26 @@
+{
+  "data": "2026-12-02",
+  "righe": [
+    {
+      "annuncio": "Promozione del sito Web: www.fb.com/61596681000996",
+      "azioni": {
+        "like": 3,
+        "link_click": 38,
+        "onsite_conversion.post_net_like": 2,
+        "page_engagement": 43,
+        "post_engagement": 40,
+        "post_interaction_gross": 2,
+        "post_interaction_net": 2,
+        "post_reaction": 2
+      },
+      "campagna": "[01/12/2026] Promozione di www.fb.com/61596681000996",
+      "clic": 85,
+      "clic_link": 38,
+      "copertura": 1044,
+      "id": "52560288052971",
+      "impressioni": 1275,
+      "spesa": 2.66
+    }
+  ],
+  "valuta": "EUR"
+}

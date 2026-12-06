@@ -1,0 +1,40 @@
+{
+  "data": "2026-12-03",
+  "righe": [
+    {
+      "annuncio": "Post di Instagram: Due nuove stelle a Torino...",
+      "azioni": {
+        "link_click": 14,
+        "page_engagement": 14,
+        "post_engagement": 14
+      },
+      "campagna": "Post di Instagram: Due nuove stelle a Torino...",
+      "clic": 14,
+      "clic_link": 14,
+      "copertura": 428,
+      "id": "52560613918371",
+      "impressioni": 526,
+      "spesa": 1.39
+    },
+    {
+      "annuncio": "Promozione del sito Web: www.fb.com/61596681000996",
+      "azioni": {
+        "link_click": 14,
+        "onsite_conversion.post_net_save": 2,
+        "onsite_conversion.post_save": 2,
+        "page_engagement": 16,
+        "post_engagement": 16,
+        "post_interaction_gross": 2,
+        "post_interaction_net": 2
+      },
+      "campagna": "[01/12/2026] Promozione di www.fb.com/61596681000996",
+      "clic": 21,
+      "clic_link": 14,
+      "copertura": 397,
+      "id": "52560288052971",
+      "impressioni": 408,
+      "spesa": 0.85
+    }
+  ],
+  "valuta": "EUR"
+}

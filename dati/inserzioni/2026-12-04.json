@@ -1,0 +1,25 @@
+{
+  "data": "2026-12-04",
+  "righe": [
+    {
+      "annuncio": "Post di Instagram: Due nuove stelle a Torino...",
+      "azioni": {
+        "link_click": 16,
+        "onsite_conversion.post_net_like": 3,
+        "page_engagement": 19,
+        "post_engagement": 19,
+        "post_interaction_gross": 3,
+        "post_interaction_net": 3,
+        "post_reaction": 3
+      },
+      "campagna": "Post di Instagram: Due nuove stelle a Torino...",
+      "clic": 16,
+      "clic_link": 16,
+      "copertura": 475,
+      "id": "52560613918371",
+      "impressioni": 557,
+      "spesa": 1.88
+    }
+  ],
+  "valuta": "EUR"
+}
