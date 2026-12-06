@@ -4,247 +4,55 @@
     {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 1,
+      "pagine_viste": 10,
       "percorso": "/eventi/sfera-ebbasta-inalpi-arena-30-gennaio-2027.html",
       "provenienza": "arriva-to.it",
       "visite": 0
     },
     {
       "dispositivo": "desktop",
-      "paese": "SE",
-      "pagine_viste": 1,
-      "percorso": "/",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "GB",
-      "pagine_viste": 1,
-      "percorso": "/accessibilita.html",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "PL",
-      "pagine_viste": 1,
-      "percorso": "/",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "GB",
-      "pagine_viste": 1,
-      "percorso": "/android.html",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/come-arrivare/museo-egizio.html",
-      "provenienza": "www.google.com",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "US",
-      "pagine_viste": 1,
-      "percorso": "/come-arrivare/",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "CA",
-      "pagine_viste": 1,
-      "percorso": "/",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "US",
-      "pagine_viste": 1,
-      "percorso": "/arrivato-app/",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "mobile",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/",
-      "provenienza": "arriva-to.it",
-      "visite": 0
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 2,
+      "pagine_viste": 10,
       "percorso": "/come-arrivare/stadi-e-arene/",
       "provenienza": "",
-      "visite": 2
+      "visite": 10
     },
     {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 4,
-      "percorso": "/come-arrivare/parchi/",
-      "provenienza": "arriva-to.it",
-      "visite": 0
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/locali/unforgettable.html",
-      "provenienza": "arriva-to.it",
-      "visite": 0
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/come-arrivare/museo-egizio.html",
-      "provenienza": "arriva-to.it",
-      "visite": 0
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/come-arrivare/zona/ovest/",
-      "provenienza": "www.google.com",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 4,
-      "percorso": "/",
-      "provenienza": "",
-      "visite": 4
-    },
-    {
-      "dispositivo": "mobile",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 1,
+      "pagine_viste": 10,
       "percorso": "/eventi/",
       "provenienza": "www.google.com",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "US",
-      "pagine_viste": 7,
-      "percorso": "/privacy.html",
-      "provenienza": "",
-      "visite": 7
+      "visite": 10
     },
     {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 2,
+      "pagine_viste": 10,
       "percorso": "/",
-      "provenienza": "arriva-to.it",
-      "visite": 0
-    },
-    {
-      "dispositivo": "mobile",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/",
-      "provenienza": "facebook.com",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/supporto.html",
-      "provenienza": "arriva-to.it",
-      "visite": 0
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 2,
-      "percorso": "/",
-      "provenienza": "www.google.com",
-      "visite": 2
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 2,
-      "percorso": "/eventi/cesare-cremonini-inalpi-arena-09-dicembre-2026.html",
-      "provenienza": "www.google.com",
-      "visite": 2
-    },
-    {
-      "dispositivo": "mobile",
-      "paese": "IT",
-      "pagine_viste": 7,
-      "percorso": "/eventi/villaggio-di-natale-2026.html",
-      "provenienza": "",
-      "visite": 7
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "DE",
-      "pagine_viste": 3,
-      "percorso": "/",
-      "provenienza": "",
-      "visite": 3
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 5,
-      "percorso": "/come-arrivare/stazioni-e-aeroporto/",
       "provenienza": "arriva-to.it",
       "visite": 0
     },
     {
       "dispositivo": "desktop",
       "paese": "US",
-      "pagine_viste": 28,
+      "pagine_viste": 40,
       "percorso": "/",
       "provenienza": "",
-      "visite": 28
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/eventi/",
-      "provenienza": "arriva-to.it",
-      "visite": 0
+      "visite": 40
     },
     {
       "dispositivo": "desktop",
       "paese": "US",
-      "pagine_viste": 4,
+      "pagine_viste": 20,
       "percorso": "/come-arrivare/",
       "provenienza": "www.google.com",
-      "visite": 4
+      "visite": 20
     },
     {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 29,
+      "pagine_viste": 20,
       "percorso": "/come-arrivare/",
       "provenienza": "arriva-to.it",
       "visite": 0
@@ -252,7 +60,7 @@
     {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 3,
+      "pagine_viste": 10,
       "percorso": "/come-arrivare/stadi-e-arene/",
       "provenienza": "arriva-to.it",
       "visite": 0
@@ -260,24 +68,8 @@
     {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 3,
+      "pagine_viste": 10,
       "percorso": "/come-arrivare/musei/",
-      "provenienza": "arriva-to.it",
-      "visite": 0
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 4,
-      "percorso": "/locali/",
-      "provenienza": "arriva-to.it",
-      "visite": 0
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/locali/i-topi-non-avevano-nipoti.html",
       "provenienza": "arriva-to.it",
       "visite": 0
     },
@@ -292,58 +84,18 @@
     {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/eventi/cesare-cremonini-inalpi-arena-09-dicembre-2026.html",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/come-arrivare/",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "mobile",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 3,
+      "pagine_viste": 10,
       "percorso": "/come-arrivare/universita-e-ospedali/",
       "provenienza": "arriva-to.it",
       "visite": 0
     },
     {
-      "dispositivo": "mobile",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/eventi/cesare-cremonini-inalpi-arena-09-dicembre-2026.html",
-      "provenienza": "www.google.com",
-      "visite": 1
-    },
-    {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 6,
+      "pagine_viste": 10,
       "percorso": "/come-arrivare/piazze-e-mercati/",
       "provenienza": "arriva-to.it",
       "visite": 0
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "FR",
-      "pagine_viste": 1,
-      "percorso": "/privacy.html",
-      "provenienza": "",
-      "visite": 1
     }
   ]
 }
