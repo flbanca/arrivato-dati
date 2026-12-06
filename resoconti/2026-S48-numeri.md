@@ -49,7 +49,7 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 27/11 | FEED | 2026-11-26-nuovo-in-citta | 8 | 21 (mediana 29) | 40 | 0 | 0 |
 | 28/11 | FEED | 2026-11-28-maratona | 7 | 19 (mediana 29) | 31 | 0 | 0 |
 | 28/11 | FEED | 2026-11-21-stelle | 7 | 144 (mediana 29) | 181 | 0 | 1 |
-| 29/11 | FEED | 2026-11-29-panettoni | 7 | 20 (mediana 29) | 32 | 0 | 0 |
+| 29/11 | FEED | 2026-11-29-panettoni | 7 | 23 (mediana 29) | 34 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 

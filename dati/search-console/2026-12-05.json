@@ -52,6 +52,16 @@
           "page": "https://arriva-to.it/come-arrivare/",
           "posizione": 11.0,
           "query": "fermata 601"
+        },
+        {
+          "clic": 0,
+          "country": "mex",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 16.0,
+          "query": "gtt torino metro orari"
         }
       ],
       "pagine": [
@@ -93,9 +103,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/",
-          "posizione": 5.5
+          "posizione": 9.0
         },
         {
           "clic": 0,
