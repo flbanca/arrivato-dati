@@ -96,6 +96,34 @@ section.card{margin-bottom:22px}
 .kpi .s{color:var(--ink-mute);font-size:14px;line-height:1.4;margin-top:4px}
 .kpi .d{font-size:13px;font-weight:700;line-height:1.4;margin-top:6px;color:var(--ink-soft)}
 .kpi .d.meglio{color:var(--good)}
+.fare{list-style:none;margin:0;padding:0;counter-reset:fare}
+.fare li{counter-increment:fare;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--hair)}
+.fare li:last-child{border-bottom:0}
+.fare li::before{content:counter(fare);display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:linear-gradient(180deg,var(--tile-a),var(--tile-b));color:#fff;font:700 16px/1 "Sora",sans-serif}
+.fare .t{font:700 18px/1.3 "Sora","Manrope",sans-serif}
+.fare .n{color:var(--ink-soft);font-size:15px;margin-top:3px}
+.fare button,.attese summary{font:700 14px/1 "Manrope",sans-serif;color:var(--accent-text);background:none;border:0;padding:12px 0;cursor:pointer;white-space:nowrap}
+.fare button:focus-visible,.attese summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){.fare li{grid-template-columns:36px minmax(0,1fr)}.fare button{grid-column:2;justify-self:start;padding:6px 0}}
+.attese{margin-top:6px}.attese summary{padding:10px 0}
+.attese ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink-mute)}
+.attese li{padding:6px 0;border-bottom:1px solid var(--hair)}.attese li:last-child{border-bottom:0}
+.attese b{color:var(--ink);font-weight:700}
+:root{--f-google:#1A6CFF;--f-instagram:#D9480F;--f-inserzioni:#12907F}
+:root[data-tema=scuro]{--f-google:#4F8BFF;--f-instagram:#E8793A;--f-inserzioni:#22A99A}
+@media (prefers-color-scheme:dark){:root:not([data-tema=chiaro]){--f-google:#4F8BFF;--f-instagram:#E8793A;--f-inserzioni:#22A99A}}
+.passo{padding:12px 0 4px}
+.passo .testa{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+.passo .testa .v{font:700 22px/1 "Sora",sans-serif;font-variant-numeric:tabular-nums}
+.passo .barra{display:flex;gap:2px;height:22px;margin:8px 0 6px}
+.passo .barra i{display:block;min-width:4px;border-radius:4px;background:var(--ink-mute)}
+.passo .barra i.google{background:var(--f-google)}.passo .barra i.instagram{background:var(--f-instagram)}.passo .barra i.inserzioni{background:var(--f-inserzioni)}
+.passo .barra.vuota{border:1px dashed var(--ink-mute);border-radius:4px;opacity:.5}
+.passo .parti{font-size:13px;color:var(--ink-mute)}
+.salto{font-size:13px;font-weight:700;color:var(--ink-soft);padding:2px 0 2px 2px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{width:12px;height:12px;border-radius:3px}
 .periodo{display:flex;gap:2px;margin-left:auto;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--shadow)}
 .periodo button{height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--on-bd-mute);font:700 14px/1 "Manrope",sans-serif;cursor:pointer;white-space:nowrap}
 .periodo button[aria-pressed=true]{background:linear-gradient(180deg,var(--tile-a),var(--tile-b));color:#fff}
@@ -201,6 +229,20 @@ footer a{color:var(--on-bd-accent)}
 <div class="kpis" id="kpis"></div>
 
 <div class="filtri"><div class="fonti" role="group" aria-label="Mostra i numeri di"><button type="button" data-f="tutto" aria-label="Tutte le fonti"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z"/></svg></button><button type="button" data-f="google" aria-label="Ricerche su Google"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button><button type="button" data-f="sito" aria-label="Visite al sito"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg></button><button type="button" data-f="instagram" aria-label="Post su Instagram"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H638l-73-80H395l-73 80H160v480Zm320-240Z"/></svg></button><button type="button" data-f="inserzioni" aria-label="Inserzioni su Meta"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M720-440v-80h160v80H720Zm48 280-128-96 48-64 128 96-48 64Zm-80-480-48-64 128-96 48 64-128 96ZM200-200v-160h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l200-120v480L320-360h-40v160h-80Zm240-182v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z"/></svg></button><button type="button" data-f="app" aria-label="Download dall'App Store"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg></button><button type="button" data-f="calendario" aria-label="Calendario dei post"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button></div><span class="etichetta" id="etichetta" aria-hidden="true"></span><div class="periodo" role="group" aria-label="Periodo dei numeri in alto"><button type="button" data-n="7">7 giorni</button><button type="button" data-n="28">28 giorni</button></div></div>
+
+<section class="card" data-fonte="tutto">
+<h2>Cosa fare adesso</h2>
+<p class="note" id="farenote"></p>
+<ol class="fare" id="fare"></ol>
+<details class="attese" id="attese"><summary></summary><ul></ul></details>
+</section>
+
+<section class="card" data-fonte="tutto">
+<h2>Dove si perde la gente</h2>
+<p class="note" id="imbnote"></p>
+<div class="legenda" aria-hidden="true"><span><i style="background:var(--f-google)"></i>Google</span><span><i style="background:var(--f-instagram)"></i>Instagram</span><span><i style="background:var(--f-inserzioni)"></i>Inserzioni</span></div>
+<div id="imbuto"></div>
+</section>
 
 <section class="card" data-fonte="google">
 <h2>Quante volte Google ha mostrato il sito, giorno per giorno</h2>
@@ -325,9 +367,45 @@ const disegnaKpi = (n) => {
   document.querySelector("h1").textContent = gi ? `Google ci ha mostrato ${nf(gi.valore)} volte in ${giorni} giorni` : "arrivaTO, i numeri";
   if (gi) document.getElementById("lead").innerHTML = `Dal ${esc(gm(gi.dal))} al ${esc(gm(gi.al))} il sito è comparso <b>${esc(nf(gi.valore))}</b> volte nelle ricerche e <b>${esc(nf(gc.valore))}</b> persone ci hanno cliccato${gi.delta != null ? ` (${esc(conf)})` : ""}.`;
   document.querySelectorAll(".periodo button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === n)));
+  disegnaImbuto(n);
+};
+// Imbuto: cinque passi negli stessi giorni. Le barre hanno la stessa scala; una fonte senza dati non è uno zero.
+const NOMI_FONTE = { google: "Google", instagram: "Instagram", inserzioni: "inserzioni", sito: "sito", app: "App Store" };
+const disegnaImbuto = (n) => {
+  const I = (D.imbuto || {})[n];
+  if (!I) return;
+  const max = Math.max(1, ...I.passi.map((p) => p.totale || 0));
+  let prima = null, h = "";
+  I.passi.forEach((p) => {
+    if (p.totale != null && prima && p.totale > 0 && p.totale < prima) h += `<div class="salto">${prima / p.totale >= 2 ? `1 su ${nf(Math.round(prima / p.totale))}` : `${Math.round(p.totale / prima * 100)} su 100`}</div>`;
+    const piene = p.parti.filter((x) => x.valore != null);
+    const barra = p.totale == null ? `<div class="barra vuota"></div>`
+      : `<div class="barra">${piene.map((x) => `<i class="${esc(x.fonte)}" style="width:${(x.valore / max * 100).toFixed(2)}%" title="${esc(NOMI_FONTE[x.fonte] || x.fonte)}: ${esc(nf(x.valore))}"></i>`).join("")}</div>`;
+    const parti = p.totale == null ? "in arrivo" : p.parti.length > 1 ? p.parti.map((x) => `${NOMI_FONTE[x.fonte] || x.fonte} ${x.valore == null ? "n.d." : nf(x.valore)}`).join(" · ") : "";
+    h += `<div class="passo"><div class="testa"><span>${esc(p.passo)}</span><span class="v">${p.totale == null ? "n.d." : esc(nf(p.totale))}</span></div>${barra}<div class="parti">${esc(parti)}</div></div>`;
+    if (p.totale != null) prima = p.totale;
+  });
+  document.getElementById("imbuto").innerHTML = h;
+  document.getElementById("imbnote").textContent = `Dal ${gm(I.dal)} al ${gm(I.al)}. Ogni passo viene da una fonte diversa: non sono le stesse persone seguite una per una.`;
 };
 document.querySelectorAll(".periodo button").forEach((b) => b.addEventListener("click", () => disegnaKpi(+b.dataset.n)));
 disegnaKpi(7);
+
+// Consigli: regole fisse calcolate dalla raccolta. In pagina i primi tre; gli altri e le regole senza dati sotto.
+const C = D.consigli || { consigli: [], in_attesa: [] };
+const NOMI_SEZIONE = { google: "Google", sito: "sito", instagram: "Instagram", inserzioni: "inserzioni", app: "App Store", calendario: "calendario" };
+const voce = (c) => `<li><div><div class="t">${esc(c.titolo)}</div><div class="n">${esc(c.numeri)}</div></div><button type="button" data-vai="${esc(c.fonte)}">Vedi ${esc(NOMI_SEZIONE[c.fonte] || c.fonte)}</button></li>`;
+document.getElementById("fare").innerHTML = C.consigli.slice(0, 3).map(voce).join("");
+const regole = C.consigli.length + C.in_attesa.length;
+document.getElementById("farenote").textContent = C.consigli.length
+  ? `Regole fisse sui numeri di questa pagina, ricalcolate ogni mattina. Nessuna AI.`
+  : `Oggi nessuna regola segnala qualcosa. Sono regole fisse sui numeri di questa pagina, ricalcolate ogni mattina.`;
+const altri = C.consigli.slice(3), attese = document.getElementById("attese");
+attese.hidden = !altri.length && !C.in_attesa.length;
+attese.querySelector("summary").textContent = [altri.length ? `${altri.length === 1 ? "Un altro consiglio" : `Altri ${altri.length} consigli`}` : "",
+  C.in_attesa.length ? `${C.in_attesa.length} ${C.in_attesa.length === 1 ? "regola senza" : "regole senza"} dati sufficienti` : ""].filter(Boolean).join(" · ");
+attese.querySelector("ul").innerHTML = altri.map((c) => `<li><b>${esc(c.titolo)}.</b> ${esc(c.numeri)}</li>`).join("")
+  + C.in_attesa.map((r) => `<li><b>${esc(r.nome)}:</b> ${esc(r.motivo)}.</li>`).join("");
 
 const maxI = Math.max(1, ...G.map((r) => r.i || 0));
 document.getElementById("gcols").innerHTML = G.map((r) => r.i == null
@@ -395,7 +473,10 @@ const urlCal = (img) => /^img\/[A-Za-z0-9._-]+\.(jpg|jpeg|png)$/.test(img || "")
 const immaginiCal = (x) => (Array.isArray(x.images) && x.images.length ? x.images : [x.cover || x.image]).map(urlCal).filter(Boolean);
 const miniCal = (x) => immaginiCal(x)[0] || "";
 // [parola, classe del pallino, in attesa?]
-const statoCal = (x) => x.status === "published" ? ["uscito", "", false] : x.approved === true ? ["approvato", " ok", false] : ["da approvare", " attesa", true];
+// Si approva solo ciò che ha controlli da fare (check_before): il resto esce da sé.
+const daApprovare = (x) => x.status === "scheduled" && x.approved !== true && Array.isArray(x.check_before) && x.check_before.length > 0;
+const statoCal = (x) => x.status === "published" ? ["uscito", "", false] : x.approved === true ? ["approvato", " ok", false]
+  : daApprovare(x) ? ["da approvare", " attesa", true] : ["in programma", "", false];
 const nomeCal = (x) => titoloCal(x.caption || x.alt_text || x.id).replace(/^Storia:\s*/, "");
 const dlg = document.getElementById("postdlg");
 let dlgFoto = [], dlgAlt = [], dlgN = 0;
@@ -476,7 +557,7 @@ fetch(CODA, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.st
     return [po ? `${po} post` : "", st ? `${st} ${st === 1 ? "storia" : "storie"}` : ""].filter(Boolean).join(" e ");
   };
   const prossimi = tutti.filter((x) => x.status === "scheduled" && x.publish_at.slice(0, 10) >= oggiRoma);
-  const attesa = prossimi.filter((x) => x.approved !== true);
+  const attesa = prossimi.filter(daApprovare);
   document.getElementById("calnote").textContent = prossimi.length
     ? `In programma: ${conto(prossimi)}.${attesa.length ? ` Da approvare: ${conto(attesa)}, con il bordo blu.` : " Tutto approvato."} Tocca un giorno, poi un post per aprirlo.`
     : "Nessun post in programma.";
@@ -503,6 +584,12 @@ scelte.forEach((b) => {
 scelte.forEach((b) => b.addEventListener("click", () => {
   mostra(b.dataset.f);
   history.replaceState(null, "", b.dataset.f === "tutto" ? location.pathname : "#" + b.dataset.f);
+}));
+// «Vedi Google» in un consiglio: apre quella sezione e porta lì.
+document.querySelectorAll("[data-vai]").forEach((b) => b.addEventListener("click", () => {
+  mostra(b.dataset.vai);
+  history.replaceState(null, "", "#" + b.dataset.vai);
+  document.querySelector(".filtri").scrollIntoView({ block: "start" });
 }));
 mostra(location.hash.slice(1));
 

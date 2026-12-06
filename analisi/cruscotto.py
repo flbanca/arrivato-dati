@@ -6,11 +6,15 @@ import json
 import os
 import re
 
+from analisi import consigli as regole
 from analisi import google, periodi, sito, social
 from raccolta.comune import leggi_json
 
 INIZIO = dt.date(2026, 11, 22)  # primo giorno di Search Console
 MODELLO = os.path.join(os.path.dirname(__file__), "cruscotto.html")
+SOGLIE = os.path.join(os.path.dirname(__file__), "soglie.json")
+TEMI = os.path.join(os.path.dirname(__file__), "temi.json")
+SOCIAL = ("facebook.com", "instagram.com")  # provenienze: anche m.facebook.com, l.instagram.com…
 TIPI = {"FEED": "post", "CAROUSEL_ALBUM": "carosello", "REELS": "reel"}
 SITO_SOCIAL = "https://arriva-to.it/social/"
 TIPI_CODA = {"feed": "post", "carousel": "carosello", "reel": "reel"}
@@ -26,7 +30,7 @@ def _dalla_coda(coda):
         img = p.get("cover") or p.get("image") or (p.get("images") or [None])[0]
         prima = str(p.get("caption") or "").strip().split("\n")[0]
         out[p["id"]] = {"immagine": SITO_SOCIAL + img if isinstance(img, str) and IMMAGINE.match(img) else None,
-                        "titolo": _titolo(prima)}
+                        "titolo": _titolo(prima), "_prima": prima}
         if p.get("type") in TIPI_CODA:  # Instagram chiama FEED anche i caroselli: la coda sa cos'erano
             out[p["id"]]["tipo"] = TIPI_CODA[p["type"]]
     return out
@@ -45,7 +49,19 @@ def _giorni(fino_a):
     return [INIZIO + dt.timedelta(days=i) for i in range(max(n, 0))]
 
 
-def _post(cartella, coda=None):
+def _sponsorizzati(post, campagne):
+    """Segna i post spinti da un'inserzione. Meta chiama la campagna «Post di Instagram: <inizio della didascalia>...»:
+    tra i post che iniziano così vale l'ultimo uscito prima che la campagna partisse."""
+    for c in campagne:
+        m = re.match(r"^Post di Instagram:\s*(.+?)(\.\.\.|…)?$", c["campagna"])
+        if not m or len(m.group(1)) < 10:
+            continue
+        prima = [p for p in post if p["_prima"].startswith(m.group(1)) and p["pubblicato"] <= c["dal"]]
+        if prima:
+            max(prima, key=lambda p: p["pubblicato"])["sponsorizzato"] = True
+
+
+def _post(cartella, coda=None, campagne=(), temi=()):
     extra = _dalla_coda(coda)
     out = []
     for p in social.carica(cartella):
@@ -58,6 +74,12 @@ def _post(cartella, coda=None):
                     "visualizzazioni": m.get("views"), "salvati": m.get("saved"), "condivisioni": m.get("shares"),
                     "misurato_il": giorno, "link": p.get("permalink"),
                     **extra.get(p.get("coda"), {"immagine": None, "titolo": None})})
+        out[-1].setdefault("_prima", "")
+        out[-1]["tema"] = regole.tema(out[-1]["_prima"], temi)
+        out[-1]["sponsorizzato"] = False
+    _sponsorizzati(out, campagne)
+    for r in out:
+        del r["_prima"]
     return sorted(out, key=lambda r: r["pubblicato"])
 
 
@@ -163,6 +185,58 @@ def _periodi(conteggi, cartella_ads, fino_a):
     return out
 
 
+def _ads_giorno(cartella, giorno):
+    f = leggi_json(os.path.join(cartella, f"{giorno.isoformat()}.json"))
+    righe = (f or {}).get("righe") or []
+    return {k: sum(r.get(k, 0) for r in righe) for k in ("impressioni", "clic_link")} if righe else None
+
+
+def _imbuto(conteggi, cartella_ads, fino_a, n):
+    """Cinque passi negli stessi n giorni, per fonte. None = quella fonte non ha dati in quei giorni (non zero)."""
+    giorni = [fino_a - dt.timedelta(days=i) for i in range(n)]
+    dentro = [r for r in conteggi if dt.date.fromisoformat(r["data"]) in giorni]
+    ads = [a for a in (_ads_giorno(cartella_ads, g) for g in giorni) if a]
+
+    def col(c):
+        v = [float(r[c]) for r in dentro if r.get(c) not in ("", None)]
+        return int(sum(v)) if v else None
+
+    def da_ads(k):
+        return sum(a[k] for a in ads) if ads else None
+
+    passi = [("Ci hanno visto", [("google", col("google_impressioni")), ("instagram", col("ig_copertura")), ("inserzioni", da_ads("impressioni"))]),
+             ("Hanno cliccato", [("google", col("google_clic")), ("instagram", col("ig_visite_profilo")), ("inserzioni", da_ads("clic_link"))]),
+             ("Visite al sito", [("sito", col("sito_visite"))]),
+             ("Scheda dell'App Store", [("app", col("app_viste_scheda"))]),
+             ("Download nuovi", [("app", col("app_primi_download"))])]
+    return {"dal": giorni[-1].isoformat(), "al": fino_a.isoformat(),
+            "passi": [{"passo": nome, "parti": [{"fonte": f, "valore": v} for f, v in parti],
+                       "totale": sum(v for _, v in parti if v is not None) if any(v is not None for _, v in parti) else None}
+                      for nome, parti in passi]}
+
+
+def _destinazione(radice_dati, fino_a, n=7):
+    """Clic pagati sui link e visite al sito da Facebook e Instagram, solo nei giorni in cui il sito ha dati."""
+    cf, ads = os.path.join(radice_dati, "cloudflare"), os.path.join(radice_dati, "inserzioni")
+    giorni = [g for g in (fino_a - dt.timedelta(days=i) for i in range(n)) if os.path.exists(os.path.join(cf, f"{g.isoformat()}.json"))]
+    if not giorni:
+        return None
+    visite = sum(v for k, v in sito.per_provenienza(cf, giorni).items() if k.endswith(SOCIAL))
+    clic = sum((_ads_giorno(ads, g) or {"clic_link": 0})["clic_link"] for g in giorni)
+    return {"clic_link": clic, "visite": visite, "giorni_sito": len(giorni), "dal": min(giorni), "al": max(giorni)}
+
+
+def _contesto(radice_dati, oggi, coda, ads, post, per):
+    ieri = oggi - dt.timedelta(days=1)
+    g28 = [ieri - dt.timedelta(days=i) for i in range(28)]
+    sc = os.path.join(radice_dati, "search-console")
+    vp, tl, cpc = per["7"]["ig_visite_profilo"], per["7"]["ig_tocchi_link"], per["28"]["ads_cpc"]
+    return {"campagne": ads["campagne"], "cpc_account": cpc["valore"] if cpc else None,
+            "destinazione": _destinazione(radice_dati, ieri), "coda": coda,
+            "ricerche28": google.per_query(sc, g28), "pagine28": google.per_pagina(sc, g28), "post": post,
+            "profilo": {"visite": vp["valore"], "tocchi": tl["valore"] if tl else 0} if vp else None}
+
+
 def dati(radice_dati, oggi, coda=None):
     giorni = _giorni(oggi - dt.timedelta(days=1))
     try:
@@ -175,28 +249,38 @@ def dati(radice_dati, oggi, coda=None):
     ricerche = sorted(google.per_query(sc, giorni).items(), key=lambda kv: (-kv[1]["impressioni"], kv[0]))
     prov = sorted(sito.per_provenienza(os.path.join(radice_dati, "cloudflare"), giorni).items(), key=lambda kv: (-kv[1], kv[0]))
     ai = sorted(sito.per_assistente(os.path.join(radice_dati, "cloudflare"), giorni).items(), key=lambda kv: (-kv[1], kv[0]))
+    ieri = oggi - dt.timedelta(days=1)
+    cartella_ads = os.path.join(radice_dati, "inserzioni")
+    ads = _inserzioni(cartella_ads, giorni)
+    post = _post(os.path.join(radice_dati, "instagram"), coda, ads["campagne"], leggi_json(TEMI) or [])
+    per = _periodi(conteggi, cartella_ads, ieri)
     return {
         "giorni": conteggi,
-        "post": _post(os.path.join(radice_dati, "instagram"), coda),
+        "post": post,
+        "consigli": regole.consigli(_contesto(radice_dati, oggi, coda, ads, post, per), leggi_json(SOGLIE), oggi),
+        "imbuto": {str(n): _imbuto(conteggi, cartella_ads, ieri, n) for n in (7, 28)},
         "prov": [{"provenienza": k, "visite": v} for k, v in prov],
         "ai": [{"assistente": k, "visite": v} for k, v in ai],
         "app": _app_store(os.path.join(radice_dati, "app-store"), giorni),
-        "ads": _inserzioni(os.path.join(radice_dati, "inserzioni"), giorni),
+        "ads": ads,
         "pag": [{"pagina": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"])}
                 for k, v in pagine[:30]],
         "ricerche": [{"ricerca": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"]),
                       "pagina": v["pagina"]} for k, v in ricerche[:40]],
-        "periodi": _periodi(conteggi, os.path.join(radice_dati, "inserzioni"), oggi - dt.timedelta(days=1)),
+        "periodi": per,
         "aggiornato": oggi.isoformat(),
     }
 
 
-def scrivi(radice_dati, percorso, oggi, coda=None):
-    """Scrive la pagina; True se il contenuto è cambiato."""
+def scrivi(radice_dati, percorso, oggi, coda=None, errori=None):
+    """Scrive la pagina; True se il contenuto è cambiato. In `errori` (una lista) finiscono le regole dei consigli che si sono rotte."""
     with open(MODELLO, encoding="utf-8") as f:
         modello = f.read()
     # "</" spezzato: nessun testo raccolto può chiudere lo <script> della pagina.
-    blocco = "const D = " + json.dumps(dati(radice_dati, oggi, coda), ensure_ascii=False).replace("</", "<\\/") + ";"
+    d = dati(radice_dati, oggi, coda)
+    if errori is not None:
+        errori.extend(d["consigli"].pop("errori"))
+    blocco = "const D = " + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + ";"
     testo = modello.replace("/*DATI*/", blocco)
     if os.path.exists(percorso):
         with open(percorso, encoding="utf-8") as f:

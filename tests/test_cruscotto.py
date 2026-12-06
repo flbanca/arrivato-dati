@@ -36,7 +36,8 @@ class Cruscotto(unittest.TestCase):
         # Le storie non entrano: spariscono dopo 24 ore e non hanno un link stabile.
         self.assertEqual(D["post"], [{"post": "2026-12-01-gita", "pubblicato": "2026-12-01", "tipo": "post", "copertura": 90,
                                       "visualizzazioni": 150, "salvati": 2, "condivisioni": 1, "misurato_il": "2026-12-05",
-                                      "link": "https://www.instagram.com/p/AAA/", "immagine": None, "titolo": None}])
+                                      "link": "https://www.instagram.com/p/AAA/", "immagine": None, "titolo": None,
+                                      "tema": "Altri post", "sponsorizzato": False}])
         self.assertEqual(D["prov"], [{"provenienza": "(diretto)", "visite": 4}, {"provenienza": "l.instagram.com", "visite": 2}])
         self.assertEqual(D["ai"], [])
         self.assertEqual(D["pag"], [{"pagina": "/come-arrivare/", "impressioni": 40, "clic": 2, "posizione_media": 2.5}])
@@ -102,6 +103,39 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual((P["7"]["ads_spesa"]["valore"], P["7"]["ads_clic"]["valore"], P["7"]["ads_cpc"]["valore"]), (4.5, 6, 0.75))
         self.assertEqual((P["7"]["ads_cpc"]["prima"], P["7"]["ads_cpc"]["delta"]), (0.5, None))
         self.assertEqual(P["28"]["ads_cpc"]["valore"], 0.65)
+
+    def test_imbuto(self):
+        d = f"{self.r}/dati"
+        scrivi_json(f"{d}/inserzioni/2026-12-04.json", {"data": "2026-12-04", "valuta": "EUR", "righe": [
+            {"annuncio": "A", "campagna": "C", "id": "1", "spesa": 1.0, "impressioni": 300, "copertura": 200, "clic": 9, "clic_link": 5, "azioni": {}}]})
+        i = cruscotto.dati(d, dt.date(2026, 12, 5))["imbuto"]["7"]
+        self.assertEqual((i["dal"], i["al"]), ("2026-11-28", "2026-12-04"))
+        self.assertEqual(i["passi"][0], {"passo": "Ci hanno visto", "totale": 148 + 580 + 300, "parti": [
+            {"fonte": "google", "valore": 148}, {"fonte": "instagram", "valore": 580}, {"fonte": "inserzioni", "valore": 300}]})
+        self.assertEqual([p["totale"] for p in i["passi"]], [1028, 4 + 18 + 5, 54, None, None])  # App Store senza dati: non zero
+
+    def test_post_sponsorizzati_e_temi(self):
+        d = f"{self.r}/dati"
+        for n, giorno in (("3", "2026-11-22"), ("4", "2026-11-29")):
+            scrivi_json(f"{d}/instagram/{n}.json", {"media_id": n, "coda": f"gita-{n}", "tipo": "FEED", "permalink": "https://www.instagram.com/p/B/",
+                                                    "pubblicato": f"{giorno}T09:00:00+0000", "misure": {"2026-12-04": {"reach": 40}}})
+        coda = [{"id": "gita-3", "caption": "Gita in tram della domenica: il 13"}, {"id": "gita-4", "caption": "Gita in tram della domenica: il 15"}]
+        scrivi_json(f"{d}/inserzioni/2026-11-30.json", {"data": "2026-11-30", "valuta": "EUR", "righe": [
+            {"annuncio": "A", "campagna": "Post di Instagram: Gita in tram della domen...", "id": "1", "spesa": 1.0, "impressioni": 300,
+             "copertura": 200, "clic": 9, "clic_link": 5, "azioni": {}}]})
+        post = {p["post"]: p for p in cruscotto.dati(d, dt.date(2026, 12, 5), coda)["post"]}
+        # Il nome della campagna è tagliato e vale per tutte e due le gite: è sponsorizzata l'ultima uscita prima dell'inserzione.
+        self.assertEqual((post["gita-3"]["sponsorizzato"], post["gita-4"]["sponsorizzato"]), (False, True))
+        self.assertEqual((post["gita-3"]["tema"], post["2026-12-01-gita"]["tema"]), ("Gita in tram", "Altri post"))
+
+    def test_consigli_nella_pagina_ed_errori_fuori(self):
+        errori = []
+        cruscotto.scrivi(f"{self.r}/dati", f"{self.r}/c.html", dt.date(2026, 12, 5), None, errori)
+        self.assertEqual(errori, [])
+        D = cruscotto.dati(f"{self.r}/dati", dt.date(2026, 12, 5))
+        # Con due giorni di dati parla una sola regola: la ricerca del setUp, 30 volte in posizione 6.
+        self.assertEqual([c["id"] for c in D["consigli"]["consigli"]], ["google-vicina"])
+        self.assertIn({"id": "coda-corta", "nome": "Pochi post in programma", "motivo": "la coda dei post non si è letta"}, D["consigli"]["in_attesa"])
 
     def test_miniatura_e_titolo_dalla_coda(self):
         coda = [{"id": "2026-12-01-gita", "type": "carousel", "images": ["img/gita-01.jpg", "img/gita-02.jpg"],
