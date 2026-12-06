@@ -101,6 +101,14 @@
       "dispositivo": "desktop",
       "paese": "IT",
       "pagine_viste": 1,
+      "percorso": "/locali/unforgettable.html",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
       "percorso": "/come-arrivare/museo-egizio.html",
       "provenienza": "arriva-to.it",
       "visite": 0
@@ -116,26 +124,10 @@
     {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/locali/unforgettable.html",
-      "provenienza": "arriva-to.it",
-      "visite": 0
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
       "pagine_viste": 4,
       "percorso": "/",
       "provenienza": "",
       "visite": 4
-    },
-    {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/eventi/",
-      "provenienza": "www.google.com",
-      "visite": 1
     },
     {
       "dispositivo": "mobile",
@@ -143,6 +135,14 @@
       "pagine_viste": 1,
       "percorso": "/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
       "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/",
+      "provenienza": "www.google.com",
       "visite": 1
     },
     {
@@ -290,14 +290,6 @@
       "visite": 20
     },
     {
-      "dispositivo": "mobile",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/",
-      "provenienza": "",
-      "visite": 1
-    },
-    {
       "dispositivo": "desktop",
       "paese": "IT",
       "pagine_viste": 1,
@@ -310,6 +302,14 @@
       "paese": "IT",
       "pagine_viste": 1,
       "percorso": "/come-arrivare/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
       "provenienza": "",
       "visite": 1
     },
