@@ -120,10 +120,10 @@ def _nome_campagna(n):
 def _verdetto(c, media, s):
     """Come è andata una campagna rispetto alla media, in parole: serve al grafico del costo per clic."""
     if c["clic"] == 0:
-        return "nessun clic" if c["spesa"] >= s["ads_spesa_min"] else "pochi dati"
+        return "nessun clic" if c["spesa"] >= s["ads_spesa_min"] else "ha speso troppo poco"
     if c["clic"] < s["ads_clic_min"] or not media:
-        return "pochi dati"
-    return "meno della media" if c["cpc"] <= media else "più della media"
+        return "troppo pochi clic"
+    return "costa meno della media" if c["cpc"] <= media else "costa più della media"
 
 
 def _inserzioni(cartella, giorni, soglie=None):
