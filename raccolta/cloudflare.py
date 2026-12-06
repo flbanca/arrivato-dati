@@ -1,7 +1,7 @@
 # Cloudflare Web Analytics (senza cookie): visite per pagina, provenienza, dispositivo e paese, per giorno di Torino.
 import datetime as dt
 
-from .comune import ROMA, ErroreFonte, http_json, scrivi_json
+from .comune import ROMA, ErroreFonte, http_json, leggi_json, scrivi_json
 
 API = "https://api.cloudflare.com/client/v4"
 LIMITE = 5000  # righe massime per richiesta: se arrivano tutte, la finestra si divide a metà
@@ -71,6 +71,13 @@ def raccogli(giorni, account, token, cartella, http=http_json):
     tag = site_tag(account, token, http)
     scritti = []
     for g in giorni:
-        if scrivi_json(f"{cartella}/{g.isoformat()}.json", {"data": g.isoformat(), "righe": visite(account, tag, g, token, http)}):
+        percorso = f"{cartella}/{g.isoformat()}.json"
+        righe = visite(account, tag, g, token, http)
+        # Cloudflare a volte risponde con un campione (meno righe, numeri tondi) o con niente per un giorno che aveva già
+        # dato per intero: un giorno passato non perde righe, quindi la risposta più povera non sostituisce quella salvata.
+        gia = (leggi_json(percorso) or {}).get("righe") or []
+        if len(righe) < len(gia):
+            continue
+        if scrivi_json(percorso, {"data": g.isoformat(), "righe": righe}):
             scritti.append(g.isoformat())
     return scritti
