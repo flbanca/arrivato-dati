@@ -1,4 +1,165 @@
 {
   "data": "2026-12-04",
-  "righe": []
+  "righe": [
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 6,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 6
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "l.instagram.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "CA",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "FI",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 3,
+      "percorso": "/",
+      "provenienza": "www.google.com",
+      "visite": 3
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 3,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 3
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/privacy.html",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "NL",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "www.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "www.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/cesare-cremonini-inalpi-arena-10-dicembre-2026.html",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 17,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 17
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/come-arrivare/stadi-e-arene/",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "bing.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/come-arrivare/",
+      "provenienza": "www.google.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/anna-inalpi-arena-15-dicembre-2026.html",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 13,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 13
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/come-arrivare/inalpi-arena.html",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    }
+  ]
 }

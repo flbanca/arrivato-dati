@@ -55,6 +55,22 @@ class Cloudflare(unittest.TestCase):
             with open(os.path.join(d, "2026-12-04.json")) as f:
                 self.assertEqual(len(json.load(f)["righe"]), 2)
 
+    def test_una_risposta_piu_povera_non_sostituisce_il_giorno_salvato(self):
+        http, _ = finta()
+        riga = lambda p: {"percorso": p, "provenienza": "", "dispositivo": "mobile", "paese": "IT", "pagine_viste": 1, "visite": 1}
+        with tempfile.TemporaryDirectory() as d:
+            intero = {"data": "2026-12-04", "righe": [riga("/"), riga("/a"), riga("/b")]}
+            with open(os.path.join(d, "2026-12-04.json"), "w") as f:
+                json.dump(intero, f)
+            # Cloudflare ora dà 2 righe (un campione): il giorno con 3 righe resta com'è.
+            self.assertEqual(cf.raccogli([dt.date(2026, 12, 4)], "ACC", "T", d, http), [])
+            with open(os.path.join(d, "2026-12-04.json")) as f:
+                self.assertEqual(json.load(f), intero)
+            # Con una riga sola salvata, le 2 nuove sono un dato migliore: si scrive.
+            with open(os.path.join(d, "2026-12-05.json"), "w") as f:
+                json.dump({"data": "2026-12-05", "righe": [riga("/")]}, f)
+            self.assertEqual(cf.raccogli([dt.date(2026, 12, 5)], "ACC", "T", d, http), ["2026-12-05"])
+
     def test_oltre_il_limite_divide_la_finestra(self):
         richieste = []
 
