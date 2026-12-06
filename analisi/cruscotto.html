@@ -94,6 +94,12 @@ section.card{margin-bottom:22px}
 .kpi .n{font:700 clamp(36px,4.4vw,48px)/1 "Sora",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .kpi .l{font-weight:700;margin-top:8px}
 .kpi .s{color:var(--ink-mute);font-size:14px;line-height:1.4;margin-top:4px}
+.kpi .d{font-size:13px;font-weight:700;line-height:1.4;margin-top:6px;color:var(--ink-soft)}
+.kpi .d.meglio{color:var(--good)}
+.periodo{display:flex;gap:2px;margin-left:auto;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--shadow)}
+.periodo button{height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--on-bd-mute);font:700 14px/1 "Manrope",sans-serif;cursor:pointer;white-space:nowrap}
+.periodo button[aria-pressed=true]{background:linear-gradient(180deg,var(--tile-a),var(--tile-b));color:#fff}
+.periodo button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 h2{font:700 21px/1.25 "Sora","Manrope",sans-serif;letter-spacing:-.01em;margin:0 0 4px}
 .note{color:var(--ink-mute);font-size:14px;margin:0 0 16px}
 .cols{display:flex;align-items:flex-end;gap:6px;height:230px;border-bottom:2px solid var(--hair);padding-top:22px}
@@ -188,13 +194,13 @@ footer a{color:var(--on-bd-accent)}
   <div class="tema" role="group" aria-label="Tema"><button type="button" data-t="auto" aria-label="Tema automatico" title="Automatico"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M402-414h159l32 93q2 8 8.54 12 6.54 4 14.38 4 13.08 0 20.58-10.9 7.5-10.89 2.5-23.1L510-682q-2.24-7.11-8.2-11.05-5.97-3.95-12.68-3.95h-16.41q-6.71 0-12.6 3.95-5.9 3.94-8.11 11.05L323-339q-5 11.9 2 22.95Q332-305 345.54-305q8.46 0 15.54-4.95 7.09-4.95 9.92-13.05l31-91Zm15-48 61.29-163H483l62 163H417Zm-70.84 302H220q-24.75 0-42.37-17.63Q160-195.25 160-220v-125.59L68-438q-9-9-13-19.81-4-10.82-4-22Q51-491 55-502q4-11 13-20l92-92.41V-740q0-24.75 17.63-42.38Q195.25-800 220-800h125.59L438-892q9-9 20.5-13t22.7-4q11.19 0 22.02 4.7 10.82 4.69 19.78 13.3l91 91h126q24.75 0 42.38 17.62Q800-764.75 800-740v125.59L892-522q9 9 13 19.81 4 10.82 4 22 0 11.19-4 22.19-4 11-13 20l-92 92.41V-220q0 24.75-17.62 42.37Q764.75-160 740-160H614l-91 90q-8.96 8.13-19.78 12.57Q492.39-53 481.2-53q-11.2 0-22.16-4.43Q448.07-61.87 439-70l-92.84-90ZM370-220l111 107 107.92-107H740v-151l109-109-109-109v-151H589L481-849 371-740H220v151L111-480l109 109v151h150Zm110-261Z"/></svg></button><button type="button" data-t="chiaro" aria-label="Tema chiaro" title="Chiaro"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M579-380.76q41-40.77 41-99Q620-538 579.24-579q-40.77-41-99-41Q422-620 381-579.24q-41 40.77-41 99Q340-422 380.76-381q40.77 41 99 41Q538-340 579-380.76ZM338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32Q57.25-510 70-510h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H70Zm720 0q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H790ZM458.5-768.63Q450-777.25 450-790v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Zm0 720Q450-57.25 450-70v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63ZM240-678l-57-56q-9-9-8.63-21.6.37-12.61 8.53-21.5 8.89-8.9 21.5-8.9 12.6 0 21.6 9l56 57q8 9 8 21t-8 20.5q-8 8.5-20.5 8.5t-21.5-8Zm494 495-56-57q-8-9-8-21.38 0-12.37 8.5-20.62 8.5-9 20.5-9t21 9l57 56q9 9 8.63 21.6-.37 12.61-8.53 21.5-8.89 8.9-21.5 8.9-12.6 0-21.6-9Zm-56-495q-9-9-9-21t9-21l56-57q9-9 21.6-8.63 12.61.37 21.5 8.53 8.9 8.89 8.9 21.5 0 12.6-9 21.6l-57 56q-8 8-20.36 8-12.37 0-21.64-8ZM182.9-182.9q-8.9-8.89-8.9-21.5 0-12.6 9-21.6l57-56q8.8-9 20.9-9 12.1 0 20.71 9 9.39 9 9.39 21t-9 21l-56 57q-9 9-21.6 8.63-12.61-.37-21.5-8.53ZM480-480Z"/></svg></button><button type="button" data-t="scuro" aria-label="Tema scuro" title="Scuro"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-120q-150 0-255-105T120-480q0-135 79.5-229T408-830q20-5 34-1t22 15q8 10 7.5 25t-8.5 35q-9 23-14 47t-5 49q0 90 63 153t153 63q25 0 48.5-4.5T754-461q22-8 38-7t26 9q10 8 13 23t-2 36q-27 121-121 200.5T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.5 16.5T660-384q-115 0-195.5-80.5T384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg></button></div></div>
 </nav>
 
-<p class="kicker">Ultimi 7 giorni con dati</p>
+<p class="kicker" id="kicker">Ultimi 7 giorni con dati</p>
 <h1>arrivaTO, i numeri</h1>
 <p class="lede" id="lead">Riepilogo dei dati raccolti finora.</p>
 
 <div class="kpis" id="kpis"></div>
 
-<div class="filtri"><div class="fonti" role="group" aria-label="Mostra i numeri di"><button type="button" data-f="tutto" aria-label="Tutte le fonti"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z"/></svg></button><button type="button" data-f="google" aria-label="Ricerche su Google"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button><button type="button" data-f="sito" aria-label="Visite al sito"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg></button><button type="button" data-f="instagram" aria-label="Post su Instagram"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H638l-73-80H395l-73 80H160v480Zm320-240Z"/></svg></button><button type="button" data-f="inserzioni" aria-label="Inserzioni su Meta"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M720-440v-80h160v80H720Zm48 280-128-96 48-64 128 96-48 64Zm-80-480-48-64 128-96 48 64-128 96ZM200-200v-160h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l200-120v480L320-360h-40v160h-80Zm240-182v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z"/></svg></button><button type="button" data-f="app" aria-label="Download dall'App Store"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg></button><button type="button" data-f="calendario" aria-label="Calendario dei post"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button></div><span class="etichetta" id="etichetta" aria-hidden="true"></span></div>
+<div class="filtri"><div class="fonti" role="group" aria-label="Mostra i numeri di"><button type="button" data-f="tutto" aria-label="Tutte le fonti"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z"/></svg></button><button type="button" data-f="google" aria-label="Ricerche su Google"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button><button type="button" data-f="sito" aria-label="Visite al sito"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg></button><button type="button" data-f="instagram" aria-label="Post su Instagram"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H638l-73-80H395l-73 80H160v480Zm320-240Z"/></svg></button><button type="button" data-f="inserzioni" aria-label="Inserzioni su Meta"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M720-440v-80h160v80H720Zm48 280-128-96 48-64 128 96-48 64Zm-80-480-48-64 128-96 48 64-128 96ZM200-200v-160h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l200-120v480L320-360h-40v160h-80Zm240-182v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z"/></svg></button><button type="button" data-f="app" aria-label="Download dall'App Store"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg></button><button type="button" data-f="calendario" aria-label="Calendario dei post"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button></div><span class="etichetta" id="etichetta" aria-hidden="true"></span><div class="periodo" role="group" aria-label="Periodo dei numeri in alto"><button type="button" data-n="7">7 giorni</button><button type="button" data-n="28">28 giorni</button></div></div>
 
 <section class="card" data-fonte="google">
 <h2>Quante volte Google ha mostrato il sito, giorno per giorno</h2>
@@ -277,36 +283,51 @@ const val = (v) => v === "" || v == null ? null : +v;
 const pos = (v) => v == null ? "n.d." : String(v).replace(".", ",");
 
 const G = D.giorni.map((r) => ({ d: r.data, i: val(r.google_impressioni), c: val(r.google_clic) }));
-const conDati = G.filter((r) => r.i != null);
-const ult = conDati.length ? G.findIndex((r) => r.d === conDati[conDati.length - 1].d) : G.length - 1;
-const ora = G.slice(Math.max(0, ult - 6), ult + 1), prima = G.slice(Math.max(0, ult - 13), Math.max(0, ult - 6));
-const somma = (rr, k) => rr.reduce((s, r) => s + (r[k] || 0), 0);
-const gPrima = prima.filter((r) => r.i != null).length;
-const imp7 = somma(ora, "i"), clic7 = somma(ora, "c"), impP = somma(prima, "i");
-const confronto = gPrima >= 5 && impP ? `${imp7 >= impP ? "+" : ""}${Math.round((imp7 - impP) / impP * 100)}% rispetto ai 7 giorni prima` : "";
-const dal = ora.length ? gm(ora[0].d) : "", al = ora.length ? gm(ora[ora.length - 1].d) : "";
 
-const sito = D.giorni.filter((r) => r.sito_visite !== "");
-const vis = sito.reduce((s, r) => s + +r.sito_visite, 0), pv = sito.reduce((s, r) => s + +r.sito_pagine_viste, 0);
-const ig = D.giorni.filter((r) => r.ig_follower !== "");
-const igu = ig[ig.length - 1];
-
-
-const kpi = (n, l, s, f) => `<div class="card kpi" data-k="${f}"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`;
 const APP = D.app || { fonti: [], campagne: [] };
 const ADS = D.ads || { valuta: "", sette: null, campagne: [] };
 const eur = (v) => Number(v).toLocaleString("it-IT", { style: "currency", currency: ADS.valuta || "EUR" });
-const appG = D.giorni.filter((r) => (r.app_primi_download ?? "") !== "").slice(-7);
-const appDl = appG.reduce((s, r) => s + +r.app_primi_download, 0), appViste = appG.reduce((s, r) => s + (+r.app_viste_scheda || 0), 0);
-document.getElementById("kpis").innerHTML = [
-  kpi(nf(imp7), "volte nelle ricerche di Google", confronto ? `${dal}–${al} · ${confronto}` : `${dal}–${al}`, "google"),
-  kpi(nf(clic7), "clic da Google", `stessi giorni · ${nf(somma(prima, "c"))} nei 7 giorni prima`, "google"),
-  kpi(nf(vis), "visite al sito", sito.length ? `${nf(pv)} pagine viste · dal ${gm(sito[0].data)}, ${sito.length} ${sito.length === 1 ? "giorno" : "giorni"}` : "nessun giorno ancora", "sito"),
-  kpi(igu ? nf(igu.ig_follower) : "n.d.", "follower su Instagram", igu ? `al ${gm(igu.data)} · ${nf(igu.ig_visite_profilo)} visite al profilo, ${nf(igu.ig_tocchi_link)} tocchi sul link` : "", "instagram"),
-  kpi(ADS.sette && ADS.sette.cpc != null ? eur(ADS.sette.cpc) : "n.d.", "costo per clic delle inserzioni",
-    ADS.sette ? `${gm(ADS.sette.dal)}–${gm(ADS.sette.al)} · ${eur(ADS.sette.spesa)} spesi, ${nf(ADS.sette.clic)} clic` : "in arrivo da Meta", "inserzioni"),
-  kpi(appG.length ? nf(appDl) : "n.d.", "download nuovi dall'App Store", appG.length ? `${gm(appG[0].data)}–${gm(appG[appG.length - 1].data)} · ${nf(appViste)} visite alla scheda` : "in arrivo da Apple", "app"),
-].join("");
+
+// Numeri in alto: il periodo scelto (7 o 28 giorni) e il confronto con il periodo prima, già calcolati dalla raccolta.
+const MIN_GIORNI = { 7: 5, 28: 20 }, BASE_PICCOLA = 20;
+const tra = (p) => p.dal === p.al ? gm(p.al) : `${gm(p.dal)}–${gm(p.al)}`;
+// [testo, classe]: «meglio» colora di verde; per il costo per clic scendere è meglio.
+const confronto = (p, n, { soldi = false, giuMeglio = false } = {}) => {
+  if (!p) return ["", ""];
+  const f = soldi ? eur : nf;
+  if (p.delta == null) {
+    if (p.giorni < MIN_GIORNI[n]) return [`${p.giorni} ${p.giorni === 1 ? "giorno" : "giorni"} su ${n} con dati`, ""];
+    const gp = p.giorni_prima || 0;
+    return [gp ? `nei ${n} giorni prima solo ${gp} con dati` : `nessun dato nei ${n} giorni prima`, ""];
+  }
+  const meglio = p.delta !== 0 && (p.delta > 0) !== giuMeglio ? "meglio" : "";
+  if (!soldi && p.prima < BASE_PICCOLA) return [`${f(p.prima)} nei ${n} giorni prima`, meglio];
+  const pc = Math.round(p.delta * 100);
+  return [`${pc > 0 ? "+" : ""}${pc}% sui ${n} giorni prima`, meglio];
+};
+const kpi = (n, l, s, f, [d, cl] = ["", ""]) => `<div class="card kpi" data-k="${f}"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div>${d ? `<div class="d ${cl}">${esc(d)}</div>` : ""}</div>`;
+const disegnaKpi = (n) => {
+  const P = (D.periodi || {})[n] || {};
+  const gi = P.google_impressioni, gc = P.google_clic, sv = P.sito_visite, sp = P.sito_pagine_viste, fo = P.ig_follower;
+  const vp = P.ig_visite_profilo, tl = P.ig_tocchi_link, cpc = P.ads_cpc, spe = P.ads_spesa, cl = P.ads_clic, dl = P.app_download, av = P.app_viste;
+  const foDelta = fo && fo.delta != null ? [`${fo.delta > 0 ? "+" : ""}${nf(fo.delta)} in ${n} giorni`, fo.delta > 0 ? "meglio" : ""] : ["", ""];
+  document.getElementById("kpis").innerHTML = [
+    kpi(gi ? nf(gi.valore) : "n.d.", "volte nelle ricerche di Google", gi ? tra(gi) : "nessun giorno ancora", "google", confronto(gi, n)),
+    kpi(gc ? nf(gc.valore) : "n.d.", "clic da Google", gc ? "stessi giorni" : "", "google", confronto(gc, n)),
+    kpi(sv ? nf(sv.valore) : "n.d.", "visite al sito", sv ? `${nf(sp ? sp.valore : null)} pagine viste` : "nessun giorno ancora", "sito", confronto(sv, n)),
+    kpi(fo ? nf(fo.valore) : "n.d.", "follower su Instagram", fo ? `al ${gm(fo.al)}${vp ? ` · ${nf(vp.valore)} visite al profilo, ${nf(tl ? tl.valore : 0)} tocchi sul link` : ""}` : "", "instagram", foDelta),
+    kpi(cpc && cpc.valore != null ? eur(cpc.valore) : "n.d.", "costo per clic delle inserzioni",
+      spe ? `${eur(spe.valore)} spesi, ${nf(cl ? cl.valore : 0)} clic` : "in arrivo da Meta", "inserzioni", confronto(cpc, n, { soldi: true, giuMeglio: true })),
+    kpi(dl ? nf(dl.valore) : "n.d.", "download nuovi dall'App Store", dl ? `${nf(av ? av.valore : 0)} visite alla scheda` : "in arrivo da Apple", "app", confronto(dl, n)),
+  ].join("");
+  const giorni = gi ? Math.min(n, gi.giorni) : n, [conf] = confronto(gi, n);
+  document.getElementById("kicker").textContent = `Ultimi ${n} giorni con dati`;
+  document.querySelector("h1").textContent = gi ? `Google ci ha mostrato ${nf(gi.valore)} volte in ${giorni} giorni` : "arrivaTO, i numeri";
+  if (gi) document.getElementById("lead").innerHTML = `Dal ${esc(gm(gi.dal))} al ${esc(gm(gi.al))} il sito è comparso <b>${esc(nf(gi.valore))}</b> volte nelle ricerche e <b>${esc(nf(gc.valore))}</b> persone ci hanno cliccato${gi.delta != null ? ` (${esc(conf)})` : ""}.`;
+  document.querySelectorAll(".periodo button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === n)));
+};
+document.querySelectorAll(".periodo button").forEach((b) => b.addEventListener("click", () => disegnaKpi(+b.dataset.n)));
+disegnaKpi(7);
 
 const maxI = Math.max(1, ...G.map((r) => r.i || 0));
 document.getElementById("gcols").innerHTML = G.map((r) => r.i == null
@@ -351,8 +372,6 @@ righe("appfonti", APP.fonti.map((r) => ({ ...r, v: r.download })), (r) => esc(FO
 righe("appcamp", APP.campagne.map((r) => ({ ...r, v: r.viste })), (r) => esc(SEZIONI[r.campagna] || r.campagna), (r) => r.v,
   (r) => `${nf(r.download)} download`);
 
-document.querySelector("h1").textContent = `Google ci ha mostrato ${nf(imp7)} volte in 7 giorni`;
-document.getElementById("lead").innerHTML = `Dal ${esc(dal)} al ${esc(al)} il sito è comparso <b>${esc(nf(imp7))}</b> volte nelle ricerche e <b>${esc(nf(clic7))}</b> persone ci hanno cliccato${confronto ? ` (${esc(confronto)})` : ""}.`;
 
 // Inserzioni: per campagna, spesa e costo per clic. Il costo per clic è spesa diviso clic, come lo calcola Meta.
 const maxS = Math.max(0.01, ...ADS.campagne.map((c) => c.spesa));

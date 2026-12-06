@@ -6,7 +6,7 @@ import json
 import os
 import re
 
-from analisi import google, sito, social
+from analisi import google, periodi, sito, social
 from raccolta.comune import leggi_json
 
 INIZIO = dt.date(2026, 11, 22)  # primo giorno di Search Console
@@ -127,6 +127,42 @@ def _inserzioni(cartella, giorni):
             "campagne": sorted(campagne, key=lambda c: (-c["spesa"], c["campagna"]))}
 
 
+SOMME = {"google_impressioni": "google_impressioni", "google_clic": "google_clic", "sito_visite": "sito_visite",
+         "sito_pagine_viste": "sito_pagine_viste", "ig_visite_profilo": "ig_visite_profilo", "ig_tocchi_link": "ig_tocchi_link",
+         "app_download": "app_primi_download", "app_viste": "app_viste_scheda"}
+
+
+def _serie(conteggi, colonna):
+    return [(dt.date.fromisoformat(r["data"]), float(r[colonna]) if r.get(colonna) not in ("", None) else None) for r in conteggi]
+
+
+def _intero(p):
+    """I conteggi sono interi: 454, non 454.0."""
+    for k in ("valore", "prima"):
+        if p and p.get(k) is not None:
+            p[k] = int(p[k])
+    return p
+
+
+def _periodi(conteggi, cartella_ads, fino_a):
+    """Per 7 e 28 giorni: ogni numero in alto nella pagina con il confronto sul periodo prima."""
+    spesa, clic = [], []
+    for percorso in sorted(glob.glob(os.path.join(cartella_ads, "????-??-??.json"))):
+        f = leggi_json(percorso)
+        if f and f.get("righe") and f["data"] <= fino_a.isoformat():
+            g = dt.date.fromisoformat(f["data"])
+            spesa.append((g, sum(r.get("spesa", 0) for r in f["righe"])))
+            clic.append((g, sum(r.get("clic", 0) for r in f["righe"])))
+    out = {}
+    for n in (7, 28):
+        p = {k: _intero(periodi.periodo(_serie(conteggi, col), n)) for k, col in SOMME.items()}
+        p["ig_follower"] = _intero(periodi.livello(_serie(conteggi, "ig_follower"), n))
+        p["ads_spesa"], p["ads_clic"] = periodi.periodo(spesa, n), _intero(periodi.periodo(clic, n))
+        p["ads_cpc"] = periodi.rapporto(p["ads_spesa"], p["ads_clic"])
+        out[str(n)] = p
+    return out
+
+
 def dati(radice_dati, oggi, coda=None):
     giorni = _giorni(oggi - dt.timedelta(days=1))
     try:
@@ -150,6 +186,7 @@ def dati(radice_dati, oggi, coda=None):
                 for k, v in pagine[:30]],
         "ricerche": [{"ricerca": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"]),
                       "pagina": v["pagina"]} for k, v in ricerche[:40]],
+        "periodi": _periodi(conteggi, os.path.join(radice_dati, "inserzioni"), oggi - dt.timedelta(days=1)),
         "aggiornato": oggi.isoformat(),
     }
 
