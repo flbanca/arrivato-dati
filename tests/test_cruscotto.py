@@ -62,6 +62,22 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual(app["campagne"], [{"campagna": "sito-home", "download": 5, "viste": 12},
                                            {"campagna": "locali", "download": 0, "viste": 6}])
 
+    def test_inserzioni(self):
+        d = f"{self.r}/dati"
+        self.assertEqual(cruscotto.dati(d, dt.date(2026, 12, 5))["ads"], {"valuta": "", "sette": None, "campagne": []})
+        riga = lambda c, sp, cl, im, li: {"annuncio": "A", "campagna": c, "id": "1", "spesa": sp, "impressioni": im,
+                                          "copertura": im, "clic": cl, "clic_link": li, "azioni": {}}
+        scrivi_json(f"{d}/inserzioni/2026-11-25.json", {"data": "2026-11-25", "valuta": "EUR", "righe": [riga("Gita", 2.0, 4, 500, 1)]})
+        scrivi_json(f"{d}/inserzioni/2026-12-03.json", {"data": "2026-12-03", "valuta": "EUR", "righe": [riga("Gita", 1.5, 6, 400, 2)]})
+        scrivi_json(f"{d}/inserzioni/2026-12-04.json", {"data": "2026-12-04", "valuta": "EUR", "righe": [riga("Natale", 3.0, 0, 300, 0)]})
+        ads = cruscotto.dati(d, dt.date(2026, 12, 5))["ads"]
+        # 7 giorni fino all'ultimo con dati (28/11-4/12): solo 3/12 e 4/12. Costo per clic = spesa / clic, come lo calcola Meta.
+        self.assertEqual(ads["sette"], {"dal": "2026-12-03", "al": "2026-12-04", "spesa": 4.5, "clic": 6, "impressioni": 700, "cpc": 0.75})
+        self.assertEqual(ads["campagne"], [
+            {"campagna": "Gita", "spesa": 3.5, "impressioni": 900, "clic": 10, "clic_link": 3, "cpc": 0.35, "dal": "2026-11-25", "al": "2026-12-03"},
+            {"campagna": "Natale", "spesa": 3.0, "impressioni": 300, "clic": 0, "clic_link": 0, "cpc": None, "dal": "2026-12-04", "al": "2026-12-04"}])
+        self.assertEqual(ads["valuta"], "EUR")
+
     def test_miniatura_e_titolo_dalla_coda(self):
         coda = [{"id": "2026-12-01-gita", "type": "carousel", "images": ["img/gita-01.jpg", "img/gita-02.jpg"],
                  "caption": "Gita in tram della domenica: il 13 da piazza Castello alla Gran Madre, poi su ai Cappuccini.\n\n1. Sali..."},

@@ -1,6 +1,7 @@
 # Pagina pubblica dei numeri (docs/index.html, servita da GitHub Pages): rigenerata a ogni raccolta dai file di dati/.
 import csv
 import datetime as dt
+import glob
 import json
 import os
 import re
@@ -83,6 +84,41 @@ def _app_store(cartella, giorni):
             "campagne": sorted(campagne.values(), key=lambda c: (-c["download"], -c["viste"], c["campagna"]))}
 
 
+def _cpc(spesa, clic):
+    return round(spesa / clic, 2) if clic else None
+
+
+def _inserzioni(cartella, giorni):
+    """Inserzioni Meta: totali per campagna e i 7 giorni fino all'ultimo con dati, con il costo per clic."""
+    # Tutti i giorni salvati, anche prima dell'inizio della pagina: le inserzioni possono essere più vecchie.
+    fino = giorni[-1].isoformat() if giorni else ""
+    file = [f for f in (leggi_json(p) for p in sorted(glob.glob(os.path.join(cartella, "????-??-??.json"))))
+            if f and f.get("righe") and f["data"] <= fino]
+    camp, valuta = {}, ""
+    for f in file:
+        valuta = f.get("valuta") or valuta
+        for r in f["righe"]:
+            c = camp.setdefault(r["campagna"], {"campagna": r["campagna"], "spesa": 0.0, "impressioni": 0, "clic": 0,
+                                                "clic_link": 0, "dal": f["data"], "al": f["data"]})
+            for k in ("spesa", "impressioni", "clic", "clic_link"):
+                c[k] += r.get(k, 0)
+            c["al"] = f["data"]
+    campagne = []
+    for c in camp.values():
+        c["spesa"] = round(c["spesa"], 2)
+        campagne.append({**c, "cpc": _cpc(c["spesa"], c["clic"])})
+    sette = None
+    if file:
+        ultimo = dt.date.fromisoformat(file[-1]["data"])
+        dentro = [f for f in file if dt.date.fromisoformat(f["data"]) > ultimo - dt.timedelta(days=7)]
+        spesa = round(sum(r["spesa"] for f in dentro for r in f["righe"]), 2)
+        clic = sum(r["clic"] for f in dentro for r in f["righe"])
+        sette = {"dal": dentro[0]["data"], "al": dentro[-1]["data"], "spesa": spesa, "clic": clic,
+                 "impressioni": sum(r["impressioni"] for f in dentro for r in f["righe"]), "cpc": _cpc(spesa, clic)}
+    return {"valuta": valuta, "sette": sette,
+            "campagne": sorted(campagne, key=lambda c: (-c["spesa"], c["campagna"]))}
+
+
 def dati(radice_dati, oggi, coda=None):
     giorni = _giorni(oggi - dt.timedelta(days=1))
     try:
@@ -101,6 +137,7 @@ def dati(radice_dati, oggi, coda=None):
         "prov": [{"provenienza": k, "visite": v} for k, v in prov],
         "ai": [{"assistente": k, "visite": v} for k, v in ai],
         "app": _app_store(os.path.join(radice_dati, "app-store"), giorni),
+        "ads": _inserzioni(os.path.join(radice_dati, "inserzioni"), giorni),
         "pag": [{"pagina": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"])}
                 for k, v in pagine[:30]],
         "ricerche": [{"ricerca": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"]),

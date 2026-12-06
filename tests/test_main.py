@@ -115,7 +115,8 @@ class Finestre(unittest.TestCase):
                 mock.patch.object(principale.meta, "raccogli_instagram", side_effect=ig), \
                 mock.patch.object(principale.meta, "raccogli_facebook", side_effect=fb), \
                 mock.patch.object(principale.app_store, "token", return_value="J"), \
-                mock.patch.object(principale.app_store, "raccogli", return_value=[]):
+                mock.patch.object(principale.app_store, "raccogli", return_value=[]), \
+                mock.patch.object(principale.inserzioni, "raccogli", return_value=[]):
             if prepara:
                 prepara(r)
             esito = principale.esegui(list(argv), AMB_TUTTI, adesso=ADESSO, radice=r)

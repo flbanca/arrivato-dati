@@ -67,9 +67,11 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-
 .destra{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 [hidden]{display:none!important}
 /* Selettore delle fonti: stesso stile del selettore del tema; su schermi stretti scorre di lato. */
-.fonti{display:flex;gap:2px;width:max-content;max-width:100%;overflow-x:auto;padding:3px;margin:0 0 22px;border-radius:999px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--shadow);scrollbar-width:none}
+.filtri{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 22px}
+.filtri .etichetta{font:700 15px/1.2 "Manrope",sans-serif;color:var(--ink)}
+.fonti{display:flex;gap:2px;width:max-content;max-width:100%;overflow-x:auto;padding:3px;margin:0;border-radius:999px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--shadow);scrollbar-width:none}
 .fonti::-webkit-scrollbar{display:none}
-.fonti button{flex:none;display:grid;place-items:center;width:52px;height:44px;padding:0;border:0;border-radius:999px;background:none;color:var(--on-bd-mute);cursor:pointer}
+.fonti button{flex:none;display:grid;place-items:center;width:50px;height:44px;padding:0;border:0;border-radius:999px;background:none;color:var(--on-bd-mute);cursor:pointer}
 .fonti svg{width:22px;height:22px;fill:currentColor}
 .fonti button[aria-pressed=true]{background:linear-gradient(180deg,var(--tile-a),var(--tile-b));color:#fff}
 .fonti button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -86,9 +88,9 @@ h1{font:700 clamp(30px,4.6vw,46px)/1.1 "Sora","Manrope",sans-serif;letter-spacin
 .card{background:var(--glass);border:1px solid var(--rim);border-radius:24px;box-shadow:var(--shadow);padding:24px;
   -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}
 section.card{margin-bottom:22px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
 .kpi{padding:18px 18px}
-@media(max-width:600px){.kpi{padding:14px}.kpi .n{font-size:30px}.kpi .l{font-size:14px}.kpi .s{font-size:12px}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:14px}.kpi .n{font-size:30px}.kpi .l{font-size:14px}.kpi .s{font-size:12px}}
 .kpi .n{font:700 clamp(36px,4.4vw,48px)/1 "Sora",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .kpi .l{font-weight:700;margin-top:8px}
 .kpi .s{color:var(--ink-mute);font-size:14px;line-height:1.4;margin-top:4px}
@@ -114,6 +116,8 @@ h2{font:700 21px/1.25 "Sora","Manrope",sans-serif;letter-spacing:-.01em;margin:0
 .prow .stato{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--tint);color:var(--ink-mute)}
 .prow .stato.attesa{color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
 .giorno{font:700 13px/1 "Manrope",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin:18px 0 2px}
+.prow.senza{grid-template-columns:minmax(0,1fr) auto}
+.prow.senza .sub{white-space:normal}
 .prow .num span{display:block;font-size:11px;font-weight:500;color:var(--ink-mute)}
 .hrow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair);font-size:14px}
 .hrow:last-child{border-bottom:0}
@@ -151,7 +155,7 @@ footer a{color:var(--on-bd-accent)}
 
 <div class="kpis" id="kpis"></div>
 
-<div class="fonti" role="group" aria-label="Mostra i numeri di"><button type="button" data-f="tutto" aria-label="Tutte le fonti" title="Tutte le fonti"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z"/></svg></button><button type="button" data-f="google" aria-label="Google" title="Google"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button><button type="button" data-f="sito" aria-label="Sito" title="Sito"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg></button><button type="button" data-f="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H638l-73-80H395l-73 80H160v480Zm320-240Z"/></svg></button><button type="button" data-f="app" aria-label="App Store" title="App Store"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg></button><button type="button" data-f="calendario" aria-label="Calendario dei post" title="Calendario dei post"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button></div>
+<div class="filtri"><div class="fonti" role="group" aria-label="Mostra i numeri di"><button type="button" data-f="tutto" aria-label="Tutte le fonti"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z"/></svg></button><button type="button" data-f="google" aria-label="Ricerche su Google"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button><button type="button" data-f="sito" aria-label="Visite al sito"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg></button><button type="button" data-f="instagram" aria-label="Post su Instagram"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H638l-73-80H395l-73 80H160v480Zm320-240Z"/></svg></button><button type="button" data-f="inserzioni" aria-label="Inserzioni su Meta"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M720-440v-80h160v80H720Zm48 280-128-96 48-64 128 96-48 64Zm-80-480-48-64 128-96 48 64-128 96ZM200-200v-160h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l200-120v480L320-360h-40v160h-80Zm240-182v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z"/></svg></button><button type="button" data-f="app" aria-label="Download dall'App Store"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg></button><button type="button" data-f="calendario" aria-label="Calendario dei post"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button></div><span class="etichetta" id="etichetta" aria-hidden="true"></span></div>
 
 <section class="card" data-fonte="google">
 <h2>Quante volte Google ha mostrato il sito, giorno per giorno</h2>
@@ -175,6 +179,12 @@ footer a{color:var(--on-bd-accent)}
 <h2>Visite dagli assistenti AI</h2>
 <p class="note" id="ainote"></p>
 <div id="ai"></div>
+</section>
+
+<section class="card" data-fonte="inserzioni">
+<h2>Inserzioni su Meta</h2>
+<p class="note" id="adsnote"></p>
+<div id="ads"></div>
 </section>
 
 <section class="card" data-fonte="calendario" data-solo>
@@ -233,6 +243,8 @@ const igu = ig[ig.length - 1];
 
 const kpi = (n, l, s, f) => `<div class="card kpi" data-k="${f}"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`;
 const APP = D.app || { fonti: [], campagne: [] };
+const ADS = D.ads || { valuta: "", sette: null, campagne: [] };
+const eur = (v) => Number(v).toLocaleString("it-IT", { style: "currency", currency: ADS.valuta || "EUR" });
 const appG = D.giorni.filter((r) => (r.app_primi_download ?? "") !== "").slice(-7);
 const appDl = appG.reduce((s, r) => s + +r.app_primi_download, 0), appViste = appG.reduce((s, r) => s + (+r.app_viste_scheda || 0), 0);
 document.getElementById("kpis").innerHTML = [
@@ -240,6 +252,8 @@ document.getElementById("kpis").innerHTML = [
   kpi(nf(clic7), "clic da Google", `stessi giorni · ${nf(somma(prima, "c"))} nei 7 giorni prima`, "google"),
   kpi(nf(vis), "visite al sito", sito.length ? `${nf(pv)} pagine viste · dal ${gm(sito[0].data)}, ${sito.length} ${sito.length === 1 ? "giorno" : "giorni"}` : "nessun giorno ancora", "sito"),
   kpi(igu ? nf(igu.ig_follower) : "n.d.", "follower su Instagram", igu ? `al ${gm(igu.data)} · ${nf(igu.ig_visite_profilo)} visite al profilo, ${nf(igu.ig_tocchi_link)} tocchi sul link` : "", "instagram"),
+  kpi(ADS.sette && ADS.sette.cpc != null ? eur(ADS.sette.cpc) : "n.d.", "costo per clic delle inserzioni",
+    ADS.sette ? `${gm(ADS.sette.dal)}–${gm(ADS.sette.al)} · ${eur(ADS.sette.spesa)} spesi, ${nf(ADS.sette.clic)} clic` : "in arrivo da Meta", "inserzioni"),
   kpi(appG.length ? nf(appDl) : "n.d.", "download nuovi dall'App Store", appG.length ? `${gm(appG[0].data)}–${gm(appG[appG.length - 1].data)} · ${nf(appViste)} visite alla scheda` : "in arrivo da Apple", "app"),
 ].join("");
 
@@ -289,6 +303,13 @@ righe("appcamp", APP.campagne.map((r) => ({ ...r, v: r.viste })), (r) => esc(SEZ
 document.querySelector("h1").textContent = `Google ci ha mostrato ${nf(imp7)} volte in 7 giorni`;
 document.getElementById("lead").innerHTML = `Dal ${esc(dal)} al ${esc(al)} il sito è comparso <b>${esc(nf(imp7))}</b> volte nelle ricerche e <b>${esc(nf(clic7))}</b> persone ci hanno cliccato${confronto ? ` (${esc(confronto)})` : ""}.`;
 
+// Inserzioni: per campagna, spesa e costo per clic. Il costo per clic è spesa diviso clic, come lo calcola Meta.
+const maxS = Math.max(0.01, ...ADS.campagne.map((c) => c.spesa));
+document.getElementById("ads").innerHTML = ADS.campagne.map((c) => `<div class="prow senza"><div class="testo"><div class="name">${esc(c.campagna || "Senza nome")}</div><div class="sub">${esc(c.dal === c.al ? gm(c.dal) : `${gm(c.dal)}–${gm(c.al)}`)} · ${esc(eur(c.spesa))} spesi · ${esc(nf(c.clic))} clic · vista ${esc(nf(c.impressioni))} volte</div><div class="track"><div class="fill" style="width:${(c.spesa / maxS * 100).toFixed(1)}%"></div></div></div><div class="num">${c.cpc == null ? "n.d." : esc(eur(c.cpc))}<span>per clic</span></div></div>`).join("");
+document.getElementById("adsnote").textContent = ADS.campagne.length
+  ? "Ogni campagna: quanto è costata e quanto è costato ogni clic. La barra è la spesa."
+  : "I numeri delle inserzioni arrivano con la prossima raccolta.";
+
 // Calendario: la coda dei post letta dal sito a ogni apertura, così è sempre quella di oggi.
 // Gli orari della coda hanno già il fuso di Roma: si leggono dal testo, senza convertirli.
 const CODA = "https://arriva-to.it/social/posts.json";
@@ -315,18 +336,33 @@ fetch(CODA, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.st
     return `${testa}<div class="prow">${mini}<div class="testo"><div class="name">${esc(nome)}</div><div class="sub">${esc(x.publish_at.slice(11, 16))} · ${esc(TIPI_CAL[x.type] || x.type)}</div></div><div class="num"><span class="stato${ok ? "" : " attesa"}">${ok ? "approvato" : "da approvare"}</span></div></div>`;
   }).join("");
   const attesa = prossimi.filter((x) => x.approved !== true).length;
+  // Post (anche caroselli e reel) e storie contati a parte: «18 post e 8 storie».
+  const conto = (l) => {
+    const st = l.filter((x) => x.type === "story").length, po = l.length - st;
+    return [po ? `${po} post` : "", st ? `${st} ${st === 1 ? "storia" : "storie"}` : ""].filter(Boolean).join(" e ");
+  };
   document.getElementById("calnote").textContent = prossimi.length
-    ? `${prossimi.length} post in programma${attesa ? `, ${attesa} da approvare` : ", tutti approvati"}.`
+    ? `In programma: ${conto(prossimi)}.${attesa ? ` Da approvare: ${conto(prossimi.filter((x) => x.approved !== true))}.` : " Tutto approvato."}`
     : "Nessun post in programma.";
 }).catch(() => { document.getElementById("calnote").textContent = "La coda dei post non si è caricata: riprova più tardi."; });
 
 // Selettore delle fonti: «Tutto» mostra ogni sezione; la scelta resta nell'indirizzo (#instagram) per poterla condividere.
-const FONTI = ["tutto", "google", "sito", "instagram", "app", "calendario"], scelte = [...document.querySelectorAll(".fonti button")];
+const FONTI = ["tutto", "google", "sito", "instagram", "inserzioni", "app", "calendario"], scelte = [...document.querySelectorAll(".fonti button")];
 const mostra = (f) => {
   if (!FONTI.includes(f)) f = "tutto";
   document.querySelectorAll("[data-fonte]").forEach((el) => { el.hidden = el.dataset.fonte !== f && (f !== "tutto" || "solo" in el.dataset); });
   scelte.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+  scelta = f; etichetta.textContent = nomeDi(f);
 };
+const etichetta = document.getElementById("etichetta");
+const nomeDi = (f) => scelte.find((b) => b.dataset.f === f).getAttribute("aria-label");
+let scelta = "tutto";
+scelte.forEach((b) => {
+  b.addEventListener("mouseenter", () => { etichetta.textContent = nomeDi(b.dataset.f); });
+  b.addEventListener("focus", () => { etichetta.textContent = nomeDi(b.dataset.f); });
+  b.addEventListener("mouseleave", () => { etichetta.textContent = nomeDi(scelta); });
+  b.addEventListener("blur", () => { etichetta.textContent = nomeDi(scelta); });
+});
 scelte.forEach((b) => b.addEventListener("click", () => {
   mostra(b.dataset.f);
   history.replaceState(null, "", b.dataset.f === "tutto" ? location.pathname : "#" + b.dataset.f);
