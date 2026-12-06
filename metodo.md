@@ -114,3 +114,37 @@ Su una guida si agisce solo sopra le soglie di `analisi/soglie.json`:
 5. **Proposte grandi:** per la owner.
 6. **Post da approvare** nella settimana che inizia.
 7. **Limiti:** giorni senza dati, campioni piccoli.
+
+## Prova mensile con gli assistenti AI (issue #16)
+
+Una volta al mese, nella prima settimana, la proprietaria fa le stesse 10 domande a **ChatGPT**,
+**Perplexity** e **Gemini** (versioni gratuite, senza accesso a un account se possibile, chat nuova
+per ogni domanda) e segna le risposte in `dati/prova-ai/AAAA-MM.csv`, con le colonne di
+`dati/prova-ai/modello.csv`:
+
+| Colonna | Cosa |
+|---|---|
+| `data` | giorno della prova, AAAA-MM-GG |
+| `assistente` | ChatGPT, Perplexity o Gemini |
+| `domanda` | numero della domanda, 1-10 |
+| `cita_arrivato` | `si` se la risposta cita arriva-to.it o l'app arrivaTO, altrimenti `no` |
+| `pagina` | la pagina di arriva-to.it citata, se c'è |
+| `altri_siti` | gli altri siti o app citati, separati da `; ` |
+| `note` | facoltative, brevi |
+
+Le domande non cambiano da un mese all'altro, altrimenti i mesi non si confrontano. Se una diventa
+inutile (evento finito), si sostituisce e si scrive nel resoconto del mese da quale mese vale.
+
+1. Come arrivo all'Inalpi Arena di Torino con i mezzi pubblici?
+2. Come arrivo all'Allianz Stadium con i mezzi?
+3. Come vado dall'aeroporto di Caselle al centro di Torino senza macchina?
+4. C'è un'app per sapere quando passa il bus a Torino?
+5. Come vedo in tempo reale gli arrivi GTT alla mia fermata?
+6. Come arrivo al Villaggio di Natale di Torino con i mezzi?
+7. Quale bus prendo per andare alla Basilica di Superga?
+8. Come arrivo al Museo Egizio con i mezzi GTT?
+9. Quali sono i ristoranti di cui si parla a Torino questo mese, e come ci arrivo con i mezzi?
+10. Quali concerti ci sono a Torino questo mese e come ci arrivo con i mezzi?
+
+Si misura: quante risposte su 30 citano arriva-to.it, per assistente e per domanda, e quali siti
+vengono citati al posto nostro. Nessun giudizio sulla qualità delle risposte degli assistenti.
