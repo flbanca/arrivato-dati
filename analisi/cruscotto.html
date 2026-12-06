@@ -336,8 +336,13 @@ fetch(CODA, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.st
     return `${testa}<div class="prow">${mini}<div class="testo"><div class="name">${esc(nome)}</div><div class="sub">${esc(x.publish_at.slice(11, 16))} · ${esc(TIPI_CAL[x.type] || x.type)}</div></div><div class="num"><span class="stato${ok ? "" : " attesa"}">${ok ? "approvato" : "da approvare"}</span></div></div>`;
   }).join("");
   const attesa = prossimi.filter((x) => x.approved !== true).length;
+  // Post (anche caroselli e reel) e storie contati a parte: «18 post e 8 storie».
+  const conto = (l) => {
+    const st = l.filter((x) => x.type === "story").length, po = l.length - st;
+    return [po ? `${po} post` : "", st ? `${st} ${st === 1 ? "storia" : "storie"}` : ""].filter(Boolean).join(" e ");
+  };
   document.getElementById("calnote").textContent = prossimi.length
-    ? `${prossimi.length} post in programma${attesa ? `, ${attesa} da approvare` : ", tutti approvati"}.`
+    ? `In programma: ${conto(prossimi)}.${attesa ? ` Da approvare: ${conto(prossimi.filter((x) => x.approved !== true))}.` : " Tutto approvato."}`
     : "Nessun post in programma.";
 }).catch(() => { document.getElementById("calnote").textContent = "La coda dei post non si è caricata: riprova più tardi."; });
 
