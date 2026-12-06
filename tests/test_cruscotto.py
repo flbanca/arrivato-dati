@@ -38,6 +38,7 @@ class Cruscotto(unittest.TestCase):
                                       "visualizzazioni": 150, "salvati": 2, "condivisioni": 1, "misurato_il": "2026-12-05",
                                       "link": "https://www.instagram.com/p/AAA/", "immagine": None, "titolo": None}])
         self.assertEqual(D["prov"], [{"provenienza": "(diretto)", "visite": 4}, {"provenienza": "l.instagram.com", "visite": 2}])
+        self.assertEqual(D["ai"], [])
         self.assertEqual(D["pag"], [{"pagina": "/come-arrivare/", "impressioni": 40, "clic": 2, "posizione_media": 2.5}])
         self.assertEqual(D["ricerche"], [{"ricerca": "gtt tempo reale", "impressioni": 30, "clic": 1, "posizione_media": 6.0, "pagina": "/"}])
         self.assertEqual(D["aggiornato"], "2026-12-05")

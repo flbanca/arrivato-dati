@@ -74,10 +74,12 @@ def dati(radice_dati, oggi, coda=None):
     pagine = sorted(google.per_pagina(sc, giorni).items(), key=lambda kv: (-kv[1]["impressioni"], kv[0]))
     ricerche = sorted(google.per_query(sc, giorni).items(), key=lambda kv: (-kv[1]["impressioni"], kv[0]))
     prov = sorted(sito.per_provenienza(os.path.join(radice_dati, "cloudflare"), giorni).items(), key=lambda kv: (-kv[1], kv[0]))
+    ai = sorted(sito.per_assistente(os.path.join(radice_dati, "cloudflare"), giorni).items(), key=lambda kv: (-kv[1], kv[0]))
     return {
         "giorni": conteggi,
         "post": _post(os.path.join(radice_dati, "instagram"), coda),
         "prov": [{"provenienza": k, "visite": v} for k, v in prov],
+        "ai": [{"assistente": k, "visite": v} for k, v in ai],
         "pag": [{"pagina": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"])}
                 for k, v in pagine[:30]],
         "ricerche": [{"ricerca": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"]),

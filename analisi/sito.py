@@ -38,3 +38,35 @@ def per_provenienza(cartella, giorni):
             k = r["provenienza"] or "(diretto)"
             out[k] = out.get(k, 0) + r["visite"]
     return out
+
+
+# Domini da cui arrivano i clic sui link citati dagli assistenti AI. Si confronta il dominio intero o un suo
+# sottodominio (www.perplexity.ai sì, notchatgpt.com no).
+ASSISTENTI = {
+    "chatgpt.com": "ChatGPT", "chat.openai.com": "ChatGPT",
+    "perplexity.ai": "Perplexity",
+    "copilot.microsoft.com": "Copilot",
+    "gemini.google.com": "Gemini", "bard.google.com": "Gemini",
+    "claude.ai": "Claude",
+    "chat.mistral.ai": "Le Chat",
+    "meta.ai": "Meta AI",
+    "chat.deepseek.com": "DeepSeek",
+    "grok.com": "Grok",
+}
+
+
+def assistente(provenienza):
+    for dominio, nome in ASSISTENTI.items():
+        if provenienza == dominio or provenienza.endswith("." + dominio):
+            return nome
+    return None
+
+
+def per_assistente(cartella, giorni):
+    out = {}
+    for righe in _righe(cartella, giorni):
+        for r in righe:
+            nome = assistente(r["provenienza"] or "")
+            if nome:
+                out[nome] = out.get(nome, 0) + r["visite"]
+    return out
