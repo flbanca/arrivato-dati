@@ -7,7 +7,7 @@ import json
 import os
 import sys
 
-from . import cloudflare, conteggi, google_auth, meta, search_console
+from . import app_store, cloudflare, conteggi, google_auth, meta, search_console
 from .comune import ErroreFonte, giorni, http_json, oggi_roma, scrivi_json
 
 IG_USER = "17841453280752624"
@@ -17,6 +17,7 @@ SEGRETI = {
     "instagram": ["META_INSIGHTS_TOKEN"],
     "facebook": ["META_INSIGHTS_TOKEN"],
     "cloudflare": ["CF_API_TOKEN", "CF_ACCOUNT_ID"],
+    "app-store": ["ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_PRIVATE_KEY"],
 }
 # Inizio dello storico: Search Console dal 22/11, il beacon di Cloudflare è attivo dal 4/12.
 INIZIO_GSC = dt.date(2026, 11, 22)
@@ -64,6 +65,12 @@ def _token_google(ambiente, http):
     return token
 
 
+def _token_app_store(ambiente):
+    token = app_store.token(ambiente)
+    SEGRETI_TROVATI.add(token)
+    return token
+
+
 def _vuota(cartella, schema):
     return not glob.glob(os.path.join(cartella, schema))
 
@@ -86,7 +93,7 @@ def esegui(argv, ambiente, http=http_json, adesso=None, radice="dati"):
     if os.path.exists(f"{radice}/esito.json"):
         os.remove(f"{radice}/esito.json")
     ieri = oggi - dt.timedelta(days=1)
-    cartelle = {f: f"{radice}/{f}" for f in ("search-console", "instagram", "facebook", "cloudflare")}
+    cartelle = {f: f"{radice}/{f}" for f in ("search-console", "instagram", "facebook", "cloudflare", "app-store")}
     # Meta non dipende da --da: senza post salvati si prendono tutti, poi solo quelli degli ultimi 30 giorni.
     vita = {f: VITA_TUTTA if _vuota(cartelle[f], "*.json") else VITA_NORMALE for f in ("instagram", "facebook")}
 
@@ -102,6 +109,9 @@ def esegui(argv, ambiente, http=http_json, adesso=None, radice="dati"):
         "cloudflare": lambda: cloudflare.raccogli(
             giorni(_inizio(a.da, INIZIO_CF, cartelle["cloudflare"], oggi - dt.timedelta(days=2)), ieri),
             ambiente["CF_ACCOUNT_ID"], ambiente["CF_API_TOKEN"], cartelle["cloudflare"], http),
+        # Le elaborazioni di Apple si rileggono da sole (ultimi 5 giorni): --da non serve.
+        "app-store": lambda: app_store.raccogli(
+            app_store.APP, _token_app_store(ambiente), cartelle["app-store"], http, oggi=oggi),
     }
     esito = {}
     for fonte, lavoro in lavori.items():

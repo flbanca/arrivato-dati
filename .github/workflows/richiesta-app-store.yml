@@ -1,0 +1,28 @@
+name: Richiesta report App Store
+
+# Da lanciare a mano UNA volta: chiede ad Apple di preparare ogni giorno i report di statistiche (ONGOING).
+# Apple lo permette solo a una chiave Admin: la proprietaria la crea, la mette nei segreti ASC_ADMIN_KEY_ID e
+# ASC_ADMIN_PRIVATE_KEY, lancia questo workflow, poi revoca la chiave e cancella i due segreti. La raccolta di
+# ogni mattina usa la chiave «Sales and Reports» (ASC_KEY_ID, ASC_PRIVATE_KEY). Se la richiesta c'è già, non
+# ne crea un'altra.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  richiesta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Richiedi i report
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_ADMIN_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_ADMIN_PRIVATE_KEY }}
+        run: python -m raccolta.richiesta_app_store

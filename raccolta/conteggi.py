@@ -7,7 +7,7 @@ import os
 from .comune import leggi_json
 
 CAMPI = ["data", "google_impressioni", "google_clic", "ig_copertura", "ig_visite_profilo", "ig_tocchi_link",
-         "ig_follower", "sito_visite", "sito_pagine_viste"]
+         "ig_follower", "sito_visite", "sito_pagine_viste", "app_primi_download", "app_viste_scheda"]
 
 
 def _date(radice, sotto):
@@ -32,11 +32,19 @@ def riga(radice, data):
     if cf:
         r["sito_visite"] = sum(x["visite"] for x in cf["righe"])
         r["sito_pagine_viste"] = sum(x["pagine_viste"] for x in cf["righe"])
+    # App Store: download nuovi (non aggiornamenti né reinstallazioni) e visite alla scheda dello Store.
+    dl = leggi_json(f"{radice}/app-store/download/{data}.json")
+    if dl:
+        r["app_primi_download"] = sum(x["conteggi"] for x in dl["righe"] if x.get("Download Type") == "First-time Download")
+    sch = leggi_json(f"{radice}/app-store/scheda/{data}.json")
+    if sch:
+        r["app_viste_scheda"] = sum(x["conteggi"] for x in sch["righe"] if x.get("Event") == "Page view")
     return r
 
 
 def scrivi(radice):
-    date = sorted(_date(radice, "search-console") | _date(radice, "instagram/account") | _date(radice, "cloudflare"))
+    date = sorted(_date(radice, "search-console") | _date(radice, "instagram/account") | _date(radice, "cloudflare")
+                  | _date(radice, "app-store/download") | _date(radice, "app-store/scheda"))
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=CAMPI, lineterminator="\n")
     w.writeheader()

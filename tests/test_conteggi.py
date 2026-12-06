@@ -18,8 +18,8 @@ class Conteggi(unittest.TestCase):
             with open(os.path.join(r, "conteggi.csv")) as f:
                 righe = f.read().splitlines()
             self.assertEqual(righe[0], ",".join(conteggi.CAMPI))
-            self.assertEqual(righe[1], "2026-12-03,60,3,,,,,,")
-            self.assertEqual(righe[2], "2026-12-04,,,300,12,3,120,12,15")
+            self.assertEqual(righe[1], "2026-12-03,60,3,,,,,,,,")
+            self.assertEqual(righe[2], "2026-12-04,,,300,12,3,120,12,15,,")
             self.assertFalse(conteggi.scrivi(r))
 
     def test_search_console_senza_righe_non_e_zero(self):
@@ -30,4 +30,19 @@ class Conteggi(unittest.TestCase):
             conteggi.scrivi(r)
             with open(os.path.join(r, "conteggi.csv")) as f:
                 righe = f.read().splitlines()
-            self.assertEqual(righe[1], "2026-12-04,,,,,,,9,12")
+            self.assertEqual(righe[1], "2026-12-04,,,,,,,9,12,,")
+
+    def test_app_store(self):
+        with tempfile.TemporaryDirectory() as r:
+            scrivi_json(f"{r}/app-store/download/2026-12-05.json", {"data": "2026-12-05", "elaborato": "2026-12-07", "righe": [
+                {"Download Type": "First-time Download", "Source Type": "Web referrer", "Device": "iPhone", "conteggi": 4},
+                {"Download Type": "First-time Download", "Source Type": "App Store search", "Device": "iPhone", "conteggi": 2},
+                {"Download Type": "Auto-update", "Source Type": "Unavailable", "Device": "iPhone", "conteggi": 40}]})
+            scrivi_json(f"{r}/app-store/scheda/2026-12-05.json", {"data": "2026-12-05", "elaborato": "2026-12-07", "righe": [
+                {"Event": "Page view", "Source Type": "Web referrer", "conteggi": 30, "unici": 20},
+                {"Event": "Impression", "Source Type": "App Store search", "conteggi": 90, "unici": 70}]})
+            conteggi.scrivi(r)
+            with open(os.path.join(r, "conteggi.csv")) as f:
+                righe = f.read().splitlines()
+            self.assertEqual(righe[1], "2026-12-05,,,,,,,,,6,30")
+

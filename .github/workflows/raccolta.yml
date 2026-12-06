@@ -1,6 +1,6 @@
 name: Raccolta
 
-# Ogni mattina alle 7 di Torino scarica i numeri di Search Console, Instagram, Facebook e Cloudflare.
+# Ogni mattina alle 7 di Torino scarica i numeri di Search Console, Instagram, Facebook, Cloudflare e App Store.
 # Due avvii (05 e 06 UTC) per coprire ora legale e solare e i ritardi del cron: il primo passo fa proseguire
 # solo dalle 7 in poi e solo se oggi la raccolta non c'è ancora.
 on:
@@ -52,6 +52,9 @@ jobs:
           META_INSIGHTS_TOKEN: ${{ secrets.META_INSIGHTS_TOKEN }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
           DA: ${{ inputs.da }}
         run: python -m raccolta ${DA:+--da "$DA"}
 
