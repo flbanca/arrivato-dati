@@ -42,14 +42,14 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|
 | 23/11 | REELS | 2026-12-05-reel-segui-il-viaggio | 12 | 88 (mediana 55) | 117 | 0 | 1 |
-| 24/11 | FEED | 2026-11-25-filmfestival | 11 | 114 (mediana 29,5) | 189 | 0 | 1 |
-| 25/11 | FEED | 2026-11-25-corteo-nudm | 10 | 124 (mediana 29,5) | 187 | 0 | 1 |
+| 24/11 | FEED | 2026-11-25-filmfestival | 11 | 114 (mediana 29) | 189 | 0 | 1 |
+| 25/11 | FEED | 2026-11-25-corteo-nudm | 10 | 124 (mediana 29) | 187 | 0 | 1 |
 | 26/11 | REELS | 2026-11-25-reel-vicino | 9 | 22 (mediana 55) | 29 | 0 | 0 |
-| 27/11 | FEED | 2026-11-24-scendi-qui | 8 | 18 (mediana 29,5) | 32 | 0 | 0 |
-| 27/11 | FEED | 2026-11-26-nuovo-in-citta | 8 | 21 (mediana 29,5) | 40 | 0 | 0 |
-| 28/11 | FEED | 2026-11-28-maratona | 7 | 19 (mediana 29,5) | 31 | 0 | 0 |
-| 28/11 | FEED | 2026-11-21-stelle | 7 | 144 (mediana 29,5) | 181 | 0 | 1 |
-| 29/11 | FEED | 2026-11-29-panettoni | 6 | 16 (provvisorio) | 27 | 0 | 0 |
+| 27/11 | FEED | 2026-11-24-scendi-qui | 8 | 18 (mediana 29) | 32 | 0 | 0 |
+| 27/11 | FEED | 2026-11-26-nuovo-in-citta | 8 | 21 (mediana 29) | 40 | 0 | 0 |
+| 28/11 | FEED | 2026-11-28-maratona | 7 | 19 (mediana 29) | 31 | 0 | 0 |
+| 28/11 | FEED | 2026-11-21-stelle | 7 | 144 (mediana 29) | 181 | 0 | 1 |
+| 29/11 | FEED | 2026-11-29-panettoni | 7 | 20 (mediana 29) | 31 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -57,16 +57,16 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|
-| 17/11 | FEED | https://www.instagram.com/p/Df2QuKUAST_/ | 18 | 123 (mediana 29,5) | 192 | 0 | 2 |
-| 17/11 | FEED | https://www.instagram.com/p/Df2RPXcgquI/ | 18 | 31 (mediana 29,5) | 72 | 0 | 0 |
-| 17/11 | FEED | https://www.instagram.com/p/Df2ax4VA-nq/ | 18 | 30 (mediana 29,5) | 46 | 0 | 0 |
-| 18/11 | FEED | 2026-11-18-tester-android | 17 | 26 (mediana 29,5) | 57 | 0 | 0 |
-| 19/11 | FEED | 2026-11-19-sciopero | 16 | 110 (mediana 29,5) | 180 | 0 | 1 |
-| 20/11 | FEED | 2026-11-20-weekend | 15 | 153 (mediana 29,5) | 297 | 0 | 1 |
-| 20/11 | FEED | 2026-12-03-novita-13 | 15 | 21 (mediana 29,5) | 62 | 0 | 0 |
-| 21/11 | FEED | 2026-11-21-atp | 14 | 26 (mediana 29,5) | 43 | 0 | 0 |
-| 22/11 | FEED | 2026-11-22-gita-13 | 13 | 29 (mediana 29,5) | 60 | 0 | 0 |
-| 22/11 | FEED | 2026-12-16-luci | 13 | 22 (mediana 29,5) | 47 | 0 | 0 |
+| 17/11 | FEED | 2026-11-17-intro | 18 | 123 (mediana 29) | 192 | 0 | 2 |
+| 17/11 | FEED | 2026-11-17-count | 18 | 31 (mediana 29) | 72 | 0 | 0 |
+| 17/11 | FEED | 2026-11-17-live | 18 | 30 (mediana 29) | 46 | 0 | 0 |
+| 18/11 | FEED | 2026-11-18-tester-android | 17 | 26 (mediana 29) | 57 | 0 | 0 |
+| 19/11 | FEED | 2026-11-19-sciopero | 16 | 110 (mediana 29) | 180 | 0 | 1 |
+| 20/11 | FEED | 2026-11-20-weekend | 15 | 153 (mediana 29) | 297 | 0 | 1 |
+| 20/11 | FEED | 2026-12-03-novita-13 | 15 | 21 (mediana 29) | 62 | 0 | 0 |
+| 21/11 | FEED | 2026-11-21-atp | 14 | 26 (mediana 29) | 43 | 0 | 0 |
+| 22/11 | FEED | 2026-11-22-gita-13 | 13 | 29 (mediana 29) | 60 | 0 | 0 |
+| 22/11 | FEED | 2026-12-16-luci | 13 | 22 (mediana 29) | 47 | 0 | 0 |
 
 ## Facebook (23/11–29/11)
 
@@ -80,7 +80,7 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | 27/11 | 2026-11-26-nuovo-in-citta | 8 | 0 | 0 | 0 |
 | 28/11 | 2026-11-28-maratona | 7 | 0 | 0 | 0 |
 | 28/11 | 2026-11-21-stelle | 7 | 0 | 0 | 0 |
-| 29/11 | 2026-11-29-panettoni | 6 | 0 | 0 | 0 |
+| 29/11 | 2026-11-29-panettoni | 7 | 0 | 0 | 0 |
 
 ## Sito (23/11–29/11)
 

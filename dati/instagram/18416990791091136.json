@@ -1,5 +1,5 @@
 {
-  "coda": null,
+  "coda": "2026-11-17-count",
   "media_id": "18416990791091136",
   "misure": {
     "2026-12-05": {
@@ -10,6 +10,15 @@
       "shares": 0,
       "total_interactions": 5,
       "views": 72
+    },
+    "2026-12-06": {
+      "comments": 0,
+      "likes": 5,
+      "reach": 32,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 5,
+      "views": 73
     }
   },
   "permalink": "https://www.instagram.com/p/Df2RPXcgquI/",

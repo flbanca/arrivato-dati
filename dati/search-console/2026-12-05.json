@@ -1,0 +1,283 @@
+{
+  "data": "2026-12-05",
+  "siti": {
+    "https://arriva-to.it/": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "hkg",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/eventi/sfera-ebbasta-inalpi-arena-30-gennaio-2027.html",
+          "posizione": 8.0,
+          "query": "\"gtt.to.it\""
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
+          "posizione": 6.0,
+          "query": "391 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 3,
+          "page": "https://arriva-to.it/come-arrivare/",
+          "posizione": 8.0,
+          "query": "fermata 2441"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/",
+          "posizione": 11.0,
+          "query": "fermata 2442"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/",
+          "posizione": 11.0,
+          "query": "fermata 601"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 2,
+          "ctr": 0.5,
+          "impressioni": 4,
+          "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-09-dicembre-2026.html",
+          "posizione": 9.0
+        },
+        {
+          "clic": 1,
+          "ctr": 0.1111,
+          "impressioni": 9,
+          "page": "https://arriva-to.it/come-arrivare/zona/ovest/",
+          "posizione": 6.78
+        },
+        {
+          "clic": 1,
+          "ctr": 0.1111,
+          "impressioni": 9,
+          "page": "https://arriva-to.it/eventi/",
+          "posizione": 2.0
+        },
+        {
+          "clic": 1,
+          "ctr": 0.0909,
+          "impressioni": 11,
+          "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
+          "posizione": 8.0
+        },
+        {
+          "clic": 1,
+          "ctr": 0.5,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/locali/",
+          "posizione": 3.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 8,
+          "page": "https://arriva-to.it/accessibilita.html",
+          "posizione": 5.25
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 17,
+          "page": "https://arriva-to.it/come-arrivare/",
+          "posizione": 6.53
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 35,
+          "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
+          "posizione": 7.29
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/come-arrivare/musei/",
+          "posizione": 7.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/come-arrivare/parchi/",
+          "posizione": 8.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 9,
+          "page": "https://arriva-to.it/eventi/anna-inalpi-arena-15-dicembre-2026.html",
+          "posizione": 9.44
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 8,
+          "page": "https://arriva-to.it/eventi/irama-inalpi-arena-21-dicembre-2026.html",
+          "posizione": 9.12
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://arriva-to.it/eventi/sfera-ebbasta-inalpi-arena-30-gennaio-2027.html",
+          "posizione": 12.33
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 11,
+          "page": "https://arriva-to.it/eventi/villaggio-di-natale-2026.html",
+          "posizione": 8.73
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 9,
+          "page": "https://arriva-to.it/privacy.html",
+          "posizione": 3.22
+        }
+      ]
+    },
+    "https://arrivato.flbanca.it/": {
+      "dettaglio": [
+        {
+          "clic": 1,
+          "country": "ita",
+          "ctr": 1.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 6.0,
+          "query": "gtt arrivi in fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 8.0,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 30.0,
+          "query": "arrivi in fermata tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 8.0,
+          "query": "bus vicino a me"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 11.0,
+          "query": "gtt arrivi"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 9.0,
+          "query": "gtt arrivi"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 6,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 6.5,
+          "query": "gtt arrivi in fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 10.0,
+          "query": "gtt orari arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 10.0,
+          "query": "quando arriva il pullman"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 1,
+          "ctr": 0.0345,
+          "impressioni": 29,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 6.62
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/come-arrivare/villaggio-di-natale.html",
+          "posizione": 8.0
+        }
+      ]
+    }
+  }
+}
