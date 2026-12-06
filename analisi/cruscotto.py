@@ -88,6 +88,13 @@ def _cpc(spesa, clic):
     return round(spesa / clic, 2) if clic else None
 
 
+def _nome_campagna(n):
+    """Nomi automatici di Meta resi leggibili: «[01/12/2026] Promozione di www.fb.com/615…» → «Promozione della Pagina Facebook»."""
+    n = re.sub(r"^\[\d{2}/\d{2}/\d{4}\]\s*", "", n or "").strip()
+    n = re.sub(r"^Promozione di (www\.)?fb\.com/\d+$", "Promozione della Pagina Facebook", n)
+    return n or "Senza nome"
+
+
 def _inserzioni(cartella, giorni):
     """Inserzioni Meta: totali per campagna e i 7 giorni fino all'ultimo con dati, con il costo per clic."""
     # Tutti i giorni salvati, anche prima dell'inizio della pagina: le inserzioni possono essere più vecchie.
@@ -98,7 +105,8 @@ def _inserzioni(cartella, giorni):
     for f in file:
         valuta = f.get("valuta") or valuta
         for r in f["righe"]:
-            c = camp.setdefault(r["campagna"], {"campagna": r["campagna"], "spesa": 0.0, "impressioni": 0, "clic": 0,
+            nome = _nome_campagna(r["campagna"])
+            c = camp.setdefault(nome, {"campagna": nome, "spesa": 0.0, "impressioni": 0, "clic": 0,
                                                 "clic_link": 0, "dal": f["data"], "al": f["data"]})
             for k in ("spesa", "impressioni", "clic", "clic_link"):
                 c[k] += r.get(k, 0)
