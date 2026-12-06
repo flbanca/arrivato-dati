@@ -80,6 +80,29 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual(cruscotto._nome_campagna("[01/12/2026] Promozione di www.fb.com/61596681000996"), "Promozione della Pagina Facebook")
         self.assertEqual(cruscotto._nome_campagna("Post di Instagram: Gita in tram"), "Post di Instagram: Gita in tram")
 
+    def test_periodi(self):
+        d = f"{self.r}/dati"
+        P = cruscotto.dati(d, dt.date(2026, 12, 5))["periodi"]
+        self.assertEqual(sorted(P), ["28", "7"])
+        # Due giorni di Google su 7: il totale c'è, la percentuale no.
+        self.assertEqual(P["7"]["google_impressioni"], {"dal": "2026-11-28", "al": "2026-12-04", "valore": 148, "giorni": 2,
+                                                        "prima": None, "giorni_prima": 0, "delta": None})
+        self.assertEqual(P["7"]["sito_visite"]["valore"], 54)
+        # I follower sono un livello: l'ultimo valore, non una somma.
+        self.assertEqual(P["7"]["ig_follower"], {"al": "2026-12-04", "valore": 35, "prima": None, "delta": None})
+        # Fonti senza dati: niente numero, la pagina scrive «n.d.».
+        self.assertIsNone(P["7"]["app_download"])
+        self.assertIsNone(P["7"]["ads_cpc"])
+        riga = lambda sp, cl: {"annuncio": "A", "campagna": "C", "id": "1", "spesa": sp, "impressioni": 100, "copertura": 90,
+                               "clic": cl, "clic_link": 0, "azioni": {}}
+        for g, sp, cl in (("2026-11-25", 2.0, 4), ("2026-12-03", 1.5, 6), ("2026-12-04", 3.0, 0)):
+            scrivi_json(f"{d}/inserzioni/{g}.json", {"data": g, "valuta": "EUR", "righe": [riga(sp, cl)]})
+        P = cruscotto.dati(d, dt.date(2026, 12, 5))["periodi"]
+        # Costo per clic del periodo = spesa del periodo / clic del periodo; il 25/11 è nel periodo prima.
+        self.assertEqual((P["7"]["ads_spesa"]["valore"], P["7"]["ads_clic"]["valore"], P["7"]["ads_cpc"]["valore"]), (4.5, 6, 0.75))
+        self.assertEqual((P["7"]["ads_cpc"]["prima"], P["7"]["ads_cpc"]["delta"]), (0.5, None))
+        self.assertEqual(P["28"]["ads_cpc"]["valore"], 0.65)
+
     def test_miniatura_e_titolo_dalla_coda(self):
         coda = [{"id": "2026-12-01-gita", "type": "carousel", "images": ["img/gita-01.jpg", "img/gita-02.jpg"],
                  "caption": "Gita in tram della domenica: il 13 da piazza Castello alla Gran Madre, poi su ai Cappuccini.\n\n1. Sali..."},
