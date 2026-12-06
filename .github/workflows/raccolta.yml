@@ -1,12 +1,15 @@
 name: Raccolta
 
-# Ogni mattina alle 7 di Torino scarica i numeri di Search Console, Instagram, Facebook, Cloudflare e App Store.
-# Due avvii (05 e 06 UTC) per coprire ora legale e solare e i ritardi del cron: il primo passo fa proseguire
-# solo dalle 7 in poi e solo se oggi la raccolta non c'è ancora.
+# Ogni mattina poco dopo le 7 di Torino scarica i numeri di Search Console, Instagram, Facebook, Cloudflare e App Store.
+# Due avvii (05:17 e 06:17 UTC) per coprire ora legale e solare: il primo passo fa proseguire solo dalle 7 in poi
+# e solo se oggi la raccolta non c'è ancora. Al minuto 17 e non allo 00: all'ora esatta GitHub è carico e gli avvii
+# programmati partono con ore di ritardo o saltano (il 6/12/2026 quello delle 06:00 è partito alle 14:07).
+# Il terzo avvio (08:17 UTC) è una riserva: se uno dei primi due è andato, non fa niente.
 on:
   schedule:
-    - cron: "0 5 * * *"
-    - cron: "0 6 * * *"
+    - cron: "17 5 * * *"
+    - cron: "17 6 * * *"
+    - cron: "17 8 * * *"
   workflow_dispatch:
     inputs:
       da:
