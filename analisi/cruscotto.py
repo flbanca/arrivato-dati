@@ -117,7 +117,16 @@ def _nome_campagna(n):
     return n or "Senza nome"
 
 
-def _inserzioni(cartella, giorni):
+def _verdetto(c, media, s):
+    """Come è andata una campagna rispetto alla media, in parole: serve al grafico del costo per clic."""
+    if c["clic"] == 0:
+        return "nessun clic" if c["spesa"] >= s["ads_spesa_min"] else "pochi dati"
+    if c["clic"] < s["ads_clic_min"] or not media:
+        return "pochi dati"
+    return "meno della media" if c["cpc"] <= media else "più della media"
+
+
+def _inserzioni(cartella, giorni, soglie=None):
     """Inserzioni Meta: totali per campagna e i 7 giorni fino all'ultimo con dati, con il costo per clic."""
     # Tutti i giorni salvati, anche prima dell'inizio della pagina: le inserzioni possono essere più vecchie.
     fino = giorni[-1].isoformat() if giorni else ""
@@ -134,9 +143,12 @@ def _inserzioni(cartella, giorni):
                 c[k] += r.get(k, 0)
             c["al"] = f["data"]
     campagne = []
+    media = _cpc(sum(c["spesa"] for c in camp.values()), sum(c["clic"] for c in camp.values()))
     for c in camp.values():
         c["spesa"] = round(c["spesa"], 2)
         campagne.append({**c, "cpc": _cpc(c["spesa"], c["clic"])})
+        if soglie:
+            campagne[-1]["verdetto"] = _verdetto(campagne[-1], media, soglie)
     sette = None
     if file:
         ultimo = dt.date.fromisoformat(file[-1]["data"])
@@ -145,7 +157,8 @@ def _inserzioni(cartella, giorni):
         clic = sum(r["clic"] for f in dentro for r in f["righe"])
         sette = {"dal": dentro[0]["data"], "al": dentro[-1]["data"], "spesa": spesa, "clic": clic,
                  "impressioni": sum(r["impressioni"] for f in dentro for r in f["righe"]), "cpc": _cpc(spesa, clic)}
-    return {"valuta": valuta, "sette": sette,
+    return {"valuta": valuta, "sette": sette, "media_cpc": media,
+            "giorni": [{"data": f["data"], "spesa": round(sum(r.get("spesa", 0) for r in f["righe"]), 2)} for f in file],
             "campagne": sorted(campagne, key=lambda c: (-c["spesa"], c["campagna"]))}
 
 
@@ -251,13 +264,21 @@ def dati(radice_dati, oggi, coda=None):
     ai = sorted(sito.per_assistente(os.path.join(radice_dati, "cloudflare"), giorni).items(), key=lambda kv: (-kv[1], kv[0]))
     ieri = oggi - dt.timedelta(days=1)
     cartella_ads = os.path.join(radice_dati, "inserzioni")
-    ads = _inserzioni(cartella_ads, giorni)
+    soglie = leggi_json(SOGLIE)
+    ads = _inserzioni(cartella_ads, giorni, soglie)
     post = _post(os.path.join(radice_dati, "instagram"), coda, ads["campagne"], leggi_json(TEMI) or [])
     per = _periodi(conteggi, cartella_ads, ieri)
+    contesto = _contesto(radice_dati, oggi, coda, ads, post, per)
+
+    def vicina(q):  # la stessa soglia della regola «google-vicina», sui 28 giorni
+        v = contesto["ricerche28"].get(q)
+        return bool(v and v["impressioni"] >= soglie["query_min_28g"] and v["posizione"] is not None
+                    and soglie["vicina_da"] <= v["posizione"] <= soglie["vicina_a"])
     return {
         "giorni": conteggi,
         "post": post,
-        "consigli": regole.consigli(_contesto(radice_dati, oggi, coda, ads, post, per), leggi_json(SOGLIE), oggi),
+        "consigli": regole.consigli(contesto, soglie, oggi),
+        "temi": regole.temi_tabella(contesto, soglie, oggi),
         "imbuto": {str(n): _imbuto(conteggi, cartella_ads, ieri, n) for n in (7, 28)},
         "prov": [{"provenienza": k, "visite": v} for k, v in prov],
         "ai": [{"assistente": k, "visite": v} for k, v in ai],
@@ -266,7 +287,7 @@ def dati(radice_dati, oggi, coda=None):
         "pag": [{"pagina": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"])}
                 for k, v in pagine[:30]],
         "ricerche": [{"ricerca": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"]),
-                      "pagina": v["pagina"]} for k, v in ricerche[:40]],
+                      "pagina": v["pagina"], "vicina": vicina(k)} for k, v in ricerche[:40]],
         "periodi": per,
         "aggiornato": oggi.isoformat(),
     }

@@ -155,6 +155,22 @@ def _temi(c, s, oggi):
     return temi, (statistics.median(p["copertura"] for p in validi) if validi else None)
 
 
+def temi_tabella(c, s, oggi):
+    """Per il grafico: ogni tema con quanti post conta e la mediana della copertura, più la mediana di tutti."""
+    da, a = oggi - dt.timedelta(days=s["post_finestra_giorni"]), oggi - dt.timedelta(days=s["post_eta_giorni"])
+    validi = [p for p in c.get("post") or [] if not p.get("sponsorizzato") and p.get("copertura") is not None
+              and da <= dt.date.fromisoformat(p["pubblicato"]) <= a]
+    gruppi = {}
+    for p in validi:
+        gruppi.setdefault(p.get("tema") or ALTRI, []).append(p["copertura"])
+    righe = [{"tema": t, "post": len(v), "mediana": round(statistics.median(v)), "pochi": len(v) < s["tema_post_min"]}
+             for t, v in gruppi.items()]
+    # Prima i temi con abbastanza post: un post solo non fa una rubrica.
+    return {"temi": sorted(righe, key=lambda r: (r["pochi"], -r["mediana"], r["tema"])),
+            "tutti": round(statistics.median(p["copertura"] for p in validi)) if validi else None,
+            "post": len(validi), "dal": da.isoformat(), "al": a.isoformat()}
+
+
 def _tema(c, s, oggi, forte):
     temi, tutti = _temi(c, s, oggi)
     if not temi or not tutti:

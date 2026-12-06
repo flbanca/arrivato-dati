@@ -112,6 +112,35 @@ section.card{margin-bottom:22px}
 :root{--f-google:#1A6CFF;--f-instagram:#D9480F;--f-inserzioni:#12907F}
 :root[data-tema=scuro]{--f-google:#4F8BFF;--f-instagram:#E8793A;--f-inserzioni:#22A99A}
 @media (prefers-color-scheme:dark){:root:not([data-tema=chiaro]){--f-google:#4F8BFF;--f-instagram:#E8793A;--f-inserzioni:#22A99A}}
+.trend{position:relative}
+.trend svg{display:block;width:100%;height:auto;overflow:visible}
+.trend .gr{stroke:var(--hair);stroke-width:1}
+.trend .ax{fill:var(--ink-mute);font:500 12px "Manrope",sans-serif}
+.trend .ora{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.trend .pri{fill:none;stroke:var(--ink-mute);stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round;opacity:.8}
+.trend .pt{fill:var(--accent);stroke:var(--bd-top);stroke-width:2}
+.trend .et{fill:var(--ink);font:700 13px "Manrope",sans-serif}
+.trend .mp{fill:var(--ink-soft)}.trend .ma{fill:var(--f-inserzioni)}
+.trend .cx{stroke:var(--ink-mute);stroke-width:1;visibility:hidden}
+.trend .hit{fill:transparent}
+.trend .hit:focus{outline:none}
+.tip{position:absolute;z-index:2;pointer-events:none;max-width:260px;padding:10px 12px;border-radius:12px;background:var(--bd-top);border:1px solid var(--rim);box-shadow:var(--shadow);font-size:13px;line-height:1.45}
+.tip b{display:block;font-size:14px}.tip span{display:block;color:var(--ink-mute)}
+.legenda svg{width:22px;height:12px;overflow:visible}
+.numeri summary{font:700 14px/1 "Manrope",sans-serif;color:var(--accent-text);padding:12px 0;cursor:pointer}
+.numeri summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;background:var(--tint);color:var(--accent-text);font-size:11px;font-weight:800;vertical-align:middle;white-space:nowrap}
+.mrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(5.5em,auto);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.mrow:last-child{border-bottom:0}
+.mrow .name{font-weight:600}.mrow .sub{display:block;color:var(--ink-mute);font-size:12px;font-weight:500}
+.mrow .track{position:relative;height:14px}
+.mrow .fill{height:100%;border-radius:0 4px 4px 0;background:var(--accent);min-width:2px}
+.mrow .fill.pochi{background:var(--ink-mute);opacity:.55}
+.mrow .media{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:1px}
+.mrow .num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mrow .num span{display:block;font-size:11px;font-weight:600;color:var(--ink-mute)}
+.riga-media{display:inline-flex;align-items:baseline;gap:6px}.riga-media i{width:2px;height:12px;background:var(--ink);border-radius:1px}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr) auto}.mrow .track{grid-column:1/-1;grid-row:2}}
 .passo{padding:12px 0 4px}
 .passo .testa{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
 .passo .testa .v{font:700 22px/1 "Sora",sans-serif;font-variant-numeric:tabular-nums}
@@ -245,14 +274,18 @@ footer a{color:var(--on-bd-accent)}
 </section>
 
 <section class="card" data-fonte="google">
-<h2>Quante volte Google ha mostrato il sito, giorno per giorno</h2>
-<p class="note">Ogni barra è un giorno: quante volte il sito è comparso nelle ricerche. Sotto, quante persone ci hanno cliccato. Gli ultimi due o tre giorni Google li completa dopo.</p>
-<div class="cols" id="gcols" role="img" aria-label="Impressioni su Google per giorno"></div>
-<div class="days" id="gdays"></div>
+<h2>Quello che abbiamo fatto ha mosso Google?</h2>
+<p class="note" id="trendnote"></p>
+<div class="legenda" aria-hidden="true"><span><svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg><span id="legora"></span></span><span><svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--ink-mute)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></svg><span id="legpri"></span></span><span><svg viewBox="0 0 22 12"><circle cx="11" cy="6" r="4" fill="var(--ink-soft)"/></svg>post uscito</span><span><svg viewBox="0 0 22 12"><rect x="3" y="3" width="16" height="6" rx="2" fill="var(--f-inserzioni)"/></svg>inserzione attiva</span></div>
+<div class="trend" id="trend"></div>
+<details class="numeri"><summary>Vedi i numeri giorno per giorno</summary><div class="scroll"><table><thead><tr><th>Giorno</th><th class="r">Volte</th><th class="r">Clic</th><th class="r">Post usciti</th><th class="r">Spesa inserzioni</th></tr></thead><tbody id="trendtab"></tbody></table></div></details>
 </section>
 
 <section class="card" data-fonte="instagram">
-<h2>I post Instagram più visti</h2>
+<h2>Di cosa conviene parlare su Instagram</h2>
+<p class="note" id="teminote"></p>
+<div id="temi"></div>
+<h3>I post più visti</h3>
 <p class="note" id="postnote">Quante persone hanno visto ogni post.</p>
 <div id="posts"></div>
 </section>
@@ -269,7 +302,7 @@ footer a{color:var(--on-bd-accent)}
 </section>
 
 <section class="card" data-fonte="inserzioni">
-<h2>Inserzioni su Meta</h2>
+<h2>Dove rendono i soldi delle inserzioni</h2>
 <p class="note" id="adsnote"></p>
 <div id="ads"></div>
 </section>
@@ -301,7 +334,7 @@ footer a{color:var(--on-bd-accent)}
 
 <section class="card" data-fonte="google">
 <h2>Cosa cercano le persone quando Google ci mostra</h2>
-<p class="note">Cosa hanno scritto su Google le persone a cui è comparso il sito, dal 22 novembre.</p>
+<p class="note">Cosa hanno scritto su Google le persone a cui è comparso il sito, dal 22 novembre. In cima le ricerche in posizione 4–10 con almeno 20 volte: lì basta poco per salire.</p>
 <div class="scroll"><table><thead><tr><th data-k="ricerca">Ricerca</th><th class="p" data-k="pagina">Pagina mostrata</th><th class="r" data-k="impressioni" data-n>Volte</th><th class="r" data-k="clic" data-n>Clic</th><th class="r" data-k="posizione_media" data-n>Posto su Google</th></tr></thead><tbody id="ric"></tbody></table></div>
 </section>
 
@@ -348,6 +381,7 @@ const confronto = (p, n, { soldi = false, giuMeglio = false } = {}) => {
   return [`${pc > 0 ? "+" : ""}${pc}% sui ${n} giorni prima`, meglio];
 };
 const kpi = (n, l, s, f, [d, cl] = ["", ""]) => `<div class="card kpi" data-k="${f}"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div>${d ? `<div class="d ${cl}">${esc(d)}</div>` : ""}</div>`;
+let trendN = 7, disegnaTrend = () => {};  // il grafico dell'andamento si definisce più sotto
 const disegnaKpi = (n) => {
   const P = (D.periodi || {})[n] || {};
   const gi = P.google_impressioni, gc = P.google_clic, sv = P.sito_visite, sp = P.sito_pagine_viste, fo = P.ig_follower;
@@ -368,6 +402,7 @@ const disegnaKpi = (n) => {
   if (gi) document.getElementById("lead").innerHTML = `Dal ${esc(gm(gi.dal))} al ${esc(gm(gi.al))} il sito è comparso <b>${esc(nf(gi.valore))}</b> volte nelle ricerche e <b>${esc(nf(gc.valore))}</b> persone ci hanno cliccato${gi.delta != null ? ` (${esc(conf)})` : ""}.`;
   document.querySelectorAll(".periodo button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === n)));
   disegnaImbuto(n);
+  trendN = n; disegnaTrend();
 };
 // Imbuto: cinque passi negli stessi giorni. Le barre hanno la stessa scala; una fonte senza dati non è uno zero.
 const NOMI_FONTE = { google: "Google", instagram: "Instagram", inserzioni: "inserzioni", sito: "sito", app: "App Store" };
@@ -407,11 +442,61 @@ attese.querySelector("summary").textContent = [altri.length ? `${altri.length ==
 attese.querySelector("ul").innerHTML = altri.map((c) => `<li><b>${esc(c.titolo)}.</b> ${esc(c.numeri)}</li>`).join("")
   + C.in_attesa.map((r) => `<li><b>${esc(r.nome)}:</b> ${esc(r.motivo)}.</li>`).join("");
 
-const maxI = Math.max(1, ...G.map((r) => r.i || 0));
-document.getElementById("gcols").innerHTML = G.map((r) => r.i == null
-  ? `<div class="col" title="${esc(gm(r.d))}: nessun dato"><div class="v empty">·</div></div>`
-  : `<div class="col" title="${esc(gm(r.d))}: ${esc(nf(r.i))} impressioni, ${esc(nf(r.c))} clic"><div class="v">${esc(nf(r.i))}</div><div class="b" style="height:${Math.max(r.i / maxI * 100, 1.5).toFixed(1)}%"></div></div>`).join("");
-document.getElementById("gdays").innerHTML = G.map((r, i) => `<span class="${i % 2 ? "skip" : ""}">${esc(gm(r.d))}${r.c ? "<br><b>" + esc(nf(r.c)) + " clic</b>" : ""}</span>`).join("");
+// Andamento di Google: gli ultimi n giorni, gli n prima in tratteggio, e sotto l'asse i giorni con un post o un'inserzione.
+const PER_GIORNO = Object.fromEntries(G.map((r) => [r.d, r]));
+const POST_GIORNO = {}, ADS_GIORNO = Object.fromEntries((ADS.giorni || []).map((g) => [g.data, g.spesa]));
+D.post.forEach((p) => (POST_GIORNO[p.pubblicato] ||= []).push(p.titolo || p.tipo));
+const piu = (s, k) => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
+disegnaTrend = () => {
+  const el = document.getElementById("trend"), n = trendN, gi = ((D.periodi || {})[n] || {}).google_impressioni;
+  if (!gi) { el.textContent = ""; return; }
+  const giorni = Array.from({ length: n }, (_, k) => piu(gi.al, k - n + 1));
+  const ora = giorni.map((d) => (PER_GIORNO[d] || {}).i ?? null), pri = giorni.map((d) => (PER_GIORNO[piu(d, -n)] || {}).i ?? null);
+  const W = Math.max(320, el.clientWidth || 900), H = 250, L = 38, R = 18, T = 22, B = 56;
+  const max = Math.max(1, ...ora.map((v) => v || 0), ...pri.map((v) => v || 0)), tetto = Math.ceil(max / 50) * 50 || 50;
+  const x = (k) => L + (n === 1 ? 0 : k * (W - L - R) / (n - 1)), y = (v) => T + (H - T - B) * (1 - v / tetto);
+  // Una linea si spezza dove manca il dato: un giorno senza numeri non è uno zero.
+  const linea = (vv) => vv.map((v, k) => v == null ? "" : `${k && vv[k - 1] != null ? "L" : "M"}${x(k).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+  const kMax = ora.indexOf(Math.max(...ora.map((v) => v ?? -1))), kUlt = ora.reduce((a, v, k) => v != null ? k : a, -1);
+  const passo = n > 14 ? 7 : n > 7 ? 2 : 1;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Volte su Google per giorno, dal ${gm(giorni[0])} al ${gm(giorni[n - 1])}">`;
+  [0, tetto / 2, tetto].forEach((v) => { s += `<line class="gr" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${nf(v)}</text>`; });
+  giorni.forEach((d, k) => {
+    if ((n - 1 - k) % passo === 0) s += `<text class="ax" x="${x(k)}" y="${H - B + 20}" text-anchor="middle">${gm(d)}</text>`;
+    if (POST_GIORNO[d]) s += `<circle class="mp" cx="${x(k)}" cy="${H - B + 34}" r="4"/>`;
+    if (ADS_GIORNO[d]) s += `<rect class="ma" x="${x(k) - 8}" y="${H - B + 43}" width="16" height="6" rx="2"/>`;
+  });
+  s += `<path class="pri" d="${linea(pri)}"/><path class="ora" d="${linea(ora)}"/><line class="cx" y1="${T}" y2="${H - B}"/>`;
+  [...new Set([kMax, kUlt])].filter((k) => k >= 0 && ora[k] != null).forEach((k) => {
+    s += `<circle class="pt" cx="${x(k)}" cy="${y(ora[k])}" r="5"/><text class="et" x="${x(k)}" y="${y(ora[k]) - 10}" text-anchor="${k > n - 3 ? "end" : "middle"}">${nf(ora[k])}</text>`;
+  });
+  const lw = (W - L - R) / Math.max(1, n - 1);
+  giorni.forEach((d, k) => { s += `<rect class="hit" data-k="${k}" tabindex="0" x="${x(k) - lw / 2}" y="0" width="${lw}" height="${H}" aria-label="${esc(gm(d))}: ${ora[k] == null ? "nessun dato" : nf(ora[k]) + " volte"}"/>`; });
+  el.innerHTML = s + `</svg><div class="tip" hidden></div>`;
+  const tip = el.querySelector(".tip"), cx = el.querySelector(".cx"), scala = () => el.clientWidth / W;
+  const apri = (k) => {
+    const d = giorni[k], g = PER_GIORNO[d] || {}, post = POST_GIORNO[d] || [];
+    tip.innerHTML = `<b>${esc(gm(d))}: ${ora[k] == null ? "nessun dato" : `${esc(nf(ora[k]))} volte, ${esc(nf(g.c || 0))} clic`}</b>`
+      + (pri[k] != null ? `<span>${n} giorni prima: ${esc(nf(pri[k]))}</span>` : "")
+      + post.slice(0, 2).map((p) => `<span>Post: ${esc(p)}</span>`).join("") + (post.length > 2 ? `<span>e altri ${post.length - 2}</span>` : "")
+      + (ADS_GIORNO[d] ? `<span>Inserzioni: ${esc(eur(ADS_GIORNO[d]))}</span>` : "");
+    tip.hidden = false;
+    cx.setAttribute("x1", x(k)); cx.setAttribute("x2", x(k)); cx.style.visibility = "visible";
+    const px = x(k) * scala(), destra = px > el.clientWidth / 2;
+    tip.style.left = destra ? "" : `${px + 12}px`; tip.style.right = destra ? `${el.clientWidth - px + 12}px` : ""; tip.style.top = "8px";
+  };
+  const chiudi = () => { tip.hidden = true; cx.style.visibility = "hidden"; };
+  el.querySelectorAll(".hit").forEach((r) => {
+    r.addEventListener("pointerenter", () => apri(+r.dataset.k)); r.addEventListener("focus", () => apri(+r.dataset.k));
+    r.addEventListener("pointerleave", chiudi); r.addEventListener("blur", chiudi);
+  });
+  document.getElementById("legora").textContent = `questi ${n} giorni`;
+  document.getElementById("legpri").textContent = `i ${n} giorni prima`;
+  document.getElementById("trendnote").textContent = `Volte al giorno nelle ricerche, dal ${gm(giorni[0])} al ${gm(giorni[n - 1])}. Sotto l'asse, i giorni in cui è uscito un post o c'era un'inserzione. Google completa gli ultimi due o tre giorni dopo.`;
+  document.getElementById("trendtab").innerHTML = [...giorni].reverse().map((d) => { const g = PER_GIORNO[d] || {}; return `<tr><td>${esc(gm(d))}</td><td class="r">${g.i == null ? "n.d." : esc(nf(g.i))}</td><td class="r">${g.c == null ? "n.d." : esc(nf(g.c))}</td><td class="r">${(POST_GIORNO[d] || []).length || ""}</td><td class="r">${ADS_GIORNO[d] ? esc(eur(ADS_GIORNO[d])) : ""}</td></tr>`; }).join("");
+};
+new ResizeObserver(() => disegnaTrend()).observe(document.getElementById("trend"));
+disegnaTrend();
 
 const righe = (el, rows, nome, v, sub) => {
   const m = Math.max(1, ...rows.map(v));
@@ -423,8 +508,15 @@ const titolo = (r) => esc(r.titolo || `${r.tipo === "reel" ? "Reel" : "Post"} de
 document.getElementById("posts").innerHTML = P.map((r) => {
   const t = /^https:\/\//.test(r.link) ? `<a href="${esc(r.link)}">${titolo(r)}</a>` : titolo(r);
   const img = /^https:\/\/arriva-to\.it\//.test(r.immagine || "") ? `<img src="${esc(r.immagine)}" alt="" loading="lazy" width="56" height="70">` : `<span class="vuota"></span>`;
-  return `<div class="prow">${img}<div class="testo"><div class="name">${t}</div><div class="sub">${esc(gm(r.pubblicato))} · ${esc(r.tipo)}</div><div class="track"><div class="fill" style="width:${(r.cop / maxP * 100).toFixed(1)}%"></div></div></div><div class="num">${esc(nf(r.cop))}<span>persone</span></div></div>`;
+  return `<div class="prow">${img}<div class="testo"><div class="name">${t}</div><div class="sub">${esc(gm(r.pubblicato))} · ${esc(r.tipo)}${r.tema && r.tema !== "Altri post" ? ` · ${esc(r.tema)}` : ""}${r.sponsorizzato ? ` · sponsorizzato` : ""}</div><div class="track"><div class="fill" style="width:${(r.cop / maxP * 100).toFixed(1)}%"></div></div></div><div class="num">${esc(nf(r.cop))}<span>persone</span></div></div>`;
 }).join("");
+// Temi: la mediana della copertura per rubrica contro quella di tutti i post (la riga verticale).
+const TM = D.temi || { temi: [], tutti: null, post: 0 };
+const maxT = Math.max(1, TM.tutti || 0, ...TM.temi.map((r) => r.mediana));
+document.getElementById("temi").innerHTML = TM.temi.map((r) => `<div class="mrow"><div class="name">${esc(r.tema)}<span class="sub">${r.post} post${r.pochi ? ", pochi per dirlo" : ""}</span></div><div class="track"><div class="fill${r.pochi ? " pochi" : ""}" style="width:${(r.mediana / maxT * 100).toFixed(1)}%"></div>${TM.tutti ? `<div class="media" style="left:${(TM.tutti / maxT * 100).toFixed(1)}%"></div>` : ""}</div><div class="num">${esc(nf(r.mediana))}<span>persone</span></div></div>`).join("");
+document.getElementById("teminote").innerHTML = TM.temi.length
+  ? `A quante persone arriva un post di ogni rubrica (mediana), su ${TM.post} post dal ${esc(gm(TM.dal))} al ${esc(gm(TM.al))}. <span class="riga-media"><i></i>Tutti i post: ${esc(nf(TM.tutti))}.</span> Fuori i post sponsorizzati e quelli usciti da meno di una settimana.`
+  : "Servono post usciti da almeno una settimana.";
 const misura = D.post.map((r) => r.misurato_il).sort().pop() || D.aggiornato;
 document.getElementById("postnote").textContent = `Quante persone hanno visto ogni post, contate al ${gm(misura)}. Qui i ${P.length} più visti su ${D.post.length}.`;
 righe("prov", D.prov.map((r) => ({ ...r, v: +r.visite })).sort((a, b) => b.v - a.v), (r) => esc(r.provenienza), (r) => r.v);
@@ -452,10 +544,13 @@ righe("appcamp", APP.campagne.map((r) => ({ ...r, v: r.viste })), (r) => esc(SEZ
 
 
 // Inserzioni: per campagna, spesa e costo per clic. Il costo per clic è spesa diviso clic, come lo calcola Meta.
-const maxS = Math.max(0.01, ...ADS.campagne.map((c) => c.spesa));
-document.getElementById("ads").innerHTML = ADS.campagne.map((c) => `<div class="prow senza"><div class="testo"><div class="name">${esc(c.campagna || "Senza nome")}</div><div class="sub">${esc(c.dal === c.al ? gm(c.dal) : `${gm(c.dal)}–${gm(c.al)}`)} · ${esc(eur(c.spesa))} spesi · ${esc(nf(c.clic))} clic · vista ${esc(nf(c.impressioni))} volte</div><div class="track"><div class="fill" style="width:${(c.spesa / maxS * 100).toFixed(1)}%"></div></div></div><div class="num">${c.cpc == null ? "0 clic" : `${esc(eur(c.cpc))}<span>per clic</span>`}</div></div>`).join("");
-document.getElementById("adsnote").textContent = ADS.campagne.length
-  ? "Ogni campagna: quanto è costata e quanto è costato ogni clic. La barra è la spesa."
+// Inserzioni: il costo per clic di ogni campagna contro la media dell'account (la riga verticale).
+// Con pochi clic il costo per clic salta: quelle campagne hanno il numero ma non la barra, e non fanno la scala.
+const conBarra = (c) => c.cpc != null && c.verdetto !== "pochi dati";
+const maxC = Math.max(0.01, ADS.media_cpc || 0, ...ADS.campagne.filter(conBarra).map((c) => c.cpc));
+document.getElementById("ads").innerHTML = ADS.campagne.map((c) => `<div class="mrow"><div class="name">${esc(c.campagna || "Senza nome")}<span class="sub">${esc(c.dal === c.al ? gm(c.dal) : `${gm(c.dal)}–${gm(c.al)}`)} · ${esc(eur(c.spesa))} · ${esc(nf(c.clic))} clic</span></div><div class="track">${conBarra(c) ? `<div class="fill" style="width:${(c.cpc / maxC * 100).toFixed(1)}%"></div>` : ""}${ADS.media_cpc ? `<div class="media" style="left:${(ADS.media_cpc / maxC * 100).toFixed(1)}%"></div>` : ""}</div><div class="num">${c.cpc == null ? "–" : esc(eur(c.cpc))}<span>${esc(c.verdetto || "")}</span></div></div>`).join("");
+document.getElementById("adsnote").innerHTML = ADS.campagne.length
+  ? `Quanto è costato un clic in ogni campagna. <span class="riga-media"><i></i>Media: ${ADS.media_cpc ? esc(eur(ADS.media_cpc)) : "n.d."}.</span> Sotto i 20 clic sono pochi dati.`
   : "I numeri delle inserzioni arrivano con la prossima raccolta.";
 
 // Calendario: la coda dei post letta dal sito a ogni apertura, così è sempre quella di oggi.
@@ -623,7 +718,7 @@ const tabella = (id, rows, riga) => {
   });
   disegna();
 };
-tabella("ric", D.ricerche, (r) => `<tr><td>${esc(r.ricerca)}</td><td class="p">${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(pos(r.posizione_media))}</td></tr>`);
+tabella("ric", [...D.ricerche].sort((a, b) => (b.vicina ? 1 : 0) - (a.vicina ? 1 : 0)), (r) => `<tr><td>${esc(r.ricerca)}${r.vicina ? `<span class="chip">vicina alle prime tre</span>` : ""}</td><td class="p">${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(pos(r.posizione_media))}</td></tr>`);
 tabella("pag", D.pag, (r) => `<tr><td>${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(pos(r.posizione_media))}</td></tr>`);
 
 const radice = document.documentElement, bottoni = [...document.querySelectorAll(".tema button")];
