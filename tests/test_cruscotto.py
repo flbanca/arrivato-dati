@@ -41,7 +41,7 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual(D["prov"], [{"provenienza": "(diretto)", "visite": 4}, {"provenienza": "l.instagram.com", "visite": 2}])
         self.assertEqual(D["ai"], [])
         self.assertEqual(D["pag"], [{"pagina": "/come-arrivare/", "impressioni": 40, "clic": 2, "posizione_media": 2.5}])
-        self.assertEqual(D["ricerche"], [{"ricerca": "gtt tempo reale", "impressioni": 30, "clic": 1, "posizione_media": 6.0, "pagina": "/"}])
+        self.assertEqual(D["ricerche"], [{"ricerca": "gtt tempo reale", "impressioni": 30, "clic": 1, "posizione_media": 6.0, "pagina": "/", "vicina": True}])
         self.assertEqual(D["aggiornato"], "2026-12-05")
 
     def test_app_store(self):
@@ -65,7 +65,7 @@ class Cruscotto(unittest.TestCase):
 
     def test_inserzioni(self):
         d = f"{self.r}/dati"
-        self.assertEqual(cruscotto.dati(d, dt.date(2026, 12, 5))["ads"], {"valuta": "", "sette": None, "campagne": []})
+        self.assertEqual(cruscotto.dati(d, dt.date(2026, 12, 5))["ads"], {"valuta": "", "sette": None, "media_cpc": None, "giorni": [], "campagne": []})
         riga = lambda c, sp, cl, im, li: {"annuncio": "A", "campagna": c, "id": "1", "spesa": sp, "impressioni": im,
                                           "copertura": im, "clic": cl, "clic_link": li, "azioni": {}}
         scrivi_json(f"{d}/inserzioni/2026-11-25.json", {"data": "2026-11-25", "valuta": "EUR", "righe": [riga("Gita", 2.0, 4, 500, 1)]})
@@ -75,8 +75,15 @@ class Cruscotto(unittest.TestCase):
         # 7 giorni fino all'ultimo con dati (28/11-4/12): solo 3/12 e 4/12. Costo per clic = spesa / clic, come lo calcola Meta.
         self.assertEqual(ads["sette"], {"dal": "2026-12-03", "al": "2026-12-04", "spesa": 4.5, "clic": 6, "impressioni": 700, "cpc": 0.75})
         self.assertEqual(ads["campagne"], [
-            {"campagna": "Gita", "spesa": 3.5, "impressioni": 900, "clic": 10, "clic_link": 3, "cpc": 0.35, "dal": "2026-11-25", "al": "2026-12-03"},
-            {"campagna": "Natale", "spesa": 3.0, "impressioni": 300, "clic": 0, "clic_link": 0, "cpc": None, "dal": "2026-12-04", "al": "2026-12-04"}])
+            {"campagna": "Gita", "spesa": 3.5, "impressioni": 900, "clic": 10, "clic_link": 3, "cpc": 0.35, "dal": "2026-11-25", "al": "2026-12-03",
+             "verdetto": "pochi dati"},  # 10 clic: sotto i 20
+            {"campagna": "Natale", "spesa": 3.0, "impressioni": 300, "clic": 0, "clic_link": 0, "cpc": None, "dal": "2026-12-04", "al": "2026-12-04",
+             "verdetto": "nessun clic"}])
+        self.assertEqual(ads["media_cpc"], 0.65)  # 6,50 € / 10 clic
+        self.assertEqual(ads["giorni"], [{"data": "2026-11-25", "spesa": 2.0}, {"data": "2026-12-03", "spesa": 1.5}, {"data": "2026-12-04", "spesa": 3.0}])
+        s = {"ads_spesa_min": 3.0, "ads_clic_min": 20}
+        v = lambda spesa, clic: cruscotto._verdetto({"spesa": spesa, "clic": clic, "cpc": cruscotto._cpc(spesa, clic)}, 0.10, s)
+        self.assertEqual([v(2.0, 20), v(2.2, 20), v(2.0, 0), v(1.0, 19)], ["meno della media", "più della media", "pochi dati", "pochi dati"])
         self.assertEqual(ads["valuta"], "EUR")
         self.assertEqual(cruscotto._nome_campagna("[01/12/2026] Promozione di www.fb.com/61596681000996"), "Promozione della Pagina Facebook")
         self.assertEqual(cruscotto._nome_campagna("Post di Instagram: Gita in tram"), "Post di Instagram: Gita in tram")
@@ -127,6 +134,23 @@ class Cruscotto(unittest.TestCase):
         # Il nome della campagna è tagliato e vale per tutte e due le gite: è sponsorizzata l'ultima uscita prima dell'inserzione.
         self.assertEqual((post["gita-3"]["sponsorizzato"], post["gita-4"]["sponsorizzato"]), (False, True))
         self.assertEqual((post["gita-3"]["tema"], post["2026-12-01-gita"]["tema"]), ("Gita in tram", "Altri post"))
+
+    def test_temi_per_il_grafico(self):
+        d = f"{self.r}/dati"
+        for n, giorno, cop in (("3", "2026-11-22", 40), ("4", "2026-11-23", 60), ("5", "2026-12-03", 999)):
+            scrivi_json(f"{d}/instagram/{n}.json", {"media_id": n, "coda": f"gita-{n}", "tipo": "FEED", "permalink": "https://www.instagram.com/p/B/",
+                                                    "pubblicato": f"{giorno}T09:00:00+0000", "misure": {"2026-12-04": {"reach": cop}}})
+        coda = [{"id": f"gita-{n}", "caption": "Gita in tram della domenica"} for n in "345"]
+        t = cruscotto.dati(d, dt.date(2026, 12, 5), coda)["temi"]
+        # Il post del 3/12 ha meno di 7 giorni e quello del setUp (1/12) pure: restano le due gite.
+        self.assertEqual(t, {"temi": [{"tema": "Gita in tram", "post": 2, "mediana": 50, "pochi": True}], "tutti": 50, "post": 2,
+                             "dal": "2026-11-07", "al": "2026-11-28"})
+        from analisi import consigli
+        pp = [{"tema": x, "copertura": c, "pubblicato": "2026-11-20", "sponsorizzato": False}
+              for x, c in (("Uno", 900), ("Tre", 10), ("Tre", 20), ("Tre", 30))]
+        s = {"post_finestra_giorni": 28, "post_eta_giorni": 7, "tema_post_min": 3}
+        # Un tema con un post solo va in fondo anche se ha il numero più alto.
+        self.assertEqual([r["tema"] for r in consigli.temi_tabella({"post": pp}, s, dt.date(2026, 12, 5))["temi"]], ["Tre", "Uno"])
 
     def test_consigli_nella_pagina_ed_errori_fuori(self):
         errori = []
