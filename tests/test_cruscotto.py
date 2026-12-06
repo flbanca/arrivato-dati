@@ -76,14 +76,14 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual(ads["sette"], {"dal": "2026-12-03", "al": "2026-12-04", "spesa": 4.5, "clic": 6, "impressioni": 700, "cpc": 0.75})
         self.assertEqual(ads["campagne"], [
             {"campagna": "Gita", "spesa": 3.5, "impressioni": 900, "clic": 10, "clic_link": 3, "cpc": 0.35, "dal": "2026-11-25", "al": "2026-12-03",
-             "verdetto": "pochi dati"},  # 10 clic: sotto i 20
+             "verdetto": "troppo pochi clic"},  # 10 clic: sotto i 20
             {"campagna": "Natale", "spesa": 3.0, "impressioni": 300, "clic": 0, "clic_link": 0, "cpc": None, "dal": "2026-12-04", "al": "2026-12-04",
              "verdetto": "nessun clic"}])
         self.assertEqual(ads["media_cpc"], 0.65)  # 6,50 € / 10 clic
         self.assertEqual(ads["giorni"], [{"data": "2026-11-25", "spesa": 2.0}, {"data": "2026-12-03", "spesa": 1.5}, {"data": "2026-12-04", "spesa": 3.0}])
         s = {"ads_spesa_min": 3.0, "ads_clic_min": 20}
         v = lambda spesa, clic: cruscotto._verdetto({"spesa": spesa, "clic": clic, "cpc": cruscotto._cpc(spesa, clic)}, 0.10, s)
-        self.assertEqual([v(2.0, 20), v(2.2, 20), v(2.0, 0), v(1.0, 19)], ["meno della media", "più della media", "pochi dati", "pochi dati"])
+        self.assertEqual([v(2.0, 20), v(2.2, 20), v(2.0, 0), v(1.0, 19)], ["costa meno della media", "costa più della media", "ha speso troppo poco", "troppo pochi clic"])
         self.assertEqual(ads["valuta"], "EUR")
         self.assertEqual(cruscotto._nome_campagna("[01/12/2026] Promozione di www.fb.com/61596681000996"), "Promozione della Pagina Facebook")
         self.assertEqual(cruscotto._nome_campagna("Post di Instagram: Gita in tram"), "Post di Instagram: Gita in tram")
@@ -159,7 +159,7 @@ class Cruscotto(unittest.TestCase):
         D = cruscotto.dati(f"{self.r}/dati", dt.date(2026, 12, 5))
         # Con due giorni di dati parla una sola regola: la ricerca del setUp, 30 volte in posizione 6.
         self.assertEqual([c["id"] for c in D["consigli"]["consigli"]], ["google-vicina"])
-        self.assertIn({"id": "coda-corta", "nome": "Pochi post in programma", "motivo": "la coda dei post non si è letta"}, D["consigli"]["in_attesa"])
+        self.assertIn({"id": "coda-da-approvare", "motivo": "Oggi il calendario dei post non si è caricato."}, D["consigli"]["in_attesa"])
 
     def test_miniatura_e_titolo_dalla_coda(self):
         coda = [{"id": "2026-12-01-gita", "type": "carousel", "images": ["img/gita-01.jpg", "img/gita-02.jpg"],
