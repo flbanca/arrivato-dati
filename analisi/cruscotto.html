@@ -111,6 +111,9 @@ h2{font:700 21px/1.25 "Sora","Manrope",sans-serif;letter-spacing:-.01em;margin:0
 .prow .track{background:var(--tint);height:8px;border-radius:4px}
 .prow .fill{background:var(--accent);height:100%;border-radius:4px}
 .prow .num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16px}
+.prow .stato{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--tint);color:var(--ink-mute)}
+.prow .stato.attesa{color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.giorno{font:700 13px/1 "Manrope",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin:18px 0 2px}
 .prow .num span{display:block;font-size:11px;font-weight:500;color:var(--ink-mute)}
 .hrow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair);font-size:14px}
 .hrow:last-child{border-bottom:0}
@@ -148,7 +151,7 @@ footer a{color:var(--on-bd-accent)}
 
 <div class="kpis" id="kpis"></div>
 
-<div class="fonti" role="group" aria-label="Mostra i numeri di"><button type="button" data-f="tutto" aria-label="Tutte le fonti" title="Tutte le fonti"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z"/></svg></button><button type="button" data-f="google" aria-label="Google" title="Google"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button><button type="button" data-f="sito" aria-label="Sito" title="Sito"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg></button><button type="button" data-f="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H638l-73-80H395l-73 80H160v480Zm320-240Z"/></svg></button><button type="button" data-f="app" aria-label="App Store" title="App Store"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg></button></div>
+<div class="fonti" role="group" aria-label="Mostra i numeri di"><button type="button" data-f="tutto" aria-label="Tutte le fonti" title="Tutte le fonti"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z"/></svg></button><button type="button" data-f="google" aria-label="Google" title="Google"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button><button type="button" data-f="sito" aria-label="Sito" title="Sito"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg></button><button type="button" data-f="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H638l-73-80H395l-73 80H160v480Zm320-240Z"/></svg></button><button type="button" data-f="app" aria-label="App Store" title="App Store"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg></button><button type="button" data-f="calendario" aria-label="Calendario dei post" title="Calendario dei post"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button></div>
 
 <section class="card" data-fonte="google">
 <h2>Quante volte Google ha mostrato il sito, giorno per giorno</h2>
@@ -172,6 +175,12 @@ footer a{color:var(--on-bd-accent)}
 <h2>Visite dagli assistenti AI</h2>
 <p class="note" id="ainote"></p>
 <div id="ai"></div>
+</section>
+
+<section class="card" data-fonte="calendario" data-solo>
+<h2>Calendario dei post</h2>
+<p class="note" id="calnote">Carico la coda dei post…</p>
+<div id="cal"></div>
 </section>
 
 <section class="card" data-fonte="app">
@@ -280,11 +289,42 @@ righe("appcamp", APP.campagne.map((r) => ({ ...r, v: r.viste })), (r) => esc(SEZ
 document.querySelector("h1").textContent = `Google ci ha mostrato ${nf(imp7)} volte in 7 giorni`;
 document.getElementById("lead").innerHTML = `Dal ${esc(dal)} al ${esc(al)} il sito è comparso <b>${esc(nf(imp7))}</b> volte nelle ricerche e <b>${esc(nf(clic7))}</b> persone ci hanno cliccato${confronto ? ` (${esc(confronto)})` : ""}.`;
 
+// Calendario: la coda dei post letta dal sito a ogni apertura, così è sempre quella di oggi.
+// Gli orari della coda hanno già il fuso di Roma: si leggono dal testo, senza convertirli.
+const CODA = "https://arriva-to.it/social/posts.json";
+const TIPI_CAL = { feed: "post", carousel: "carosello", reel: "reel", story: "storia" };
+const GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+const titoloCal = (t) => {
+  let r = String(t || "").trim().split("\n")[0].split(/(?<=[.!?])\s/)[0].replace(/\.$/, "");
+  return r.length <= 70 ? r : r.slice(0, 70).replace(/\s+\S*$/, "").replace(/[,;:]$/, "") + "…";
+};
+const oggiRoma = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+fetch(CODA, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((c) => {
+  const prossimi = (Array.isArray(c.posts) ? c.posts : [])
+    .filter((x) => x && x.status === "scheduled" && typeof x.publish_at === "string" && x.publish_at.slice(0, 10) >= oggiRoma)
+    .sort((a, b) => (a.publish_at < b.publish_at ? -1 : 1));
+  let ultimo = "";
+  document.getElementById("cal").innerHTML = prossimi.map((x) => {
+    const g = x.publish_at.slice(0, 10), [y, m, d] = g.split("-").map(Number);
+    const testa = g !== ultimo ? `<div class="giorno">${g === oggiRoma ? "Oggi" : GIORNI[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()]} ${d}/${m}</div>` : "";
+    ultimo = g;
+    const img = x.cover || x.image || (Array.isArray(x.images) ? x.images[0] : "");
+    const mini = /^img\/[A-Za-z0-9._-]+\.(jpg|jpeg|png)$/.test(img || "") ? `<img src="https://arriva-to.it/social/${esc(img)}" alt="" loading="lazy" width="56" height="70">` : `<span class="vuota"></span>`;
+    const nome = titoloCal(x.caption || x.alt_text || x.id).replace(/^Storia:\s*/, "");
+    const ok = x.approved === true;
+    return `${testa}<div class="prow">${mini}<div class="testo"><div class="name">${esc(nome)}</div><div class="sub">${esc(x.publish_at.slice(11, 16))} · ${esc(TIPI_CAL[x.type] || x.type)}</div></div><div class="num"><span class="stato${ok ? "" : " attesa"}">${ok ? "approvato" : "da approvare"}</span></div></div>`;
+  }).join("");
+  const attesa = prossimi.filter((x) => x.approved !== true).length;
+  document.getElementById("calnote").textContent = prossimi.length
+    ? `${prossimi.length} post in programma${attesa ? `, ${attesa} da approvare` : ", tutti approvati"}.`
+    : "Nessun post in programma.";
+}).catch(() => { document.getElementById("calnote").textContent = "La coda dei post non si è caricata: riprova più tardi."; });
+
 // Selettore delle fonti: «Tutto» mostra ogni sezione; la scelta resta nell'indirizzo (#instagram) per poterla condividere.
-const FONTI = ["tutto", "google", "sito", "instagram", "app"], scelte = [...document.querySelectorAll(".fonti button")];
+const FONTI = ["tutto", "google", "sito", "instagram", "app", "calendario"], scelte = [...document.querySelectorAll(".fonti button")];
 const mostra = (f) => {
   if (!FONTI.includes(f)) f = "tutto";
-  document.querySelectorAll("[data-fonte]").forEach((el) => { el.hidden = f !== "tutto" && el.dataset.fonte !== f; });
+  document.querySelectorAll("[data-fonte]").forEach((el) => { el.hidden = el.dataset.fonte !== f && (f !== "tutto" || "solo" in el.dataset); });
   scelte.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
 };
 scelte.forEach((b) => b.addEventListener("click", () => {
