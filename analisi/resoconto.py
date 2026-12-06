@@ -203,6 +203,9 @@ def _sezione_sito(radice, sett):
     if prov:
         r += ["", "### Da dove arrivano", ""]
         r += _tabella(["Provenienza", "Visite"], [[k, v] for k, v in prov])
+    ai = sorted(sito.per_assistente(cartella, giorni).items(), key=lambda kv: (-kv[1], kv[0]))
+    if t["giorni"]:
+        r += ["", "Assistenti AI: " + (", ".join(f"{k} {v}" for k, v in ai) + "." if ai else "nessuna visita.")]
     return r, t
 
 

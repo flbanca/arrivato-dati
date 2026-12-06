@@ -157,6 +157,12 @@ footer a{color:var(--on-bd-accent)}
 </section>
 
 <section class="card">
+<h2>Visite dagli assistenti AI</h2>
+<p class="note" id="ainote"></p>
+<div id="ai"></div>
+</section>
+
+<section class="card">
 <h2>Cosa cercano le persone quando Google ci mostra</h2>
 <p class="note">Cosa hanno scritto su Google le persone a cui è comparso il sito, dal 22 novembre.</p>
 <div class="scroll"><table><thead><tr><th data-k="ricerca">Ricerca</th><th class="p" data-k="pagina">Pagina mostrata</th><th class="r" data-k="impressioni" data-n>Volte</th><th class="r" data-k="clic" data-n>Clic</th><th class="r" data-k="posizione_media" data-n>Posto su Google</th></tr></thead><tbody id="ric"></tbody></table></div>
@@ -228,6 +234,12 @@ document.getElementById("posts").innerHTML = P.map((r) => {
 const misura = D.post.map((r) => r.misurato_il).sort().pop() || D.aggiornato;
 document.getElementById("postnote").textContent = `Quante persone hanno visto ogni post, contate al ${gm(misura)}. Qui i ${P.length} più visti su ${D.post.length}.`;
 righe("prov", D.prov.map((r) => ({ ...r, v: +r.visite })).sort((a, b) => b.v - a.v), (r) => esc(r.provenienza), (r) => r.v);
+const AI = D.ai || [];
+document.getElementById("ainote").textContent = AI.length
+  ? "Persone arrivate dal link in una risposta di ChatGPT, Perplexity, Gemini e simili."
+  : "Ancora nessuna persona arrivata da ChatGPT, Perplexity, Gemini o simili.";
+document.getElementById("ai").hidden = !AI.length;
+if (AI.length) righe("ai", AI.map((r) => ({ ...r, v: +r.visite })), (r) => esc(r.assistente), (r) => r.v);
 
 // Tabelle ordinabili: clic sull'intestazione; un secondo clic inverte. I valori mancanti vanno sempre in fondo.
 const tabella = (id, rows, riga) => {

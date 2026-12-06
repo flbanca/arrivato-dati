@@ -31,3 +31,18 @@ class Sito(unittest.TestCase):
     def test_per_provenienza_diretto(self):
         p = sito.per_provenienza(self.dir, [D(2026, 12, 4)])
         self.assertEqual(p, {"l.instagram.com": 3, "(diretto)": 3})
+
+    def test_per_assistente(self):
+        righe = [
+            {"percorso": "/", "provenienza": "chatgpt.com", "dispositivo": "mobile", "paese": "IT", "visite": 2, "pagine_viste": 2},
+            {"percorso": "/", "provenienza": "chat.openai.com", "dispositivo": "mobile", "paese": "IT", "visite": 1, "pagine_viste": 1},
+            {"percorso": "/", "provenienza": "www.perplexity.ai", "dispositivo": "mobile", "paese": "IT", "visite": 1, "pagine_viste": 1},
+            {"percorso": "/", "provenienza": "gemini.google.com", "dispositivo": "mobile", "paese": "IT", "visite": 1, "pagine_viste": 1},
+            {"percorso": "/", "provenienza": "www.google.com", "dispositivo": "mobile", "paese": "IT", "visite": 9, "pagine_viste": 9},
+            {"percorso": "/", "provenienza": "notchatgpt.com", "dispositivo": "mobile", "paese": "IT", "visite": 9, "pagine_viste": 9},
+        ]
+        with open(os.path.join(self.dir, "2026-12-05.json"), "w") as f:
+            json.dump({"data": "2026-12-05", "righe": righe}, f)
+        giorni = [D(2026, 12, 4), D(2026, 12, 5)]
+        self.assertEqual(sito.per_assistente(self.dir, giorni), {"ChatGPT": 3, "Perplexity": 1, "Gemini": 1})
+        self.assertEqual(sito.per_assistente(self.dir, [D(2026, 12, 4)]), {})

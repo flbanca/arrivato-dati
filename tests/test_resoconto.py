@@ -56,6 +56,7 @@ class Numeri(unittest.TestCase):
         self.assertIn("2026-12-09-cremonini", md)   # da approvare nella settimana dopo
         self.assertIn("2026-S48-1", md)             # azione da verificare
         self.assertIn("l.instagram.com", md)
+        self.assertIn("Assistenti AI: nessuna visita.", md)
         self.assertNotIn("None", md)
         self.assertEqual(riga, {"settimana": "2026-S49", "google_impressioni": 30, "google_clic": 1, "google_giorni": 1,
                                 "sito_visite": 5, "sito_pagine_viste": 6, "sito_giorni": 1,
