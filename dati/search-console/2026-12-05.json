@@ -117,23 +117,23 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 17,
+          "impressioni": 18,
           "page": "https://arriva-to.it/come-arrivare/",
-          "posizione": 6.53
+          "posizione": 6.72
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 35,
+          "impressioni": 40,
           "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
-          "posizione": 7.29
+          "posizione": 7.4
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/come-arrivare/musei/",
-          "posizione": 7.0
+          "posizione": 7.33
         },
         {
           "clic": 0,
@@ -246,9 +246,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 6,
+          "impressioni": 7,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 6.5,
+          "posizione": 6.43,
           "query": "gtt arrivi in fermata in tempo reale"
         },
         {
@@ -275,10 +275,10 @@
       "pagine": [
         {
           "clic": 1,
-          "ctr": 0.0333,
-          "impressioni": 30,
+          "ctr": 0.0323,
+          "impressioni": 31,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 6.5
+          "posizione": 6.48
         },
         {
           "clic": 0,
