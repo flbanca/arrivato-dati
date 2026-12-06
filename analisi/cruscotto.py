@@ -1,11 +1,13 @@
 # Pagina pubblica dei numeri (docs/index.html, servita da GitHub Pages): rigenerata a ogni raccolta dai file di dati/.
 import csv
 import datetime as dt
+import glob
 import json
 import os
 import re
 
 from analisi import google, sito, social
+from raccolta.comune import leggi_json
 
 INIZIO = dt.date(2026, 11, 22)  # primo giorno di Search Console
 MODELLO = os.path.join(os.path.dirname(__file__), "cruscotto.html")
@@ -63,6 +65,41 @@ def _pos(v):
     return round(v, 1) if v is not None else None
 
 
+def _facebook(cartella, coda=None):
+    extra = _dalla_coda(coda)
+    out = []
+    for f in sorted(glob.glob(os.path.join(cartella, "*.json"))):
+        p = leggi_json(f)
+        if not p or not p.get("misure"):
+            continue
+        giorno = max(p["misure"])
+        m = p["misure"][giorno]
+        e = extra.get(p.get("coda"), {})
+        out.append({"pubblicato": p["pubblicato"][:10], "reazioni": m.get("reazioni"), "commenti": m.get("commenti"),
+                    "condivisioni": m.get("condivisioni"), "misurato_il": giorno, "link": p.get("permalink"),
+                    "immagine": e.get("immagine"), "titolo": e.get("titolo")})
+    return sorted(out, key=lambda r: r["pubblicato"])
+
+
+def _app_store(cartella, giorni):
+    """Download nuovi per fonte; download e visite alla scheda per campagna (cioè per sezione del sito)."""
+    fonti, campagne = {}, {}
+    for g in giorni:
+        dl = leggi_json(os.path.join(cartella, "download", f"{g.isoformat()}.json"))
+        for r in (dl or {}).get("righe", []):
+            if r.get("Download Type") == "First-time Download":
+                fonti[r.get("Source Type") or "n.d."] = fonti.get(r.get("Source Type") or "n.d.", 0) + r["conteggi"]
+        for sotto, campo, filtro in (("download-campagne", "download", ("Download Type", "First-time Download")),
+                                     ("scheda-campagne", "viste", ("Event", "Page view"))):
+            f = leggi_json(os.path.join(cartella, sotto, f"{g.isoformat()}.json"))
+            for r in (f or {}).get("righe", []):
+                if r.get(filtro[0]) == filtro[1] and r.get("Campaign"):
+                    c = campagne.setdefault(r["Campaign"], {"campagna": r["Campaign"], "download": 0, "viste": 0})
+                    c[campo] += r["conteggi"]
+    return {"fonti": [{"fonte": k, "download": v} for k, v in sorted(fonti.items(), key=lambda kv: (-kv[1], kv[0]))],
+            "campagne": sorted(campagne.values(), key=lambda c: (-c["download"], -c["viste"], c["campagna"]))}
+
+
 def dati(radice_dati, oggi, coda=None):
     giorni = _giorni(oggi - dt.timedelta(days=1))
     try:
@@ -80,6 +117,8 @@ def dati(radice_dati, oggi, coda=None):
         "post": _post(os.path.join(radice_dati, "instagram"), coda),
         "prov": [{"provenienza": k, "visite": v} for k, v in prov],
         "ai": [{"assistente": k, "visite": v} for k, v in ai],
+        "fb": _facebook(os.path.join(radice_dati, "facebook"), coda),
+        "app": _app_store(os.path.join(radice_dati, "app-store"), giorni),
         "pag": [{"pagina": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"])}
                 for k, v in pagine[:30]],
         "ricerche": [{"ricerca": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"]),

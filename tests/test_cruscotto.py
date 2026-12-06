@@ -43,6 +43,38 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual(D["ricerche"], [{"ricerca": "gtt tempo reale", "impressioni": 30, "clic": 1, "posizione_media": 6.0, "pagina": "/"}])
         self.assertEqual(D["aggiornato"], "2026-12-05")
 
+    def test_facebook(self):
+        d = f"{self.r}/dati"
+        scrivi_json(f"{d}/facebook/P_1.json", {"post_id": "P_1", "coda": "2026-12-01-gita", "permalink": "https://www.facebook.com/x/posts/1",
+                                               "pubblicato": "2026-12-01T10:00:00+0000",
+                                               "misure": {"2026-12-04": {"reazioni": 1}, "2026-12-05": {"reazioni": 3, "commenti": 1, "condivisioni": 2}}})
+        scrivi_json(f"{d}/facebook/P_2.json", {"post_id": "P_2", "coda": None, "permalink": "https://www.facebook.com/x/posts/2",
+                                               "pubblicato": "2026-12-02T10:00:00+0000", "misure": {}})
+        coda = [{"id": "2026-12-01-gita", "type": "carousel", "images": ["img/gita-01.jpg"], "caption": "Gita in tram."}]
+        fb = cruscotto.dati(d, dt.date(2026, 12, 5), coda)["fb"]
+        self.assertEqual(fb, [{"pubblicato": "2026-12-01", "reazioni": 3, "commenti": 1, "condivisioni": 2, "misurato_il": "2026-12-05",
+                               "link": "https://www.facebook.com/x/posts/1", "immagine": "https://arriva-to.it/social/img/gita-01.jpg",
+                               "titolo": "Gita in tram"}])
+
+    def test_app_store(self):
+        d = f"{self.r}/dati"
+        self.assertEqual(cruscotto.dati(d, dt.date(2026, 12, 5))["app"], {"fonti": [], "campagne": []})
+        scrivi_json(f"{d}/app-store/download/2026-12-04.json", {"data": "2026-12-04", "elaborato": "2026-12-06", "righe": [
+            {"Download Type": "First-time Download", "Source Type": "Web referrer", "Device": "iPhone", "conteggi": 4},
+            {"Download Type": "First-time Download", "Source Type": "App Store search", "Device": "iPad", "conteggi": 6},
+            {"Download Type": "Auto-update", "Source Type": "Unavailable", "Device": "iPhone", "conteggi": 40}]})
+        scrivi_json(f"{d}/app-store/download-campagne/2026-12-04.json", {"data": "2026-12-04", "elaborato": "2026-12-06", "righe": [
+            {"Campaign": "sito-home", "Download Type": "First-time Download", "conteggi": 5},
+            {"Campaign": "", "Download Type": "First-time Download", "conteggi": 9}]})
+        scrivi_json(f"{d}/app-store/scheda-campagne/2026-12-04.json", {"data": "2026-12-04", "elaborato": "2026-12-06", "righe": [
+            {"Campaign": "sito-home", "Event": "Page view", "conteggi": 12, "unici": 10},
+            {"Campaign": "locali", "Event": "Page view", "conteggi": 6, "unici": 5}]})
+        app = cruscotto.dati(d, dt.date(2026, 12, 5))["app"]
+        self.assertEqual(app["fonti"], [{"fonte": "App Store search", "download": 6}, {"fonte": "Web referrer", "download": 4}])
+        # Senza campagna = non arriva da un nostro link: non è una sezione del sito.
+        self.assertEqual(app["campagne"], [{"campagna": "sito-home", "download": 5, "viste": 12},
+                                           {"campagna": "locali", "download": 0, "viste": 6}])
+
     def test_miniatura_e_titolo_dalla_coda(self):
         coda = [{"id": "2026-12-01-gita", "type": "carousel", "images": ["img/gita-01.jpg", "img/gita-02.jpg"],
                  "caption": "Gita in tram della domenica: il 13 da piazza Castello alla Gran Madre, poi su ai Cappuccini.\n\n1. Sali..."},
