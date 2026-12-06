@@ -1,7 +1,6 @@
 # Pagina pubblica dei numeri (docs/index.html, servita da GitHub Pages): rigenerata a ogni raccolta dai file di dati/.
 import csv
 import datetime as dt
-import glob
 import json
 import os
 import re
@@ -65,22 +64,6 @@ def _pos(v):
     return round(v, 1) if v is not None else None
 
 
-def _facebook(cartella, coda=None):
-    extra = _dalla_coda(coda)
-    out = []
-    for f in sorted(glob.glob(os.path.join(cartella, "*.json"))):
-        p = leggi_json(f)
-        if not p or not p.get("misure"):
-            continue
-        giorno = max(p["misure"])
-        m = p["misure"][giorno]
-        e = extra.get(p.get("coda"), {})
-        out.append({"pubblicato": p["pubblicato"][:10], "reazioni": m.get("reazioni"), "commenti": m.get("commenti"),
-                    "condivisioni": m.get("condivisioni"), "misurato_il": giorno, "link": p.get("permalink"),
-                    "immagine": e.get("immagine"), "titolo": e.get("titolo")})
-    return sorted(out, key=lambda r: r["pubblicato"])
-
-
 def _app_store(cartella, giorni):
     """Download nuovi per fonte; download e visite alla scheda per campagna (cioè per sezione del sito)."""
     fonti, campagne = {}, {}
@@ -117,7 +100,6 @@ def dati(radice_dati, oggi, coda=None):
         "post": _post(os.path.join(radice_dati, "instagram"), coda),
         "prov": [{"provenienza": k, "visite": v} for k, v in prov],
         "ai": [{"assistente": k, "visite": v} for k, v in ai],
-        "fb": _facebook(os.path.join(radice_dati, "facebook"), coda),
         "app": _app_store(os.path.join(radice_dati, "app-store"), giorni),
         "pag": [{"pagina": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"])}
                 for k, v in pagine[:30]],
