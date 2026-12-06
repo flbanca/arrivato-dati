@@ -115,6 +115,25 @@ h2{font:700 21px/1.25 "Sora","Manrope",sans-serif;letter-spacing:-.01em;margin:0
 .prow .num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16px}
 .prow .stato{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--tint);color:var(--ink-mute)}
 .prow .stato.attesa{color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.mese-testa{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.mese-testa h3{margin:0;font:700 18px/1.2 "Sora","Manrope",sans-serif;text-transform:capitalize}
+.freccia{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:var(--tint);color:var(--ink);cursor:pointer}
+.freccia svg{width:24px;height:24px;fill:currentColor}.freccia:disabled{opacity:.35;cursor:default}
+.griglia{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.griglia .dow{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute);text-align:center;padding-bottom:2px}
+.gc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:84px;padding:6px;border:1px solid var(--hair);border-radius:12px;background:none;color:var(--ink);font:600 13px/1 "Manrope",sans-serif;cursor:pointer;text-align:left}
+.gc.fuori{visibility:hidden}.gc.vuoto{cursor:default;color:var(--ink-mute)}
+.gc.oggi .n{background:var(--accent);color:#fff;border-radius:999px;padding:3px 6px;margin:-3px 0 0 -3px}
+.gc.attesa{box-shadow:inset 0 0 0 2px var(--accent)}
+.gc[aria-pressed=true]{background:var(--tint)}
+.gc:focus-visible,.freccia:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gc .mini{display:flex;flex-wrap:wrap;gap:3px}
+.gc .mini img,.gc .mini i{width:22px;height:28px;border-radius:4px;object-fit:cover;background:var(--tint);display:block}
+.gc .mini.uscito img{opacity:.55}
+.gc .piu{font-size:11px;color:var(--ink-mute)}
+.gc .punti{display:none;gap:3px}.gc .punti i{width:6px;height:6px;border-radius:50%;background:var(--ink-mute)}.gc .punti i.a{background:var(--accent)}
+@media(max-width:600px){.griglia{gap:3px}.gc{min-height:52px;padding:5px;border-radius:9px}.gc .mini{display:none}.gc .punti{display:flex;flex-wrap:wrap}}
+#calgiorno{margin-top:14px}
 .giorno{font:700 13px/1 "Manrope",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin:18px 0 2px}
 .prow.senza{grid-template-columns:minmax(0,1fr) auto}
 .prow.senza .sub{white-space:normal}
@@ -190,7 +209,9 @@ footer a{color:var(--on-bd-accent)}
 <section class="card" data-fonte="calendario" data-solo>
 <h2>Calendario dei post</h2>
 <p class="note" id="calnote">Carico la coda dei post…</p>
-<div id="cal"></div>
+<div class="mese-testa"><button type="button" class="freccia" id="calprima" aria-label="Mese prima"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg></button><h3 id="calmese" aria-live="polite"></h3><button type="button" class="freccia" id="caldopo" aria-label="Mese dopo"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg></button></div>
+<div class="griglia" id="cal"></div>
+<div id="calgiorno"></div>
 </section>
 
 <section class="card" data-fonte="app">
@@ -305,7 +326,7 @@ document.getElementById("lead").innerHTML = `Dal ${esc(dal)} al ${esc(al)} il si
 
 // Inserzioni: per campagna, spesa e costo per clic. Il costo per clic è spesa diviso clic, come lo calcola Meta.
 const maxS = Math.max(0.01, ...ADS.campagne.map((c) => c.spesa));
-document.getElementById("ads").innerHTML = ADS.campagne.map((c) => `<div class="prow senza"><div class="testo"><div class="name">${esc(c.campagna || "Senza nome")}</div><div class="sub">${esc(c.dal === c.al ? gm(c.dal) : `${gm(c.dal)}–${gm(c.al)}`)} · ${esc(eur(c.spesa))} spesi · ${esc(nf(c.clic))} clic · vista ${esc(nf(c.impressioni))} volte</div><div class="track"><div class="fill" style="width:${(c.spesa / maxS * 100).toFixed(1)}%"></div></div></div><div class="num">${c.cpc == null ? "n.d." : esc(eur(c.cpc))}<span>per clic</span></div></div>`).join("");
+document.getElementById("ads").innerHTML = ADS.campagne.map((c) => `<div class="prow senza"><div class="testo"><div class="name">${esc(c.campagna || "Senza nome")}</div><div class="sub">${esc(c.dal === c.al ? gm(c.dal) : `${gm(c.dal)}–${gm(c.al)}`)} · ${esc(eur(c.spesa))} spesi · ${esc(nf(c.clic))} clic · vista ${esc(nf(c.impressioni))} volte</div><div class="track"><div class="fill" style="width:${(c.spesa / maxS * 100).toFixed(1)}%"></div></div></div><div class="num">${c.cpc == null ? "0 clic" : `${esc(eur(c.cpc))}<span>per clic</span>`}</div></div>`).join("");
 document.getElementById("adsnote").textContent = ADS.campagne.length
   ? "Ogni campagna: quanto è costata e quanto è costato ogni clic. La barra è la spesa."
   : "I numeri delle inserzioni arrivano con la prossima raccolta.";
@@ -320,30 +341,60 @@ const titoloCal = (t) => {
   return r.length <= 70 ? r : r.slice(0, 70).replace(/\s+\S*$/, "").replace(/[,;:]$/, "") + "…";
 };
 const oggiRoma = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const miniCal = (x) => { const img = x.cover || x.image || (Array.isArray(x.images) ? x.images[0] : ""); return /^img\/[A-Za-z0-9._-]+\.(jpg|jpeg|png)$/.test(img || "") ? "https://arriva-to.it/social/" + img : ""; };
+const statoCal = (x) => x.status === "published" ? ["uscito", ""] : x.approved === true ? ["approvato", ""] : ["da approvare", " attesa"];
 fetch(CODA, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((c) => {
-  const prossimi = (Array.isArray(c.posts) ? c.posts : [])
-    .filter((x) => x && x.status === "scheduled" && typeof x.publish_at === "string" && x.publish_at.slice(0, 10) >= oggiRoma)
+  const tutti = (Array.isArray(c.posts) ? c.posts : [])
+    .filter((x) => x && (x.status === "scheduled" || x.status === "published") && typeof x.publish_at === "string" && /^\d{4}-\d\d-\d\d/.test(x.publish_at))
     .sort((a, b) => (a.publish_at < b.publish_at ? -1 : 1));
-  let ultimo = "";
-  document.getElementById("cal").innerHTML = prossimi.map((x) => {
-    const g = x.publish_at.slice(0, 10), [y, m, d] = g.split("-").map(Number);
-    const testa = g !== ultimo ? `<div class="giorno">${g === oggiRoma ? "Oggi" : GIORNI[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()]} ${d}/${m}</div>` : "";
-    ultimo = g;
-    const img = x.cover || x.image || (Array.isArray(x.images) ? x.images[0] : "");
-    const mini = /^img\/[A-Za-z0-9._-]+\.(jpg|jpeg|png)$/.test(img || "") ? `<img src="https://arriva-to.it/social/${esc(img)}" alt="" loading="lazy" width="56" height="70">` : `<span class="vuota"></span>`;
-    const nome = titoloCal(x.caption || x.alt_text || x.id).replace(/^Storia:\s*/, "");
-    const ok = x.approved === true;
-    return `${testa}<div class="prow">${mini}<div class="testo"><div class="name">${esc(nome)}</div><div class="sub">${esc(x.publish_at.slice(11, 16))} · ${esc(TIPI_CAL[x.type] || x.type)}</div></div><div class="num"><span class="stato${ok ? "" : " attesa"}">${ok ? "approvato" : "da approvare"}</span></div></div>`;
-  }).join("");
-  const attesa = prossimi.filter((x) => x.approved !== true).length;
-  // Post (anche caroselli e reel) e storie contati a parte: «18 post e 8 storie».
+  const perGiorno = {};
+  tutti.forEach((x) => (perGiorno[x.publish_at.slice(0, 10)] ||= []).push(x));
+  const mesi = [...new Set(tutti.map((x) => x.publish_at.slice(0, 7)))];
+  let mese = mesi.includes(oggiRoma.slice(0, 7)) ? oggiRoma.slice(0, 7) : mesi[mesi.length - 1], giorno = oggiRoma;
+  const mostraGiorno = () => {
+    const l = perGiorno[giorno] || [], [y, m, d] = giorno.split("-").map(Number);
+    const testa = `<div class="giorno">${giorno === oggiRoma ? "Oggi" : GIORNI[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()]} ${d} ${MESI[m - 1]}</div>`;
+    document.getElementById("calgiorno").innerHTML = testa + (l.length ? l.map((x) => {
+      const src = miniCal(x), [st, cl] = statoCal(x);
+      const mini = src ? `<img src="${esc(src)}" alt="" loading="lazy" width="56" height="70">` : `<span class="vuota"></span>`;
+      return `<div class="prow">${mini}<div class="testo"><div class="name">${esc(titoloCal(x.caption || x.alt_text || x.id).replace(/^Storia:\s*/, ""))}</div><div class="sub">${esc(x.publish_at.slice(11, 16))} · ${esc(TIPI_CAL[x.type] || x.type)}</div></div><div class="num"><span class="stato${cl}">${st}</span></div></div>`;
+    }).join("") : `<p class="note">Niente in programma.</p>`);
+  };
+  const disegna = () => {
+    const [y, m] = mese.split("-").map(Number), primo = (new Date(Date.UTC(y, m - 1, 1, 12)).getUTCDay() + 6) % 7, n = new Date(Date.UTC(y, m, 0, 12)).getUTCDate();
+    document.getElementById("calmese").textContent = `${MESI[m - 1]} ${y}`;
+    document.getElementById("calprima").disabled = mesi.indexOf(mese) <= 0;
+    document.getElementById("caldopo").disabled = mesi.indexOf(mese) >= mesi.length - 1;
+    let h = ["lun", "mar", "mer", "gio", "ven", "sab", "dom"].map((g) => `<div class="dow" aria-hidden="true">${g}</div>`).join("");
+    h += `<div class="gc fuori"></div>`.repeat(primo);
+    for (let d = 1; d <= n; d++) {
+      const g = `${mese}-${String(d).padStart(2, "0")}`, l = perGiorno[g] || [], attesa = l.filter((x) => statoCal(x)[1]).length;
+      const cls = `gc${g === oggiRoma ? " oggi" : ""}${attesa ? " attesa" : ""}${l.length ? "" : " vuoto"}`;
+      const nome = `${GIORNI[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()]} ${d} ${MESI[m - 1]}: ${l.length ? conto(l) : "niente"}${attesa ? `, ${attesa} da approvare` : ""}`;
+      const mini = l.slice(0, 3).map((x) => { const s = miniCal(x); return s ? `<img src="${esc(s)}" alt="" loading="lazy" width="22" height="28">` : "<i></i>"; }).join("");
+      h += `<button type="button" class="${cls}" data-g="${g}" aria-pressed="${g === giorno}" aria-label="${esc(nome)}"><span class="n">${d}</span>${l.length ? `<span class="mini">${mini}${l.length > 3 ? `<span class="piu">+${l.length - 3}</span>` : ""}</span><span class="punti">${l.map((x) => `<i class="${statoCal(x)[1] ? "a" : ""}"></i>`).join("")}</span>` : ""}</button>`;
+    }
+    const cal = document.getElementById("cal");
+    cal.innerHTML = h;
+    cal.querySelectorAll(".gc[data-g]").forEach((b) => b.addEventListener("click", () => {
+      giorno = b.dataset.g;
+      cal.querySelectorAll(".gc[data-g]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      mostraGiorno();
+    }));
+  };
+  document.getElementById("calprima").addEventListener("click", () => { mese = mesi[Math.max(0, mesi.indexOf(mese) - 1)]; disegna(); });
+  document.getElementById("caldopo").addEventListener("click", () => { mese = mesi[Math.min(mesi.length - 1, mesi.indexOf(mese) + 1)]; disegna(); });
   const conto = (l) => {
     const st = l.filter((x) => x.type === "story").length, po = l.length - st;
     return [po ? `${po} post` : "", st ? `${st} ${st === 1 ? "storia" : "storie"}` : ""].filter(Boolean).join(" e ");
   };
+  const prossimi = tutti.filter((x) => x.status === "scheduled" && x.publish_at.slice(0, 10) >= oggiRoma);
+  const attesa = prossimi.filter((x) => x.approved !== true);
   document.getElementById("calnote").textContent = prossimi.length
-    ? `In programma: ${conto(prossimi)}.${attesa ? ` Da approvare: ${conto(prossimi.filter((x) => x.approved !== true))}.` : " Tutto approvato."}`
+    ? `In programma: ${conto(prossimi)}.${attesa.length ? ` Da approvare: ${conto(attesa)}, con il bordo blu.` : " Tutto approvato."} Tocca un giorno per vedere i post.`
     : "Nessun post in programma.";
+  if (mese) { disegna(); mostraGiorno(); }
 }).catch(() => { document.getElementById("calnote").textContent = "La coda dei post non si è caricata: riprova più tardi."; });
 
 // Selettore delle fonti: «Tutto» mostra ogni sezione; la scelta resta nell'indirizzo (#instagram) per poterla condividere.

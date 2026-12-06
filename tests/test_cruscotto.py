@@ -77,6 +77,8 @@ class Cruscotto(unittest.TestCase):
             {"campagna": "Gita", "spesa": 3.5, "impressioni": 900, "clic": 10, "clic_link": 3, "cpc": 0.35, "dal": "2026-11-25", "al": "2026-12-03"},
             {"campagna": "Natale", "spesa": 3.0, "impressioni": 300, "clic": 0, "clic_link": 0, "cpc": None, "dal": "2026-12-04", "al": "2026-12-04"}])
         self.assertEqual(ads["valuta"], "EUR")
+        self.assertEqual(cruscotto._nome_campagna("[01/12/2026] Promozione di www.fb.com/61596681000996"), "Promozione della Pagina Facebook")
+        self.assertEqual(cruscotto._nome_campagna("Post di Instagram: Gita in tram"), "Post di Instagram: Gita in tram")
 
     def test_miniatura_e_titolo_dalla_coda(self):
         coda = [{"id": "2026-12-01-gita", "type": "carousel", "images": ["img/gita-01.jpg", "img/gita-02.jpg"],
