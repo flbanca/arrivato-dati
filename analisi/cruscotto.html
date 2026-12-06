@@ -297,7 +297,8 @@ const confronto = (p, n, { soldi = false, giuMeglio = false } = {}) => {
   const f = soldi ? eur : nf;
   if (p.delta == null) {
     if (p.giorni < MIN_GIORNI[n]) return [`${p.giorni} ${p.giorni === 1 ? "giorno" : "giorni"} su ${n} con dati`, ""];
-    return ["primo periodo: il confronto arriva dopo", ""];
+    const gp = p.giorni_prima || 0;
+    return [gp ? `nei ${n} giorni prima solo ${gp} con dati` : `nessun dato nei ${n} giorni prima`, ""];
   }
   const meglio = p.delta !== 0 && (p.delta > 0) !== giuMeglio ? "meglio" : "";
   if (!soldi && p.prima < BASE_PICCOLA) return [`${f(p.prima)} nei ${n} giorni prima`, meglio];
