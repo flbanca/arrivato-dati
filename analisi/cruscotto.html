@@ -65,6 +65,14 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-
 .tema button[aria-pressed=true]{background:linear-gradient(180deg,var(--tile-a),var(--tile-b));color:#fff}
 .tema button:focus-visible,th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .destra{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+[hidden]{display:none!important}
+/* Selettore delle fonti: stesso stile del selettore del tema; su schermi stretti scorre di lato. */
+.fonti{display:flex;gap:2px;width:max-content;max-width:100%;overflow-x:auto;padding:3px;margin:0 0 22px;border-radius:999px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--shadow);scrollbar-width:none}
+.fonti::-webkit-scrollbar{display:none}
+.fonti button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--on-bd-mute);font:700 15px/1 "Manrope",sans-serif;cursor:pointer;white-space:nowrap}
+.fonti button[aria-pressed=true]{background:linear-gradient(180deg,var(--tile-a),var(--tile-b));color:#fff}
+.fonti button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+h3{font:700 16px/1.3 "Sora","Manrope",sans-serif;margin:18px 0 6px}
 th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 th button::after{content:"";width:0;height:0;border:4px solid transparent;opacity:.35;border-top-color:currentColor;margin-top:4px}
 th[aria-sort=ascending] button::after{opacity:1;border-top-color:transparent;border-bottom-color:currentColor;margin-top:-4px}
@@ -136,39 +144,54 @@ footer a{color:var(--on-bd-accent)}
 <h1>arrivaTO, i numeri</h1>
 <p class="lede" id="lead">Riepilogo dei dati raccolti finora.</p>
 
+<div class="fonti" role="group" aria-label="Mostra i numeri di"><button type="button" data-f="tutto">Tutto</button><button type="button" data-f="google">Google</button><button type="button" data-f="sito">Sito</button><button type="button" data-f="instagram">Instagram</button><button type="button" data-f="facebook">Facebook</button><button type="button" data-f="app">App Store</button></div>
+
 <div class="kpis" id="kpis"></div>
 
-<section class="card">
+<section class="card" data-fonte="google">
 <h2>Quante volte Google ha mostrato il sito, giorno per giorno</h2>
 <p class="note">Ogni barra è un giorno: quante volte il sito è comparso nelle ricerche. Sotto, quante persone ci hanno cliccato. Gli ultimi due o tre giorni Google li completa dopo.</p>
 <div class="cols" id="gcols" role="img" aria-label="Impressioni su Google per giorno"></div>
 <div class="days" id="gdays"></div>
 </section>
 
-<section class="card">
+<section class="card" data-fonte="instagram">
 <h2>I post Instagram più visti</h2>
 <p class="note" id="postnote">Quante persone hanno visto ogni post.</p>
 <div id="posts"></div>
 </section>
 
-<section class="card">
+<section class="card" data-fonte="sito">
 <h2>Da dove arrivano le visite al sito</h2>
 <div id="prov"></div>
 </section>
 
-<section class="card">
+<section class="card" data-fonte="sito">
 <h2>Visite dagli assistenti AI</h2>
 <p class="note" id="ainote"></p>
 <div id="ai"></div>
 </section>
 
-<section class="card">
+<section class="card" data-fonte="facebook">
+<h2>I post su Facebook</h2>
+<p class="note" id="fbnote"></p>
+<div id="fbposts"></div>
+</section>
+
+<section class="card" data-fonte="app">
+<h2>App Store</h2>
+<p class="note" id="appnote"></p>
+<div id="appfonti-box"><h3>Da dove arrivano i download</h3><div id="appfonti"></div></div>
+<div id="appcamp-box"><h3>Dalle sezioni del sito</h3><p class="note">Visite alla scheda dell'App Store e download partiti dai pulsanti del sito. Apple non mostra i numeri sotto le 5 persone.</p><div id="appcamp"></div></div>
+</section>
+
+<section class="card" data-fonte="google">
 <h2>Cosa cercano le persone quando Google ci mostra</h2>
 <p class="note">Cosa hanno scritto su Google le persone a cui è comparso il sito, dal 22 novembre.</p>
 <div class="scroll"><table><thead><tr><th data-k="ricerca">Ricerca</th><th class="p" data-k="pagina">Pagina mostrata</th><th class="r" data-k="impressioni" data-n>Volte</th><th class="r" data-k="clic" data-n>Clic</th><th class="r" data-k="posizione_media" data-n>Posto su Google</th></tr></thead><tbody id="ric"></tbody></table></div>
 </section>
 
-<section class="card">
+<section class="card" data-fonte="google">
 <h2>Le pagine del sito che Google mostra di più</h2>
 <p class="note">Dal 22 novembre.</p>
 <div class="scroll"><table><thead><tr><th data-k="pagina">Pagina</th><th class="r" data-k="impressioni" data-n>Volte</th><th class="r" data-k="clic" data-n>Clic</th><th class="r" data-k="posizione_media" data-n>Posto su Google</th></tr></thead><tbody id="pag"></tbody></table></div>
@@ -202,15 +225,19 @@ const vis = sito.reduce((s, r) => s + +r.sito_visite, 0), pv = sito.reduce((s, r
 const ig = D.giorni.filter((r) => r.ig_follower !== "");
 const igu = ig[ig.length - 1];
 
-document.querySelector("h1").textContent = `Google ci ha mostrato ${nf(imp7)} volte in 7 giorni`;
-document.getElementById("lead").innerHTML = `Dal ${esc(dal)} al ${esc(al)} il sito è comparso <b>${esc(nf(imp7))}</b> volte nelle ricerche e <b>${esc(nf(clic7))}</b> persone ci hanno cliccato${confronto ? ` (${esc(confronto)})` : ""}.`;
 
-const kpi = (n, l, s) => `<div class="card kpi"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`;
+const kpi = (n, l, s, f) => `<div class="card kpi" data-fonte="${f}"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`;
+const FB = D.fb || [], APP = D.app || { fonti: [], campagne: [] };
+const reazioni = FB.reduce((s, r) => s + (+r.reazioni || 0), 0);
+const appG = D.giorni.filter((r) => (r.app_primi_download ?? "") !== "").slice(-7);
+const appDl = appG.reduce((s, r) => s + +r.app_primi_download, 0), appViste = appG.reduce((s, r) => s + (+r.app_viste_scheda || 0), 0);
 document.getElementById("kpis").innerHTML = [
-  kpi(nf(imp7), "volte nelle ricerche di Google", confronto ? `${dal}–${al} · ${confronto}` : `${dal}–${al}`),
-  kpi(nf(clic7), "clic da Google", `stessi giorni · ${nf(somma(prima, "c"))} nei 7 giorni prima`),
-  kpi(nf(vis), "visite al sito", sito.length ? `${nf(pv)} pagine viste · dal ${gm(sito[0].data)}, ${sito.length} ${sito.length === 1 ? "giorno" : "giorni"}` : "nessun giorno ancora"),
-  kpi(igu ? nf(igu.ig_follower) : "n.d.", "follower su Instagram", igu ? `al ${gm(igu.data)} · ${nf(igu.ig_visite_profilo)} visite al profilo, ${nf(igu.ig_tocchi_link)} tocchi sul link` : ""),
+  kpi(nf(imp7), "volte nelle ricerche di Google", confronto ? `${dal}–${al} · ${confronto}` : `${dal}–${al}`, "google"),
+  kpi(nf(clic7), "clic da Google", `stessi giorni · ${nf(somma(prima, "c"))} nei 7 giorni prima`, "google"),
+  kpi(nf(vis), "visite al sito", sito.length ? `${nf(pv)} pagine viste · dal ${gm(sito[0].data)}, ${sito.length} ${sito.length === 1 ? "giorno" : "giorni"}` : "nessun giorno ancora", "sito"),
+  kpi(igu ? nf(igu.ig_follower) : "n.d.", "follower su Instagram", igu ? `al ${gm(igu.data)} · ${nf(igu.ig_visite_profilo)} visite al profilo, ${nf(igu.ig_tocchi_link)} tocchi sul link` : "", "instagram"),
+  kpi(FB.length ? nf(reazioni) : "n.d.", "reazioni ai post su Facebook", FB.length ? `su ${FB.length} post` : "", "facebook"),
+  kpi(appG.length ? nf(appDl) : "n.d.", "download nuovi dall'App Store", appG.length ? `${gm(appG[0].data)}–${gm(appG[appG.length - 1].data)} · ${nf(appViste)} visite alla scheda` : "in arrivo da Apple", "app"),
 ].join("");
 
 const maxI = Math.max(1, ...G.map((r) => r.i || 0));
@@ -240,6 +267,68 @@ document.getElementById("ainote").textContent = AI.length
   : "Ancora nessuna persona arrivata da ChatGPT, Perplexity, Gemini o simili.";
 document.getElementById("ai").hidden = !AI.length;
 if (AI.length) righe("ai", AI.map((r) => ({ ...r, v: +r.visite })), (r) => esc(r.assistente), (r) => r.v);
+
+const FBp = FB.map((r) => ({ ...r, re: +r.reazioni || 0 })).sort((a, b) => b.re - a.re || (a.pubblicato < b.pubblicato ? 1 : -1)).slice(0, 10);
+const maxF = Math.max(1, ...FBp.map((r) => r.re));
+document.getElementById("fbposts").innerHTML = FBp.map((r) => {
+  const nome = esc(r.titolo || `Post del ${gm(r.pubblicato)}`);
+  const t = /^https:\/\/www\.facebook\.com\//.test(r.link || "") ? `<a href="${esc(r.link)}">${nome}</a>` : nome;
+  const img = /^https:\/\/arriva-to\.it\//.test(r.immagine || "") ? `<img src="${esc(r.immagine)}" alt="" loading="lazy" width="56" height="70">` : `<span class="vuota"></span>`;
+  const altri = `${nf(r.commenti)} commenti · ${nf(r.condivisioni)} condivisioni`;
+  return `<div class="prow">${img}<div class="testo"><div class="name">${t}</div><div class="sub">${esc(gm(r.pubblicato))} · ${esc(altri)}</div><div class="track"><div class="fill" style="width:${(r.re / maxF * 100).toFixed(1)}%"></div></div></div><div class="num">${esc(nf(r.re))}<span>reazioni</span></div></div>`;
+}).join("");
+document.getElementById("fbnote").textContent = FB.length
+  ? `Reazioni, commenti e condivisioni di ogni post, contati al ${gm(FB.map((r) => r.misurato_il).sort().pop())}. Qui i ${FBp.length} con più reazioni su ${FB.length}.`
+  : "Ancora nessun post misurato.";
+
+const FONTI_APP = { "App Store search": "Ricerca nell'App Store", "App Store browse": "Navigazione nell'App Store", "Web referrer": "Link da siti web",
+  "App referrer": "Link da altre app", "Unavailable": "Non indicata", "Notification": "Notifica dell'App Store" };
+const SEZIONI = { "sito-home": "Home del sito", "sito-android": "Pagina Android", "come-arrivare": "Come arrivare", "eventi": "Eventi", "locali": "Locali del mese",
+  "instagram": "Instagram", "facebook": "Facebook" };
+const vuotaApp = !APP.fonti.length && !APP.campagne.length;
+document.getElementById("appnote").textContent = vuotaApp
+  ? "Apple non ha ancora mandato i primi numeri: arrivano uno o due giorni dopo la richiesta dei report."
+  : "Download nuovi (non aggiornamenti) e visite alla scheda dell'App Store, dal primo giorno con dati.";
+document.getElementById("appfonti-box").hidden = !APP.fonti.length;
+document.getElementById("appcamp-box").hidden = !APP.campagne.length;
+righe("appfonti", APP.fonti.map((r) => ({ ...r, v: r.download })), (r) => esc(FONTI_APP[r.fonte] || r.fonte), (r) => r.v);
+righe("appcamp", APP.campagne.map((r) => ({ ...r, v: r.viste })), (r) => esc(SEZIONI[r.campagna] || r.campagna), (r) => r.v,
+  (r) => `${nf(r.download)} download`);
+
+// Titolo in alto per ogni fonte: [occhiello, titolo, frase sotto (HTML già sicuro)].
+const fbU = FB.filter((r) => r.misurato_il).map((r) => r.misurato_il).sort().pop();
+const TESTATA = {
+  google: ["Ultimi 7 giorni con dati", `Google ci ha mostrato ${nf(imp7)} volte in 7 giorni`,
+    `Dal ${esc(dal)} al ${esc(al)} il sito è comparso <b>${esc(nf(imp7))}</b> volte nelle ricerche e <b>${esc(nf(clic7))}</b> persone ci hanno cliccato${confronto ? ` (${esc(confronto)})` : ""}.`],
+  sito: ["Il sito", `${nf(vis)} visite al sito`,
+    sito.length ? `Dal ${esc(gm(sito[0].data))}: <b>${esc(nf(pv))}</b> pagine viste in ${esc(String(sito.length))} ${sito.length === 1 ? "giorno" : "giorni"}.` : "Nessun giorno ancora."],
+  instagram: ["Instagram", igu ? `${nf(igu.ig_follower)} follower su Instagram` : "Instagram",
+    igu ? `Al ${esc(gm(igu.data))}. <b>${esc(nf(igu.ig_visite_profilo))}</b> visite al profilo e <b>${esc(nf(igu.ig_tocchi_link))}</b> tocchi sul link quel giorno.` : "Nessun dato ancora."],
+  facebook: ["Facebook", FB.length ? `${nf(reazioni)} reazioni su Facebook` : "Facebook",
+    FB.length ? `Su <b>${esc(String(FB.length))}</b> post, contate al ${esc(gm(fbU))}.` : "Nessun post misurato ancora."],
+  app: ["App Store", appG.length ? `${nf(appDl)} download nuovi dall'App Store` : "App Store: numeri in arrivo",
+    appG.length ? `Dal ${esc(gm(appG[0].data))} al ${esc(gm(appG[appG.length - 1].data))}. <b>${esc(nf(appViste))}</b> visite alla scheda dello Store.` : "Download e visite alla scheda dello Store, giorno per giorno."],
+};
+TESTATA.tutto = TESTATA.google;
+
+// Selettore delle fonti: «Tutto» mostra ogni sezione; la scelta resta nell'indirizzo (#instagram) per poterla condividere.
+const FONTI = ["tutto", "google", "sito", "instagram", "facebook", "app"], scelte = [...document.querySelectorAll(".fonti button")];
+const mostra = (f) => {
+  if (!FONTI.includes(f)) f = "tutto";
+  document.querySelectorAll("[data-fonte]").forEach((el) => { el.hidden = f !== "tutto" && el.dataset.fonte !== f; });
+  // Su una sola fonte il numero principale sta nel titolo: le schede in alto lo ripeterebbero.
+  document.getElementById("kpis").hidden = f !== "tutto";
+  const [kick, tit, lede] = TESTATA[f] || TESTATA.google;
+  document.querySelector(".kicker").textContent = kick;
+  document.querySelector("h1").textContent = tit;
+  document.getElementById("lead").innerHTML = lede;
+  scelte.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+};
+scelte.forEach((b) => b.addEventListener("click", () => {
+  mostra(b.dataset.f);
+  history.replaceState(null, "", b.dataset.f === "tutto" ? location.pathname : "#" + b.dataset.f);
+}));
+mostra(location.hash.slice(1));
 
 // Tabelle ordinabili: clic sull'intestazione; un secondo clic inverte. I valori mancanti vanno sempre in fondo.
 const tabella = (id, rows, riga) => {
