@@ -1,0 +1,15 @@
+{
+  "data": "2026-11-18",
+  "righe": [
+    {
+      "dispositivo": "Desktop",
+      "tipo": "nuovo",
+      "unita": 1
+    },
+    {
+      "dispositivo": "iPhone",
+      "tipo": "nuovo",
+      "unita": 1
+    }
+  ]
+}
