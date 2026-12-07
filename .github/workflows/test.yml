@@ -19,3 +19,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: TZ=America/New_York python -m unittest discover -s tests -t . -v
+      - run: node --test avvio/worker.test.mjs

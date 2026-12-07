@@ -1,0 +1,10 @@
+name = "arrivato-dati-avvio"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+# Orari in UTC. Il workflow salta la raccolta prima delle 7 di Torino e se quella
+# del giorno c'è già: d'inverno parte quella delle 06:05, d'estate quella delle 05:05.
+# Quella delle 08:05 è la riserva.
+[triggers]
+crons = ["5 5 * * *", "5 6 * * *", "5 8 * * *"]
