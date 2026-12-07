@@ -1,0 +1,396 @@
+{
+  "data": "2026-12-06",
+  "siti": {
+    "https://arriva-to.it/": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "cri",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/eventi/sfera-ebbasta-inalpi-arena-30-gennaio-2027.html",
+          "posizione": 10.0,
+          "query": "\"gtt.to.it\""
+        },
+        {
+          "clic": 0,
+          "country": "ind",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/eventi/sfera-ebbasta-inalpi-arena-30-gennaio-2027.html",
+          "posizione": 9.0,
+          "query": "\"gtt.to.it\""
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 27.0,
+          "query": "arriva torino orari"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/accessibilita.html",
+          "posizione": 46.0,
+          "query": "arriva torino orari"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 3,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.67,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 4.0,
+          "query": "arrivo in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 4,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.75,
+          "query": "bus arriva torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 3,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.33,
+          "query": "fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.0,
+          "query": "fermate in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 29.0,
+          "query": "gtt metro torino oggi"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/locali/",
+          "posizione": 8.0,
+          "query": "halo torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/locali/",
+          "posizione": 67.0,
+          "query": "il baruccio tiktok dove si trova"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
+          "posizione": 10.0,
+          "query": "inalpi arena torino come arrivare"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 46.0,
+          "query": "metro torino oggi"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 41.0,
+          "query": "orari della metropolitana di torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.0,
+          "query": "orari tram torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.0,
+          "query": "quando arriva il pullman"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 8.0,
+          "query": "quando passa il bus torino"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 1,
+          "ctr": 0.1429,
+          "impressioni": 7,
+          "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-09-dicembre-2026.html",
+          "posizione": 7.43
+        },
+        {
+          "clic": 1,
+          "ctr": 0.1667,
+          "impressioni": 6,
+          "page": "https://arriva-to.it/eventi/sfera-ebbasta-inalpi-arena-30-gennaio-2027.html",
+          "posizione": 9.67
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 44,
+          "page": "https://arriva-to.it/",
+          "posizione": 9.73
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://arriva-to.it/accessibilita.html",
+          "posizione": 16.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 11,
+          "page": "https://arriva-to.it/come-arrivare/",
+          "posizione": 9.36
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 26,
+          "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
+          "posizione": 7.92
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 13,
+          "page": "https://arriva-to.it/come-arrivare/musei/",
+          "posizione": 8.85
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://arriva-to.it/come-arrivare/parchi/",
+          "posizione": 8.67
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://arriva-to.it/come-arrivare/zona/ovest/",
+          "posizione": 7.67
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/eventi/",
+          "posizione": 2.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/eventi/anna-inalpi-arena-15-dicembre-2026.html",
+          "posizione": 13.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 18,
+          "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
+          "posizione": 6.28
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/eventi/irama-inalpi-arena-21-dicembre-2026.html",
+          "posizione": 12.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 14,
+          "page": "https://arriva-to.it/eventi/villaggio-di-natale-2026.html",
+          "posizione": 8.64
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 5,
+          "page": "https://arriva-to.it/locali/",
+          "posizione": 18.2
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/privacy.html",
+          "posizione": 4.0
+        }
+      ]
+    },
+    "https://arrivato.flbanca.it/": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 80.0,
+          "query": "a che ora arriva"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "arrivi gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "gtt arrivi"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 6,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.17,
+          "query": "gtt arrivi in fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 9.0,
+          "query": "gtt arrivi in fermata tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "gtt arrivi in fermata torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 29.0,
+          "query": "passaggi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "verificare gli orari"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 16,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 12.62
+        }
+      ]
+    }
+  }
+}

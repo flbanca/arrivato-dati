@@ -270,6 +270,16 @@
           "page": "https://arrivato.flbanca.it/",
           "posizione": 10.0,
           "query": "quando arriva il pullman"
+        },
+        {
+          "clic": 0,
+          "country": "usa",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 3.0,
+          "query": "site:flbanca.it"
         }
       ],
       "pagine": [

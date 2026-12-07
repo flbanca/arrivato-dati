@@ -1,0 +1,45 @@
+{
+  "data": "2026-12-06",
+  "righe": [
+    {
+      "annuncio": "Post di Instagram: Weekend a Torino: 3 cose da...",
+      "azioni": {
+        "onsite_conversion.post_net_like": 11,
+        "page_engagement": 12,
+        "post": 1,
+        "post_engagement": 12,
+        "post_interaction_gross": 12,
+        "post_interaction_net": 12,
+        "post_reaction": 11
+      },
+      "campagna": "Post di Instagram: Weekend a Torino: 3 cose da...",
+      "clic": 0,
+      "clic_link": 0,
+      "copertura": 111,
+      "id": "52561132803971",
+      "impressioni": 114,
+      "spesa": 2.75
+    },
+    {
+      "annuncio": "Post di Instagram: Gita in tram della domenica:...",
+      "azioni": {
+        "link_click": 22,
+        "onsite_conversion.post_net_like": 2,
+        "onsite_conversion.post_unlike": 1,
+        "page_engagement": 25,
+        "post_engagement": 25,
+        "post_interaction_gross": 3,
+        "post_interaction_net": 2,
+        "post_reaction": 3
+      },
+      "campagna": "Post di Instagram: Gita in tram della domenica:...",
+      "clic": 24,
+      "clic_link": 22,
+      "copertura": 464,
+      "id": "52561045819171",
+      "impressioni": 501,
+      "spesa": 1.73
+    }
+  ],
+  "valuta": "EUR"
+}
