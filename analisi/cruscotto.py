@@ -8,6 +8,7 @@ import re
 
 from analisi import consigli as regole
 from analisi import google, periodi, sito, social
+from raccolta import vendite
 from raccolta.comune import leggi_json, stessa_voce
 
 INIZIO = dt.date(2026, 11, 22)  # primo giorno di Search Console
@@ -103,7 +104,24 @@ def _app_store(cartella, giorni):
                     c = campagne.setdefault(r["Campaign"], {"campagna": r["Campaign"], "download": 0, "viste": 0})
                     c[campo] += r["conteggi"]
     return {"fonti": [{"fonte": k, "download": v} for k, v in sorted(fonti.items(), key=lambda kv: (-kv[1], kv[0]))],
-            "campagne": sorted(campagne.values(), key=lambda c: (-c["download"], -c["viste"], c["campagna"]))}
+            "campagne": sorted(campagne.values(), key=lambda c: (-c["download"], -c["viste"], c["campagna"])),
+            **_download_dal_lancio(cartella)}
+
+
+def _download_dal_lancio(cartella):
+    """Primi download giorno per giorno dai report di vendita, dal primo giorno con almeno un download."""
+    file = [leggi_json(p) for p in sorted(glob.glob(os.path.join(cartella, "vendite", "????-??-??.json")))]
+    serie = [{"data": f["data"], "download": vendite.nuovi(f)} for f in file if f]
+    while serie and not serie[0]["download"]:
+        serie.pop(0)
+    if not serie:
+        return {"totale": None, "storia": []}
+    # I giorni senza file in mezzo valgono zero: Apple non manda il report quando non c'è stato nessun download.
+    per_giorno = {s["data"]: s["download"] for s in serie}
+    primo, ultimo = dt.date.fromisoformat(serie[0]["data"]), dt.date.fromisoformat(serie[-1]["data"])
+    storia = [{"data": (primo + dt.timedelta(days=k)).isoformat(),
+               "download": per_giorno.get((primo + dt.timedelta(days=k)).isoformat(), 0)} for k in range((ultimo - primo).days + 1)]
+    return {"totale": sum(s["download"] for s in storia), "storia": storia}
 
 
 def _cpc(spesa, clic):

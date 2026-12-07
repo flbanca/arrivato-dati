@@ -4,6 +4,7 @@ import glob
 import io
 import os
 
+from . import vendite
 from .comune import leggi_json, stessa_voce
 
 CAMPI = ["data", "google_impressioni", "google_clic", "ig_copertura", "ig_visite_profilo", "ig_tocchi_link",
@@ -36,6 +37,10 @@ def riga(radice, data):
     dl = leggi_json(f"{radice}/app-store/download/{data}.json")
     if dl:
         r["app_primi_download"] = sum(x["conteggi"] for x in dl["righe"] if stessa_voce(x.get("Download Type"), "First-time Download"))
+    # I report di vendita, quando ci sono, vincono: sono i numeri esatti che mostra App Store Connect.
+    ven = leggi_json(f"{radice}/app-store/vendite/{data}.json")
+    if ven:
+        r["app_primi_download"] = vendite.nuovi(ven)
     sch = leggi_json(f"{radice}/app-store/scheda/{data}.json")
     if sch:
         r["app_viste_scheda"] = sum(x["conteggi"] for x in sch["righe"] if stessa_voce(x.get("Event"), "Page view"))
@@ -44,7 +49,7 @@ def riga(radice, data):
 
 def scrivi(radice):
     date = sorted(_date(radice, "search-console") | _date(radice, "instagram/account") | _date(radice, "cloudflare")
-                  | _date(radice, "app-store/download") | _date(radice, "app-store/scheda"))
+                  | _date(radice, "app-store/download") | _date(radice, "app-store/scheda") | _date(radice, "app-store/vendite"))
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=CAMPI, lineterminator="\n")
     w.writeheader()

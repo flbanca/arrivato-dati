@@ -44,9 +44,21 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual(D["ricerche"], [{"ricerca": "gtt tempo reale", "impressioni": 30, "clic": 1, "posizione_media": 6.0, "pagina": "/", "vicina": True}])
         self.assertEqual(D["aggiornato"], "2026-12-05")
 
+    def test_download_dal_lancio(self):
+        d = f"{self.r}/dati"
+        for giorno, righe in (("2026-11-15", []), ("2026-11-17", [{"tipo": "nuovo", "dispositivo": "iPhone", "unita": 11}]),
+                              ("2026-11-19", [{"tipo": "nuovo", "dispositivo": "iPad", "unita": 2},
+                                              {"tipo": "aggiornamento", "dispositivo": "iPhone", "unita": 30}])):
+            scrivi_json(f"{d}/app-store/vendite/{giorno}.json", {"data": giorno, "righe": righe})
+        app = cruscotto.dati(d, dt.date(2026, 12, 5))["app"]
+        self.assertEqual(app["totale"], 13)
+        # Parte dal primo giorno con un download; il giorno senza file in mezzo vale zero.
+        self.assertEqual(app["storia"], [{"data": "2026-11-17", "download": 11}, {"data": "2026-11-18", "download": 0},
+                                         {"data": "2026-11-19", "download": 2}])
+
     def test_app_store(self):
         d = f"{self.r}/dati"
-        self.assertEqual(cruscotto.dati(d, dt.date(2026, 12, 5))["app"], {"fonti": [], "campagne": []})
+        self.assertEqual(cruscotto.dati(d, dt.date(2026, 12, 5))["app"], {"fonti": [], "campagne": [], "totale": None, "storia": []})
         scrivi_json(f"{d}/app-store/download/2026-12-04.json", {"data": "2026-12-04", "elaborato": "2026-12-06", "righe": [
             {"Download Type": "First-time Download", "Source Type": "Web referrer", "Device": "iPhone", "conteggi": 4},
             {"Download Type": "First-time download", "Source Type": "App Store search", "Device": "iPad", "conteggi": 6},

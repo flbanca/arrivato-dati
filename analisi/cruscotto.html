@@ -124,6 +124,7 @@ section.card{margin-bottom:22px}
 .trend .cx{stroke:var(--ink-mute);stroke-width:1;visibility:hidden}
 .trend .hit{fill:transparent}
 .trend .hit:focus{outline:none}
+.trend .col{fill:var(--accent)}.trend .col.su{fill:var(--accent-text)}
 .tip{position:absolute;z-index:2;pointer-events:none;max-width:260px;padding:10px 12px;border-radius:12px;background:var(--bd-top);border:1px solid var(--rim);box-shadow:var(--shadow);font-size:13px;line-height:1.45}
 .tip b{display:block;font-size:14px}.tip span{display:block;color:var(--ink-mute)}
 .legenda svg{width:22px;height:12px;overflow:visible}
@@ -330,7 +331,9 @@ footer a{color:var(--on-bd-accent)}
 <section class="card" data-fonte="app">
 <h2>App Store</h2>
 <p class="note" id="appnote"></p>
-<div id="appfonti-box"><h3>Da dove arrivano i download</h3><div id="appfonti"></div></div>
+<div id="appstoria-box" hidden><h3 id="appstoria-tit"></h3><p class="note" id="appstoria-note"></p><div class="trend" id="appstoria"></div>
+<details class="numeri"><summary>Guarda i numeri giorno per giorno</summary><div class="scroll"><table><thead><tr><th>Giorno</th><th class="r">Download</th></tr></thead><tbody id="appstoria-tab"></tbody></table></div></details></div>
+<div id="appfonti-box"><h3>Da dove arrivano i download</h3><p class="note">Apple dice la provenienza solo da quando le abbiamo chiesto i report, il 5 dicembre.</p><div id="appfonti"></div></div>
 <div id="appcamp-box"><h3>Dalle sezioni del sito</h3><p class="note">Visite alla scheda dell'App Store e download partiti dai pulsanti del sito. Apple non mostra i numeri sotto le 5 persone.</p><div id="appcamp"></div></div>
 </section>
 
@@ -361,7 +364,7 @@ const pos = (v) => v == null ? "n.d." : String(v).replace(".", ",");
 
 const G = D.giorni.map((r) => ({ d: r.data, i: val(r.google_impressioni), c: val(r.google_clic) }));
 
-const APP = D.app || { fonti: [], campagne: [] };
+const APP = { fonti: [], campagne: [], storia: [], totale: null, ...(D.app || {}) };
 const ADS = D.ads || { valuta: "", sette: null, campagne: [] };
 const eur = (v) => Number(v).toLocaleString("it-IT", { style: "currency", currency: ADS.valuta || "EUR" });
 
@@ -534,10 +537,50 @@ const FONTI_APP = { "App Store search": "Ricerca nell'App Store", "App Store bro
   "App referrer": "Link da altre app", "Unavailable": "Non indicata", "Notification": "Notifica dell'App Store" };
 const SEZIONI = { "sito-home": "Home del sito", "sito-android": "Pagina Android", "come-arrivare": "Come arrivare", "eventi": "Eventi", "locali": "Locali del mese",
   "instagram": "Instagram", "facebook": "Facebook" };
-const vuotaApp = !APP.fonti.length && !APP.campagne.length;
+const vuotaApp = !APP.fonti.length && !APP.campagne.length && !APP.storia.length;
 document.getElementById("appnote").textContent = vuotaApp
   ? "Apple non ha ancora mandato i primi numeri: arrivano uno o due giorni dopo la richiesta dei report."
-  : "Download nuovi (non aggiornamenti) e visite alla scheda dell'App Store, dal primo giorno con dati.";
+  : "Qui si contano solo i download nuovi: aggiornamenti e reinstallazioni restano fuori.";
+// Download dal lancio: una colonna per giorno, dai report di vendita di Apple.
+const disegnaStoria = () => {
+  const S = APP.storia, box = document.getElementById("appstoria-box"), el = document.getElementById("appstoria");
+  box.hidden = !S.length;
+  if (!S.length) return;
+  const n = S.length, vv = S.map((s) => s.download), max = Math.max(1, ...vv);
+  const passoY = max <= 10 ? 5 : max <= 40 ? 10 : max <= 100 ? 25 : 50, tetto = Math.ceil(max / passoY) * passoY;
+  const W = Math.max(320, el.clientWidth || 900), H = 230, L = 38, R = 12, T = 24, B = 30;
+  const lw = (W - L - R) / n, bw = Math.max(2, Math.min(28, lw - 2)), x = (k) => L + lw * (k + 0.5), y = (v) => T + (H - T - B) * (1 - v / tetto);
+  const kMax = vv.indexOf(Math.max(...vv)), passo = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - L - R) / 64))));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Download nuovi per giorno, dal ${gm(S[0].data)} al ${gm(S[n - 1].data)}: ${nf(APP.totale)} in tutto">`;
+  [0, tetto / 2, tetto].forEach((v) => { s += `<line class="gr" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${nf(v)}</text>`; });
+  S.forEach((g, k) => {
+    if ((n - 1 - k) % passo === 0) s += `<text class="ax" x="${x(k)}" y="${H - B + 20}" text-anchor="middle">${gm(g.data)}</text>`;
+    if (!g.download) return;
+    const h = Math.max(2, y(0) - y(g.download)), r = Math.min(4, bw / 2, h);
+    s += `<path class="col" data-k="${k}" d="M${(x(k) - bw / 2).toFixed(1)} ${y(0)}v${-(h - r)}q0 ${-r} ${r} ${-r}h${(bw - 2 * r).toFixed(1)}q${r} 0 ${r} ${r}v${h - r}z"/>`;
+  });
+  s += `<text class="et" x="${x(kMax)}" y="${y(vv[kMax]) - 8}" text-anchor="${kMax > n - 3 ? "end" : kMax < 2 ? "start" : "middle"}">${nf(vv[kMax])}</text>`;
+  S.forEach((g, k) => { s += `<rect class="hit" data-k="${k}" tabindex="0" x="${L + lw * k}" y="0" width="${lw}" height="${H}" aria-label="${esc(gm(g.data))}: ${nf(g.download)} download"/>`; });
+  el.innerHTML = s + `</svg><div class="tip" hidden></div>`;
+  const tip = el.querySelector(".tip"), scala = () => el.clientWidth / W;
+  const apri = (k) => {
+    tip.innerHTML = `<b>${esc(gm(S[k].data))}: ${esc(nf(S[k].download))} download</b>`;
+    tip.hidden = false;
+    el.querySelectorAll(".col").forEach((c) => c.classList.toggle("su", +c.dataset.k === k));
+    const px = x(k) * scala(), destra = px > el.clientWidth / 2;
+    tip.style.left = destra ? "" : `${px + 12}px`; tip.style.right = destra ? `${el.clientWidth - px + 12}px` : ""; tip.style.top = "8px";
+  };
+  const chiudi = () => { tip.hidden = true; el.querySelectorAll(".col.su").forEach((c) => c.classList.remove("su")); };
+  el.querySelectorAll(".hit").forEach((r) => {
+    r.addEventListener("pointerenter", () => apri(+r.dataset.k)); r.addEventListener("focus", () => apri(+r.dataset.k));
+    r.addEventListener("pointerleave", chiudi); r.addEventListener("blur", chiudi);
+  });
+  document.getElementById("appstoria-tit").textContent = `${nf(APP.totale)} download dal lancio`;
+  document.getElementById("appstoria-note").textContent = `Le persone che hanno scaricato arrivaTO per la prima volta, giorno per giorno, dal ${gm(S[0].data)} al ${gm(S[n - 1].data)}. Apple manda i numeri di un giorno il giorno dopo.`;
+  document.getElementById("appstoria-tab").innerHTML = [...S].reverse().map((g) => `<tr><td>${esc(gm(g.data))}</td><td class="r">${esc(nf(g.download))}</td></tr>`).join("");
+};
+new ResizeObserver(() => disegnaStoria()).observe(document.getElementById("appstoria-box"));
+disegnaStoria();
 document.getElementById("appfonti-box").hidden = !APP.fonti.length;
 document.getElementById("appcamp-box").hidden = !APP.campagne.length;
 righe("appfonti", APP.fonti.map((r) => ({ ...r, v: r.download })), (r) => esc(FONTI_APP[r.fonte] || r.fonte), (r) => r.v);

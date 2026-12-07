@@ -82,7 +82,7 @@ class Esegui(unittest.TestCase):
 
 
 AMB_TUTTI = {"GSC_SERVICE_ACCOUNT": json.dumps({"client_email": "a", "private_key": "k"}), "CF_API_TOKEN": "t",
-             "CF_ACCOUNT_ID": "a", "META_INSIGHTS_TOKEN": "m", "ASC_KEY_ID": "K", "ASC_ISSUER_ID": "I",
+             "CF_ACCOUNT_ID": "a", "META_INSIGHTS_TOKEN": "m", "ASC_KEY_ID": "K", "ASC_ISSUER_ID": "I", "ASC_VENDOR_NUMBER": "85000000",
              "ASC_PRIVATE_KEY": "-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n"}
 
 
@@ -116,6 +116,7 @@ class Finestre(unittest.TestCase):
                 mock.patch.object(principale.meta, "raccogli_facebook", side_effect=fb), \
                 mock.patch.object(principale.app_store, "token", return_value="J"), \
                 mock.patch.object(principale.app_store, "raccogli", return_value=[]), \
+                mock.patch.object(principale.vendite, "raccogli", return_value=[]), \
                 mock.patch.object(principale.inserzioni, "raccogli", return_value=[]):
             if prepara:
                 prepara(r)
