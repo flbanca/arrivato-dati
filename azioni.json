@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "2026-S49-1",
+    "aperta": "2026-12-07",
+    "cosa": "Titolo, descrizione e prima frase della home riscritti con «arrivi in fermata»",
+    "prova": "«gtt arrivi in fermata in tempo reale»: 61 impressioni in 7 giorni, CTR 1,6%, posizione 6,1",
+    "atteso": "posizione da 6,1 a 4 o meglio, CTR dall'1,6% al 3%",
+    "misura": "posizione e ctr della ricerca «gtt arrivi in fermata in tempo reale» sulla pagina /",
+    "verifica": "2027-01-04",
+    "rinvii": 0,
+    "link": "https://github.com/flbanca/arrivato-app/pull/76",
+    "stato": "aperta",
+    "esito": ""
+  }
+]
