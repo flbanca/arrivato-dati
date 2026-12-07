@@ -82,7 +82,7 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 4/12 | STORY | https://www.instagram.com/stories/arrivato.app/4044701001318828227 | 1 | 15 (provvisorio) | 18 | n.d. | 0 |
 | 5/12 | FEED | 2026-12-04-weekend | 2 | 23 (provvisorio) | 46 | 1 | 0 |
 | 6/12 | FEED | 2026-12-06-musei-reali | 1 | 11 (provvisorio) | 19 | 0 | 0 |
-| 6/12 | FEED | 2026-12-06-gita-15-superga | 1 | 12 (provvisorio) | 23 | 0 | 0 |
+| 6/12 | FEED | 2026-12-06-gita-15-superga | 1 | 12 (provvisorio) | 25 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
