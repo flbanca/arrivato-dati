@@ -36,7 +36,7 @@ class Conteggi(unittest.TestCase):
         with tempfile.TemporaryDirectory() as r:
             scrivi_json(f"{r}/app-store/download/2026-12-05.json", {"data": "2026-12-05", "elaborato": "2026-12-07", "righe": [
                 {"Download Type": "First-time Download", "Source Type": "Web referrer", "Device": "iPhone", "conteggi": 4},
-                {"Download Type": "First-time Download", "Source Type": "App Store search", "Device": "iPhone", "conteggi": 2},
+                {"Download Type": "First-time download", "Source Type": "App Store search", "Device": "iPhone", "conteggi": 2},
                 {"Download Type": "Auto-update", "Source Type": "Unavailable", "Device": "iPhone", "conteggi": 40}]})
             scrivi_json(f"{r}/app-store/scheda/2026-12-05.json", {"data": "2026-12-05", "elaborato": "2026-12-07", "righe": [
                 {"Event": "Page view", "Source Type": "Web referrer", "conteggi": 30, "unici": 20},

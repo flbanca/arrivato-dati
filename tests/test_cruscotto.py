@@ -49,10 +49,10 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual(cruscotto.dati(d, dt.date(2026, 12, 5))["app"], {"fonti": [], "campagne": []})
         scrivi_json(f"{d}/app-store/download/2026-12-04.json", {"data": "2026-12-04", "elaborato": "2026-12-06", "righe": [
             {"Download Type": "First-time Download", "Source Type": "Web referrer", "Device": "iPhone", "conteggi": 4},
-            {"Download Type": "First-time Download", "Source Type": "App Store search", "Device": "iPad", "conteggi": 6},
+            {"Download Type": "First-time download", "Source Type": "App Store search", "Device": "iPad", "conteggi": 6},
             {"Download Type": "Auto-update", "Source Type": "Unavailable", "Device": "iPhone", "conteggi": 40}]})
         scrivi_json(f"{d}/app-store/download-campagne/2026-12-04.json", {"data": "2026-12-04", "elaborato": "2026-12-06", "righe": [
-            {"Campaign": "sito-home", "Download Type": "First-time Download", "conteggi": 5},
+            {"Campaign": "sito-home", "Download Type": "First-time download", "conteggi": 5},
             {"Campaign": "", "Download Type": "First-time Download", "conteggi": 9}]})
         scrivi_json(f"{d}/app-store/scheda-campagne/2026-12-04.json", {"data": "2026-12-04", "elaborato": "2026-12-06", "righe": [
             {"Campaign": "sito-home", "Event": "Page view", "conteggi": 12, "unici": 10},

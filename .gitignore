@@ -4,3 +4,5 @@ __pycache__/
 *.pem
 credenziali*.json
 .superpowers/
+.wrangler/
+node_modules/

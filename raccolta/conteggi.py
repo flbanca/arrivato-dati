@@ -4,7 +4,7 @@ import glob
 import io
 import os
 
-from .comune import leggi_json
+from .comune import leggi_json, stessa_voce
 
 CAMPI = ["data", "google_impressioni", "google_clic", "ig_copertura", "ig_visite_profilo", "ig_tocchi_link",
          "ig_follower", "sito_visite", "sito_pagine_viste", "app_primi_download", "app_viste_scheda"]
@@ -35,10 +35,10 @@ def riga(radice, data):
     # App Store: download nuovi (non aggiornamenti né reinstallazioni) e visite alla scheda dello Store.
     dl = leggi_json(f"{radice}/app-store/download/{data}.json")
     if dl:
-        r["app_primi_download"] = sum(x["conteggi"] for x in dl["righe"] if x.get("Download Type") == "First-time Download")
+        r["app_primi_download"] = sum(x["conteggi"] for x in dl["righe"] if stessa_voce(x.get("Download Type"), "First-time Download"))
     sch = leggi_json(f"{radice}/app-store/scheda/{data}.json")
     if sch:
-        r["app_viste_scheda"] = sum(x["conteggi"] for x in sch["righe"] if x.get("Event") == "Page view")
+        r["app_viste_scheda"] = sum(x["conteggi"] for x in sch["righe"] if stessa_voce(x.get("Event"), "Page view"))
     return r
 
 

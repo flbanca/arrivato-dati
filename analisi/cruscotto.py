@@ -8,7 +8,7 @@ import re
 
 from analisi import consigli as regole
 from analisi import google, periodi, sito, social
-from raccolta.comune import leggi_json
+from raccolta.comune import leggi_json, stessa_voce
 
 INIZIO = dt.date(2026, 11, 22)  # primo giorno di Search Console
 MODELLO = os.path.join(os.path.dirname(__file__), "cruscotto.html")
@@ -93,13 +93,13 @@ def _app_store(cartella, giorni):
     for g in giorni:
         dl = leggi_json(os.path.join(cartella, "download", f"{g.isoformat()}.json"))
         for r in (dl or {}).get("righe", []):
-            if r.get("Download Type") == "First-time Download":
+            if stessa_voce(r.get("Download Type"), "First-time Download"):
                 fonti[r.get("Source Type") or "n.d."] = fonti.get(r.get("Source Type") or "n.d.", 0) + r["conteggi"]
         for sotto, campo, filtro in (("download-campagne", "download", ("Download Type", "First-time Download")),
                                      ("scheda-campagne", "viste", ("Event", "Page view"))):
             f = leggi_json(os.path.join(cartella, sotto, f"{g.isoformat()}.json"))
             for r in (f or {}).get("righe", []):
-                if r.get(filtro[0]) == filtro[1] and r.get("Campaign"):
+                if stessa_voce(r.get(filtro[0]), filtro[1]) and r.get("Campaign"):
                     c = campagne.setdefault(r["Campaign"], {"campagna": r["Campaign"], "download": 0, "viste": 0})
                     c[campo] += r["conteggi"]
     return {"fonti": [{"fonte": k, "download": v} for k, v in sorted(fonti.items(), key=lambda kv: (-kv[1], kv[0]))],
