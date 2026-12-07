@@ -8,7 +8,8 @@ import re
 
 from analisi import consigli as regole
 from analisi import google, periodi, sito, social
-from raccolta.comune import leggi_json
+from raccolta import vendite
+from raccolta.comune import leggi_json, stessa_voce
 
 INIZIO = dt.date(2026, 11, 22)  # primo giorno di Search Console
 MODELLO = os.path.join(os.path.dirname(__file__), "cruscotto.html")
@@ -93,17 +94,34 @@ def _app_store(cartella, giorni):
     for g in giorni:
         dl = leggi_json(os.path.join(cartella, "download", f"{g.isoformat()}.json"))
         for r in (dl or {}).get("righe", []):
-            if r.get("Download Type") == "First-time Download":
+            if stessa_voce(r.get("Download Type"), "First-time Download"):
                 fonti[r.get("Source Type") or "n.d."] = fonti.get(r.get("Source Type") or "n.d.", 0) + r["conteggi"]
         for sotto, campo, filtro in (("download-campagne", "download", ("Download Type", "First-time Download")),
                                      ("scheda-campagne", "viste", ("Event", "Page view"))):
             f = leggi_json(os.path.join(cartella, sotto, f"{g.isoformat()}.json"))
             for r in (f or {}).get("righe", []):
-                if r.get(filtro[0]) == filtro[1] and r.get("Campaign"):
+                if stessa_voce(r.get(filtro[0]), filtro[1]) and r.get("Campaign"):
                     c = campagne.setdefault(r["Campaign"], {"campagna": r["Campaign"], "download": 0, "viste": 0})
                     c[campo] += r["conteggi"]
     return {"fonti": [{"fonte": k, "download": v} for k, v in sorted(fonti.items(), key=lambda kv: (-kv[1], kv[0]))],
-            "campagne": sorted(campagne.values(), key=lambda c: (-c["download"], -c["viste"], c["campagna"]))}
+            "campagne": sorted(campagne.values(), key=lambda c: (-c["download"], -c["viste"], c["campagna"])),
+            **_download_dal_lancio(cartella)}
+
+
+def _download_dal_lancio(cartella):
+    """Primi download giorno per giorno dai report di vendita, dal primo giorno con almeno un download."""
+    file = [leggi_json(p) for p in sorted(glob.glob(os.path.join(cartella, "vendite", "????-??-??.json")))]
+    serie = [{"data": f["data"], "download": vendite.nuovi(f)} for f in file if f]
+    while serie and not serie[0]["download"]:
+        serie.pop(0)
+    if not serie:
+        return {"totale": None, "storia": []}
+    # I giorni senza file in mezzo valgono zero: Apple non manda il report quando non c'è stato nessun download.
+    per_giorno = {s["data"]: s["download"] for s in serie}
+    primo, ultimo = dt.date.fromisoformat(serie[0]["data"]), dt.date.fromisoformat(serie[-1]["data"])
+    storia = [{"data": (primo + dt.timedelta(days=k)).isoformat(),
+               "download": per_giorno.get((primo + dt.timedelta(days=k)).isoformat(), 0)} for k in range((ultimo - primo).days + 1)]
+    return {"totale": sum(s["download"] for s in storia), "storia": storia}
 
 
 def _cpc(spesa, clic):

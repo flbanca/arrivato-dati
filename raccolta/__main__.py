@@ -7,7 +7,7 @@ import json
 import os
 import sys
 
-from . import app_store, cloudflare, conteggi, google_auth, inserzioni, meta, search_console
+from . import app_store, cloudflare, conteggi, google_auth, inserzioni, meta, search_console, vendite
 from .comune import ErroreFonte, giorni, http_json, oggi_roma, scrivi_json
 
 IG_USER = "17841453280752624"
@@ -19,6 +19,7 @@ SEGRETI = {
     "inserzioni": ["META_INSIGHTS_TOKEN"],
     "cloudflare": ["CF_API_TOKEN", "CF_ACCOUNT_ID"],
     "app-store": ["ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_PRIVATE_KEY"],
+    "vendite": ["ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_PRIVATE_KEY", "ASC_VENDOR_NUMBER"],
 }
 # Inizio dello storico: Search Console dal 22/11, il beacon di Cloudflare è attivo dal 4/12.
 INIZIO_GSC = dt.date(2026, 11, 22)
@@ -116,6 +117,9 @@ def esegui(argv, ambiente, http=http_json, adesso=None, radice="dati"):
         # Le elaborazioni di Apple si rileggono da sole (ultimi 5 giorni): --da non serve.
         "app-store": lambda: app_store.raccogli(
             app_store.APP, _token_app_store(ambiente), cartelle["app-store"], http, oggi=oggi),
+        # I report di vendita danno le unità dal lancio: la prima volta tutta la storia, poi gli ultimi 5 giorni.
+        "vendite": lambda: vendite.raccogli(
+            app_store.APP, ambiente["ASC_VENDOR_NUMBER"], _token_app_store(ambiente), cartelle["app-store"], oggi),
     }
     esito = {}
     for fonte, lavoro in lavori.items():

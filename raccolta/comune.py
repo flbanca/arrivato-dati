@@ -48,6 +48,11 @@ def http_json(url, *, metodo="GET", dati=None, intestazioni=None, timeout=60):
         raise ErroreFonte(f"{metodo} {pulito}: {e}") from None
 
 
+def stessa_voce(valore, atteso):
+    """Confronta un'etichetta di Apple senza badare a maiuscole e spazi: Apple scrive «First-time download»."""
+    return (valore or "").strip().lower() == atteso.lower()
+
+
 def leggi_json(percorso):
     try:
         with open(percorso, encoding="utf-8") as f:

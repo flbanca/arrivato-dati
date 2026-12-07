@@ -1,3 +1,4 @@
+import csv
 import os
 import tempfile
 import unittest
@@ -36,7 +37,7 @@ class Conteggi(unittest.TestCase):
         with tempfile.TemporaryDirectory() as r:
             scrivi_json(f"{r}/app-store/download/2026-12-05.json", {"data": "2026-12-05", "elaborato": "2026-12-07", "righe": [
                 {"Download Type": "First-time Download", "Source Type": "Web referrer", "Device": "iPhone", "conteggi": 4},
-                {"Download Type": "First-time Download", "Source Type": "App Store search", "Device": "iPhone", "conteggi": 2},
+                {"Download Type": "First-time download", "Source Type": "App Store search", "Device": "iPhone", "conteggi": 2},
                 {"Download Type": "Auto-update", "Source Type": "Unavailable", "Device": "iPhone", "conteggi": 40}]})
             scrivi_json(f"{r}/app-store/scheda/2026-12-05.json", {"data": "2026-12-05", "elaborato": "2026-12-07", "righe": [
                 {"Event": "Page view", "Source Type": "Web referrer", "conteggi": 30, "unici": 20},
@@ -45,4 +46,17 @@ class Conteggi(unittest.TestCase):
             with open(os.path.join(r, "conteggi.csv")) as f:
                 righe = f.read().splitlines()
             self.assertEqual(righe[1], "2026-12-05,,,,,,,,,6,30")
+
+    def test_i_report_di_vendita_vincono_e_portano_la_storia(self):
+        with tempfile.TemporaryDirectory() as r:
+            scrivi_json(f"{r}/app-store/download/2026-12-05.json", {"data": "2026-12-05", "elaborato": "2026-12-07", "righe": [
+                {"Download Type": "First-time download", "Source Type": "App Store search", "Device": "iPhone", "conteggi": 2}]})
+            scrivi_json(f"{r}/app-store/vendite/2026-12-05.json", {"data": "2026-12-05", "righe": [
+                {"tipo": "nuovo", "dispositivo": "iPhone", "unita": 3}, {"tipo": "aggiornamento", "dispositivo": "iPhone", "unita": 9}]})
+            scrivi_json(f"{r}/app-store/vendite/2026-11-17.json", {"data": "2026-11-17", "righe": [
+                {"tipo": "nuovo", "dispositivo": "iPhone", "unita": 11}]})
+            conteggi.scrivi(r)
+            with open(f"{r}/conteggi.csv", encoding="utf-8") as f:
+                righe = {x["data"]: x["app_primi_download"] for x in csv.DictReader(f)}
+        self.assertEqual(righe, {"2026-11-17": "11", "2026-12-05": "3"})
 
