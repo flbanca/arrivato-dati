@@ -120,7 +120,6 @@ section.card{margin-bottom:22px}
 .trend .pri{fill:none;stroke:var(--ink-mute);stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round;opacity:.8}
 .trend .pt{fill:var(--accent);stroke:var(--bd-top);stroke-width:2}
 .trend .et{fill:var(--ink);font:700 13px "Manrope",sans-serif}
-.trend .mp{fill:var(--ink-soft)}.trend .ma{fill:var(--f-inserzioni)}
 .trend .cx{stroke:var(--ink-mute);stroke-width:1;visibility:hidden}
 .trend .hit{fill:transparent}
 .trend .hit:focus{outline:none}
@@ -277,11 +276,11 @@ footer a{color:var(--on-bd-accent)}
 </section>
 
 <section class="card" data-fonte="google">
-<h2>Post e inserzioni hanno fatto salire Google?</h2>
+<h2>Quante volte Google mostra il sito, giorno per giorno</h2>
 <p class="note" id="trendnote"></p>
-<div class="legenda" aria-hidden="true"><span><svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg><span id="legora"></span></span><span><svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--ink-mute)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></svg><span id="legpri"></span></span><span><svg viewBox="0 0 22 12"><circle cx="11" cy="6" r="4" fill="var(--ink-soft)"/></svg>post uscito</span><span><svg viewBox="0 0 22 12"><rect x="3" y="3" width="16" height="6" rx="2" fill="var(--f-inserzioni)"/></svg>inserzione attiva</span></div>
+<div class="legenda" aria-hidden="true"><span><svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg><span id="legora"></span></span><span><svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--ink-mute)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></svg><span id="legpri"></span></span></div>
 <div class="trend" id="trend"></div>
-<details class="numeri"><summary>Guarda i numeri giorno per giorno</summary><div class="scroll"><table><thead><tr><th>Giorno</th><th class="r">Volte</th><th class="r">Clic</th><th class="r">Post usciti</th><th class="r">Spesa inserzioni</th></tr></thead><tbody id="trendtab"></tbody></table></div></details>
+<details class="numeri"><summary>Guarda i numeri giorno per giorno</summary><div class="scroll"><table><thead><tr><th>Giorno</th><th class="r">Volte</th><th class="r">Clic</th></tr></thead><tbody id="trendtab"></tbody></table></div></details>
 </section>
 
 <section class="card" data-fonte="instagram">
@@ -387,6 +386,9 @@ const confronto = (p, n, { soldi = false, giuMeglio = false } = {}) => {
   return [pc === 0 ? `come ${PERIODO[n]}` : `${pc > 0 ? "+" : ""}${pc}% rispetto ${n === 7 ? "alla settimana prima" : "alle 4 settimane prima"}`, meglio];
 };
 const kpi = (n, l, s, f, [d, cl] = ["", ""]) => `<div class="card kpi" data-k="${f}"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div>${d ? `<div class="d ${cl}">${esc(d)}</div>` : ""}</div>`;
+// I download non si confrontano con il periodo prima: le prime settimane hanno il picco del lancio e ogni
+// confronto esce come un crollo. Sotto il numero va il totale dal lancio.
+const dalLancio = () => { const t = APP.totale; return t ? [`${nf(t)} dal lancio`, ""] : ["", ""]; };
 let trendN = 7, disegnaTrend = () => {};  // il grafico dell'andamento si definisce più sotto
 const disegnaKpi = (n) => {
   const P = (D.periodi || {})[n] || {};
@@ -400,7 +402,7 @@ const disegnaKpi = (n) => {
     kpi(fo ? nf(fo.valore) : "n.d.", "follower su Instagram", fo ? `al ${gm(fo.al)}${vp ? ` · ${nf(vp.valore)} visite al profilo, ${nf(tl ? tl.valore : 0)} tocchi sul link` : ""}` : "", "instagram", foDelta),
     kpi(cpc && cpc.valore != null ? eur(cpc.valore) : "n.d.", "costo per clic delle inserzioni",
       spe ? `${eur(spe.valore)} spesi, ${nf(cl ? cl.valore : 0)} clic` : "in arrivo da Meta", "inserzioni", confronto(cpc, n, { soldi: true, giuMeglio: true })),
-    kpi(dl ? nf(dl.valore) : "n.d.", "download nuovi dall'App Store", dl ? `${nf(av ? av.valore : 0)} visite alla scheda` : "in arrivo da Apple", "app", confronto(dl, n)),
+    kpi(dl ? nf(dl.valore) : "n.d.", "download nuovi dall'App Store", dl ? `${nf(av ? av.valore : 0)} visite alla scheda` : "in arrivo da Apple", "app", dalLancio()),
   ].join("");
   const giorni = gi ? Math.min(n, gi.giorni) : n, [conf] = confronto(gi, n);
   document.getElementById("kicker").textContent = n === 7 ? "L'ultima settimana" : "Le ultime 4 settimane";
@@ -449,15 +451,13 @@ attese.querySelector("ul").innerHTML = altri.map((c) => `<li><b>${esc(c.titolo)}
 
 // Andamento di Google: gli ultimi n giorni, gli n prima in tratteggio, e sotto l'asse i giorni con un post o un'inserzione.
 const PER_GIORNO = Object.fromEntries(G.map((r) => [r.d, r]));
-const POST_GIORNO = {}, ADS_GIORNO = Object.fromEntries((ADS.giorni || []).map((g) => [g.data, g.spesa]));
-D.post.forEach((p) => (POST_GIORNO[p.pubblicato] ||= []).push(p.titolo || p.tipo));
 const piu = (s, k) => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
 disegnaTrend = () => {
   const el = document.getElementById("trend"), n = trendN, gi = ((D.periodi || {})[n] || {}).google_impressioni;
   if (!gi) { el.textContent = ""; return; }
   const giorni = Array.from({ length: n }, (_, k) => piu(gi.al, k - n + 1));
   const ora = giorni.map((d) => (PER_GIORNO[d] || {}).i ?? null), pri = giorni.map((d) => (PER_GIORNO[piu(d, -n)] || {}).i ?? null);
-  const W = Math.max(320, el.clientWidth || 900), H = 250, L = 38, R = 18, T = 22, B = 56;
+  const W = Math.max(320, el.clientWidth || 900), H = 224, L = 38, R = 18, T = 22, B = 30;
   const max = Math.max(1, ...ora.map((v) => v || 0), ...pri.map((v) => v || 0)), tetto = Math.ceil(max / 50) * 50 || 50;
   const x = (k) => L + (n === 1 ? 0 : k * (W - L - R) / (n - 1)), y = (v) => T + (H - T - B) * (1 - v / tetto);
   // Una linea si spezza dove manca il dato: un giorno senza numeri non è uno zero.
@@ -468,8 +468,6 @@ disegnaTrend = () => {
   [0, tetto / 2, tetto].forEach((v) => { s += `<line class="gr" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${nf(v)}</text>`; });
   giorni.forEach((d, k) => {
     if ((n - 1 - k) % passo === 0) s += `<text class="ax" x="${x(k)}" y="${H - B + 20}" text-anchor="middle">${gm(d)}</text>`;
-    if (POST_GIORNO[d]) s += `<circle class="mp" cx="${x(k)}" cy="${H - B + 34}" r="4"/>`;
-    if (ADS_GIORNO[d]) s += `<rect class="ma" x="${x(k) - 8}" y="${H - B + 43}" width="16" height="6" rx="2"/>`;
   });
   s += `<path class="pri" d="${linea(pri)}"/><path class="ora" d="${linea(ora)}"/><line class="cx" y1="${T}" y2="${H - B}"/>`;
   [...new Set([kMax, kUlt])].filter((k) => k >= 0 && ora[k] != null).forEach((k) => {
@@ -480,11 +478,9 @@ disegnaTrend = () => {
   el.innerHTML = s + `</svg><div class="tip" hidden></div>`;
   const tip = el.querySelector(".tip"), cx = el.querySelector(".cx"), scala = () => el.clientWidth / W;
   const apri = (k) => {
-    const d = giorni[k], g = PER_GIORNO[d] || {}, post = POST_GIORNO[d] || [];
+    const d = giorni[k], g = PER_GIORNO[d] || {};
     tip.innerHTML = `<b>${esc(gm(d))}: ${ora[k] == null ? "nessun dato" : `${esc(nf(ora[k]))} volte, ${esc(nf(g.c || 0))} clic`}</b>`
-      + (pri[k] != null ? `<span>${n === 7 ? "Una settimana prima" : "4 settimane prima"}: ${esc(nf(pri[k]))}</span>` : "")
-      + post.slice(0, 2).map((p) => `<span>Post: ${esc(p)}</span>`).join("") + (post.length > 2 ? `<span>e altri ${post.length - 2}</span>` : "")
-      + (ADS_GIORNO[d] ? `<span>Inserzioni: ${esc(eur(ADS_GIORNO[d]))}</span>` : "");
+      + (pri[k] != null ? `<span>${n === 7 ? "Una settimana prima" : "4 settimane prima"}: ${esc(nf(pri[k]))}</span>` : "");
     tip.hidden = false;
     cx.setAttribute("x1", x(k)); cx.setAttribute("x2", x(k)); cx.style.visibility = "visible";
     const px = x(k) * scala(), destra = px > el.clientWidth / 2;
@@ -497,8 +493,8 @@ disegnaTrend = () => {
   });
   document.getElementById("legora").textContent = n === 7 ? "l'ultima settimana" : "le ultime 4 settimane";
   document.getElementById("legpri").textContent = PERIODO[n];
-  document.getElementById("trendnote").textContent = `Quante volte al giorno Google ha mostrato il sito, dal ${gm(giorni[0])} al ${gm(giorni[n - 1])}. Sotto il grafico, un pallino segna i giorni in cui è uscito un post e una barretta quelli con un'inserzione attiva. Gli ultimi due o tre giorni possono ancora salire: Google li aggiorna in ritardo.`;
-  document.getElementById("trendtab").innerHTML = [...giorni].reverse().map((d) => { const g = PER_GIORNO[d] || {}; return `<tr><td>${esc(gm(d))}</td><td class="r">${g.i == null ? "n.d." : esc(nf(g.i))}</td><td class="r">${g.c == null ? "n.d." : esc(nf(g.c))}</td><td class="r">${(POST_GIORNO[d] || []).length || ""}</td><td class="r">${ADS_GIORNO[d] ? esc(eur(ADS_GIORNO[d])) : ""}</td></tr>`; }).join("");
+  document.getElementById("trendnote").textContent = `Quante volte al giorno Google ha mostrato il sito, dal ${gm(giorni[0])} al ${gm(giorni[n - 1])}. La linea tratteggiata è lo stesso giorno del periodo prima. Gli ultimi due o tre giorni possono ancora salire: Google li aggiorna in ritardo.`;
+  document.getElementById("trendtab").innerHTML = [...giorni].reverse().map((d) => { const g = PER_GIORNO[d] || {}; return `<tr><td>${esc(gm(d))}</td><td class="r">${g.i == null ? "n.d." : esc(nf(g.i))}</td><td class="r">${g.c == null ? "n.d." : esc(nf(g.c))}</td></tr>`; }).join("");
 };
 new ResizeObserver(() => disegnaTrend()).observe(document.getElementById("trend"));
 disegnaTrend();

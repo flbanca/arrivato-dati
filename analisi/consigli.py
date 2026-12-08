@@ -59,7 +59,14 @@ def ads_ferma(c, s, oggi):
     if not sopra:
         return f"Nessuna inserzione in corso ha speso almeno {_eur(s['ads_spesa_min'])}: è troppo poco per giudicarla."
     media = c.get("cpc_account")
-    care = [x for x in sopra if x["clic"] == 0 or (media and x["cpc"] >= round(s["ads_cpc_caro"] * media, 2))]
+    # Un'inserzione senza clic ma con reazioni e condivisioni cercava interazioni: i clic non la misurano.
+    sociali = [x for x in sopra if x["clic"] == 0 and x.get("interazioni")]
+    care = [x for x in sopra if x not in sociali
+            and (x["clic"] == 0 or (media and x["cpc"] >= round(s["ads_cpc_caro"] * media, 2)))]
+    if not care and sociali:
+        x = max(sociali, key=lambda x: (x["spesa"], x["campagna"]))
+        return (f"L'inserzione «{x['campagna']}» ha speso {_eur(x['spesa'])} senza clic, ma ha raccolto "
+                f"{_quanti(x['interazioni'], '1 interazione', '{} interazioni')}: cercava «mi piace» e condivisioni, quindi non la giudichiamo dai clic.")
     if not care:
         return None
     x = max(care, key=lambda x: (x["spesa"], x["campagna"]))

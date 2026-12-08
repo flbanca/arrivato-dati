@@ -30,6 +30,16 @@ class Inserzioni(unittest.TestCase):
         self.assertEqual(k.ads_ferma(c, S, OGGI), {"fonte": "inserzioni", "titolo": "Ferma l'inserzione «Avviso»",
                                                     "numeri": "Ha speso 5,39 € e non ha portato nessun clic."})
 
+    def test_ferma_non_giudica_dai_clic_chi_cercava_interazioni(self):
+        # Un post messo in evidenza per i «mi piace»: zero clic ma 19 interazioni. Non è da fermare.
+        weekend = {**camp("Weekend", 3.65, 0), "interazioni": 19}
+        c = {"campagne": [weekend, camp("Gita", 6.0, 60)], "cpc_account": 0.10}
+        self.assertEqual(k.ads_ferma(c, S, OGGI), "L'inserzione «Weekend» ha speso 3,65 € senza clic, ma ha raccolto 19 interazioni: "
+                                                  "cercava «mi piace» e condivisioni, quindi non la giudichiamo dai clic.")
+        # Se accanto ce n'è una davvero senza risultati, il consiglio è su quella.
+        c["campagne"].append(camp("Avviso", 5.39, 0))
+        self.assertEqual(k.ads_ferma(c, S, OGGI)["titolo"], "Ferma l'inserzione «Avviso»")
+
     def test_ferma_costo_triplo(self):
         c = {"campagne": [camp("Cara", 6.0, 20), camp("Gita", 6.0, 100)], "cpc_account": 0.10}
         self.assertEqual(k.ads_ferma(c, S, OGGI)["numeri"], "Ogni clic costa 0,30 €, contro una media di 0,10 €.")

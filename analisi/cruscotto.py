@@ -135,8 +135,14 @@ def _nome_campagna(n):
     return n or "Senza nome"
 
 
+# Le reazioni, i commenti, le condivisioni e i salvataggi che Meta conta su un'inserzione (campo «azioni»).
+INTERAZIONI = ("post_reaction", "comment", "post", "onsite_conversion.post_save")
+
+
 def _verdetto(c, media, s):
     """Come è andata una campagna rispetto alla media, in parole: serve al grafico del costo per clic."""
+    if c["clic"] == 0 and c.get("interazioni"):
+        return "cercava interazioni, non clic"  # un post messo in evidenza per i «mi piace»: i clic non la misurano
     if c["clic"] == 0:
         return "nessun clic" if c["spesa"] >= s["ads_spesa_min"] else "ha speso troppo poco"
     if c["clic"] < s["ads_clic_min"] or not media:
@@ -156,9 +162,10 @@ def _inserzioni(cartella, giorni, soglie=None):
         for r in f["righe"]:
             nome = _nome_campagna(r["campagna"])
             c = camp.setdefault(nome, {"campagna": nome, "spesa": 0.0, "impressioni": 0, "clic": 0,
-                                                "clic_link": 0, "dal": f["data"], "al": f["data"]})
+                                                "clic_link": 0, "interazioni": 0, "dal": f["data"], "al": f["data"]})
             for k in ("spesa", "impressioni", "clic", "clic_link"):
                 c[k] += r.get(k, 0)
+            c["interazioni"] += sum((r.get("azioni") or {}).get(a, 0) for a in INTERAZIONI)
             c["al"] = f["data"]
     campagne = []
     media = _cpc(sum(c["spesa"] for c in camp.values()), sum(c["clic"] for c in camp.values()))
