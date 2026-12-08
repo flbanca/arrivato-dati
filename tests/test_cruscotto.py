@@ -82,17 +82,22 @@ class Cruscotto(unittest.TestCase):
                                           "copertura": im, "clic": cl, "clic_link": li, "azioni": {}}
         scrivi_json(f"{d}/inserzioni/2026-11-25.json", {"data": "2026-11-25", "valuta": "EUR", "righe": [riga("Gita", 2.0, 4, 500, 1)]})
         scrivi_json(f"{d}/inserzioni/2026-12-03.json", {"data": "2026-12-03", "valuta": "EUR", "righe": [riga("Gita", 1.5, 6, 400, 2)]})
-        scrivi_json(f"{d}/inserzioni/2026-12-04.json", {"data": "2026-12-04", "valuta": "EUR", "righe": [riga("Natale", 3.0, 0, 300, 0)]})
+        scrivi_json(f"{d}/inserzioni/2026-12-04.json", {"data": "2026-12-04", "valuta": "EUR", "righe": [
+            riga("Natale", 3.0, 0, 300, 0),
+            {**riga("Weekend", 0.9, 0, 100, 0), "azioni": {"post_reaction": 11, "post": 1, "post_engagement": 12, "page_engagement": 12}}]})
         ads = cruscotto.dati(d, dt.date(2026, 12, 5))["ads"]
         # 7 giorni fino all'ultimo con dati (28/11-4/12): solo 3/12 e 4/12. Costo per clic = spesa / clic, come lo calcola Meta.
-        self.assertEqual(ads["sette"], {"dal": "2026-12-03", "al": "2026-12-04", "spesa": 4.5, "clic": 6, "impressioni": 700, "cpc": 0.75})
+        self.assertEqual(ads["sette"], {"dal": "2026-12-03", "al": "2026-12-04", "spesa": 5.4, "clic": 6, "impressioni": 800, "cpc": 0.9})
         self.assertEqual(ads["campagne"], [
-            {"campagna": "Gita", "spesa": 3.5, "impressioni": 900, "clic": 10, "clic_link": 3, "cpc": 0.35, "dal": "2026-11-25", "al": "2026-12-03",
+            {"campagna": "Gita", "spesa": 3.5, "impressioni": 900, "clic": 10, "clic_link": 3, "interazioni": 0, "cpc": 0.35, "dal": "2026-11-25", "al": "2026-12-03",
              "verdetto": "troppo pochi clic"},  # 10 clic: sotto i 20
-            {"campagna": "Natale", "spesa": 3.0, "impressioni": 300, "clic": 0, "clic_link": 0, "cpc": None, "dal": "2026-12-04", "al": "2026-12-04",
-             "verdetto": "nessun clic"}])
-        self.assertEqual(ads["media_cpc"], 0.65)  # 6,50 € / 10 clic
-        self.assertEqual(ads["giorni"], [{"data": "2026-11-25", "spesa": 2.0}, {"data": "2026-12-03", "spesa": 1.5}, {"data": "2026-12-04", "spesa": 3.0}])
+            {"campagna": "Natale", "spesa": 3.0, "impressioni": 300, "clic": 0, "clic_link": 0, "interazioni": 0, "cpc": None, "dal": "2026-12-04", "al": "2026-12-04",
+             "verdetto": "nessun clic"},
+            # 11 reazioni e 1 condivisione: non si giudica dai clic. I totali di Meta (post_engagement) non si sommano.
+            {"campagna": "Weekend", "spesa": 0.9, "impressioni": 100, "clic": 0, "clic_link": 0, "interazioni": 12, "cpc": None,
+             "dal": "2026-12-04", "al": "2026-12-04", "verdetto": "cercava interazioni, non clic"}])
+        self.assertEqual(ads["media_cpc"], 0.74)  # 7,40 € / 10 clic
+        self.assertEqual(ads["giorni"], [{"data": "2026-11-25", "spesa": 2.0}, {"data": "2026-12-03", "spesa": 1.5}, {"data": "2026-12-04", "spesa": 3.9}])
         s = {"ads_spesa_min": 3.0, "ads_clic_min": 20}
         v = lambda spesa, clic: cruscotto._verdetto({"spesa": spesa, "clic": clic, "cpc": cruscotto._cpc(spesa, clic)}, 0.10, s)
         self.assertEqual([v(2.0, 20), v(2.2, 20), v(2.0, 0), v(1.0, 19)], ["costa meno della media", "costa più della media", "ha speso troppo poco", "troppo pochi clic"])

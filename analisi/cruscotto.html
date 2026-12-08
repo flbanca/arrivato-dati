@@ -386,6 +386,9 @@ const confronto = (p, n, { soldi = false, giuMeglio = false } = {}) => {
   return [pc === 0 ? `come ${PERIODO[n]}` : `${pc > 0 ? "+" : ""}${pc}% rispetto ${n === 7 ? "alla settimana prima" : "alle 4 settimane prima"}`, meglio];
 };
 const kpi = (n, l, s, f, [d, cl] = ["", ""]) => `<div class="card kpi" data-k="${f}"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div>${d ? `<div class="d ${cl}">${esc(d)}</div>` : ""}</div>`;
+// I download non si confrontano con il periodo prima: le prime settimane hanno il picco del lancio e ogni
+// confronto esce come un crollo. Sotto il numero va il totale dal lancio.
+const dalLancio = () => { const t = APP.totale; return t ? [`${nf(t)} dal lancio`, ""] : ["", ""]; };
 let trendN = 7, disegnaTrend = () => {};  // il grafico dell'andamento si definisce più sotto
 const disegnaKpi = (n) => {
   const P = (D.periodi || {})[n] || {};
@@ -399,7 +402,7 @@ const disegnaKpi = (n) => {
     kpi(fo ? nf(fo.valore) : "n.d.", "follower su Instagram", fo ? `al ${gm(fo.al)}${vp ? ` · ${nf(vp.valore)} visite al profilo, ${nf(tl ? tl.valore : 0)} tocchi sul link` : ""}` : "", "instagram", foDelta),
     kpi(cpc && cpc.valore != null ? eur(cpc.valore) : "n.d.", "costo per clic delle inserzioni",
       spe ? `${eur(spe.valore)} spesi, ${nf(cl ? cl.valore : 0)} clic` : "in arrivo da Meta", "inserzioni", confronto(cpc, n, { soldi: true, giuMeglio: true })),
-    kpi(dl ? nf(dl.valore) : "n.d.", "download nuovi dall'App Store", dl ? `${nf(av ? av.valore : 0)} visite alla scheda` : "in arrivo da Apple", "app", confronto(dl, n)),
+    kpi(dl ? nf(dl.valore) : "n.d.", "download nuovi dall'App Store", dl ? `${nf(av ? av.valore : 0)} visite alla scheda` : "in arrivo da Apple", "app", dalLancio()),
   ].join("");
   const giorni = gi ? Math.min(n, gi.giorni) : n, [conf] = confronto(gi, n);
   document.getElementById("kicker").textContent = n === 7 ? "L'ultima settimana" : "Le ultime 4 settimane";
