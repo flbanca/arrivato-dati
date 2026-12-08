@@ -214,6 +214,9 @@ class Cruscotto(unittest.TestCase):
             html = f.read()
         self.assertIn("const D = {", html)
         self.assertNotIn("/*DATI*/", html)
+        # Chi condivide il link vede la copertina: indirizzo intero, perché i social non seguono quelli relativi.
+        self.assertIn('<meta property="og:image" content="https://flbanca.github.io/arrivato-dati/copertina.png">', html)
+        self.assertIn('<meta name="twitter:card" content="summary_large_image">', html)
         self.assertFalse(cruscotto.scrivi(f"{self.r}/dati", out, dt.date(2026, 12, 5)))  # niente di nuovo, file intatto
 
     def test_testo_che_chiude_lo_script_non_rompe_la_pagina(self):
