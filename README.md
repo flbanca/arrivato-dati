@@ -30,7 +30,8 @@ Ogni mattina, dopo la raccolta, `python -m analisi` scrive i numeri dell'ultima 
 
 - `resoconti/AAAA-Sxx-numeri.md`: solo numeri, sempre uguali a parità di dati. Google usa la finestra da sabato a venerdì, perché Search Console arriva con 2-3 giorni di ritardo;
 - `pubblico/settimane.csv`: una riga per settimana con i totali, comoda per i grafici di lungo periodo;
-- `docs/index.html`: la pagina con i grafici, servita da GitHub Pages.
+- `docs/index.html`: la pagina con i grafici, servita da GitHub Pages;
+- `docs/copertina.png`: l'immagine che compare quando si condivide il link della pagina (1200 × 630). Il sorgente è `analisi/copertina.html`: per rifarla si apre quel file in Chrome senza interfaccia con la finestra a 1200 × 630 e si salva la schermata.
 
 Come leggerli:
 
