@@ -150,6 +150,18 @@ def _verdetto(c, media, s):
     return "costa meno della media" if c["cpc"] <= media else "costa più della media"
 
 
+def _risultato(c):
+    """Che cosa ha portato un'inserzione, nella misura che le spetta: clic verso il sito, clic verso la Pagina
+    o il profilo, oppure interazioni. Il costo è la spesa divisa per quel numero."""
+    if c["clic_link"]:
+        tipo, n = ("pagina" if c["verso_pagina"] else "sito"), c["clic_link"]
+    elif c["interazioni"]:
+        tipo, n = "interazioni", c["interazioni"]
+    else:
+        return {"tipo": None, "n": 0, "costo": None}
+    return {"tipo": tipo, "n": n, "costo": round(c["spesa"] / n, 2)}
+
+
 def _inserzioni(cartella, giorni, soglie=None):
     """Inserzioni Meta: totali per campagna e i 7 giorni fino all'ultimo con dati, con il costo per clic."""
     # Tutti i giorni salvati, anche prima dell'inizio della pagina: le inserzioni possono essere più vecchie.
@@ -162,7 +174,8 @@ def _inserzioni(cartella, giorni, soglie=None):
         for r in f["righe"]:
             nome = _nome_campagna(r["campagna"])
             c = camp.setdefault(nome, {"campagna": nome, "spesa": 0.0, "impressioni": 0, "clic": 0,
-                                                "clic_link": 0, "interazioni": 0, "dal": f["data"], "al": f["data"]})
+                                                "clic_link": 0, "interazioni": 0, "dal": f["data"], "al": f["data"],
+                                                "verso_pagina": bool(VERSO_LA_PAGINA.match(r["campagna"] or ""))})
             for k in ("spesa", "impressioni", "clic", "clic_link"):
                 c[k] += r.get(k, 0)
             c["interazioni"] += sum((r.get("azioni") or {}).get(a, 0) for a in INTERAZIONI)
@@ -171,7 +184,7 @@ def _inserzioni(cartella, giorni, soglie=None):
     media = _cpc(sum(c["spesa"] for c in camp.values()), sum(c["clic"] for c in camp.values()))
     for c in camp.values():
         c["spesa"] = round(c["spesa"], 2)
-        campagne.append({**c, "cpc": _cpc(c["spesa"], c["clic"])})
+        campagne.append({**c, "cpc": _cpc(c["spesa"], c["clic"]), "risultato": _risultato(c)})
         if soglie:
             campagne[-1]["verdetto"] = _verdetto(campagne[-1], media, soglie)
     sette = None
@@ -223,17 +236,39 @@ def _periodi(conteggi, cartella_ads, fino_a):
     return out
 
 
+# Le campagne «Promozione di …» che Meta crea dal pulsante «Promuovi» portano alla Pagina Facebook o al profilo
+# Instagram, non al sito: i loro clic sul link non si contano tra quelli che dovrebbero arrivare ad arriva-to.it.
+VERSO_LA_PAGINA = re.compile(r"^(\[\d{2}/\d{2}/\d{4}\]\s*)?Promozione di ")
+
+
 def _ads_giorno(cartella, giorno):
+    """Le inserzioni di un giorno: quante volte sono state viste (tutte) e i clic sul link che portano al sito."""
     f = leggi_json(os.path.join(cartella, f"{giorno.isoformat()}.json"))
     righe = (f or {}).get("righe") or []
-    return {k: sum(r.get(k, 0) for r in righe) for k in ("impressioni", "clic_link")} if righe else None
+    if not righe:
+        return None
+    return {"impressioni": sum(r.get("impressioni", 0) for r in righe),
+            "clic_link": sum(r.get("clic_link", 0) for r in righe if not VERSO_LA_PAGINA.match(r.get("campagna") or ""))}
 
 
-def _imbuto(conteggi, cartella_ads, fino_a, n):
+def _visite_per_provenienza(cartella_sito, giorni):
+    """Le visite al sito divise per provenienza; None se in quei giorni il sito non ha dati."""
+    if not cartella_sito or not sito.totali(cartella_sito, giorni)["giorni"]:
+        return None
+    prov = sito.per_provenienza(cartella_sito, giorni)
+    da_google = sum(v for k, v in prov.items() if k.startswith(("google.", "www.google.")))
+    da_social = sum(v for k, v in prov.items() if k.endswith(SOCIAL))
+    return [{"fonte": "google", "valore": da_google, "nome": "da Google"},
+            {"fonte": "instagram", "valore": da_social, "nome": "da Facebook e Instagram"},
+            {"fonte": "sito", "valore": sum(prov.values()) - da_google - da_social, "nome": "dirette e altre"}]
+
+
+def _imbuto(conteggi, cartella_ads, fino_a, n, cartella_sito=None):
     """Cinque passi negli stessi n giorni, per fonte. None = quella fonte non ha dati in quei giorni (non zero)."""
     giorni = [fino_a - dt.timedelta(days=i) for i in range(n)]
     dentro = [r for r in conteggi if dt.date.fromisoformat(r["data"]) in giorni]
     ads = [a for a in (_ads_giorno(cartella_ads, g) for g in giorni) if a]
+    visite = _visite_per_provenienza(cartella_sito, giorni)
 
     def col(c):
         v = [float(r[c]) for r in dentro if r.get(c) not in ("", None)]
@@ -247,10 +282,17 @@ def _imbuto(conteggi, cartella_ads, fino_a, n):
              ("Visite al sito", [("sito", col("sito_visite"))]),
              ("Scheda dell'App Store", [("app", col("app_viste_scheda"))]),
              ("Download nuovi", [("app", col("app_primi_download"))])]
-    return {"dal": giorni[-1].isoformat(), "al": fino_a.isoformat(),
-            "passi": [{"passo": nome, "parti": [{"fonte": f, "valore": v} for f, v in parti],
-                       "totale": sum(v for _, v in parti if v is not None) if any(v is not None for _, v in parti) else None}
-                      for nome, parti in passi]}
+    out = [{"passo": nome, "parti": [{"fonte": f, "valore": v} for f, v in parti],
+            "totale": sum(v for _, v in parti if v is not None) if any(v is not None for _, v in parti) else None}
+           for nome, parti in passi]
+    out[1]["parti"][1]["nome"] = "visite al profilo Instagram"
+    out[1]["parti"][2]["nome"] = "clic delle inserzioni verso il sito"
+    # Chi clicca e chi visita non sono le stesse persone (più di metà delle visite non ha provenienza):
+    # tra questi due passi la pagina non scrive «ne restano N su 100».
+    out[2]["senza_confronto"] = True
+    if visite:
+        out[2]["parti"], out[2]["totale"] = visite, sum(v["valore"] for v in visite)
+    return {"dal": giorni[-1].isoformat(), "al": fino_a.isoformat(), "passi": out}
 
 
 def _destinazione(radice_dati, fino_a, n=7):
@@ -305,7 +347,7 @@ def dati(radice_dati, oggi, coda=None):
         "consigli": regole.consigli(contesto, soglie, oggi),
         "temi": regole.temi_tabella(contesto, soglie, oggi),
         "rubriche": leggi_json(TEMI) or [],  # la pagina riconosce con le stesse regole la rubrica dei post in programma
-        "imbuto": {str(n): _imbuto(conteggi, cartella_ads, ieri, n) for n in (7, 28)},
+        "imbuto": {str(n): _imbuto(conteggi, cartella_ads, ieri, n, os.path.join(radice_dati, "cloudflare")) for n in (7, 28)},
         "prov": [{"provenienza": k, "visite": v} for k, v in prov],
         "ai": [{"assistente": k, "visite": v} for k, v in ai],
         "app": _app_store(os.path.join(radice_dati, "app-store"), giorni),
