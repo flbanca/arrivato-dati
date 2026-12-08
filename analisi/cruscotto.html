@@ -234,6 +234,7 @@ h2{font:700 21px/1.25 "Sora","Manrope",sans-serif;letter-spacing:-.01em;margin:0
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--hair)}
 tr:last-child td{border-bottom:0}
+td .sub{display:block;color:var(--ink-mute);font-size:12px;font-weight:500;margin-top:2px}
 th{font-size:13px;font-weight:700;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.06em}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.p{color:var(--ink-mute);font-size:14px}
@@ -304,7 +305,7 @@ footer a{color:var(--on-bd-accent)}
 </section>
 
 <section class="card" data-fonte="inserzioni">
-<h2>Dove rendono i soldi delle inserzioni</h2>
+<h2>Che cosa hanno portato le inserzioni</h2>
 <p class="note" id="adsnote"></p>
 <div id="ads"></div>
 </section>
@@ -401,8 +402,8 @@ const disegnaKpi = (n) => {
     kpi(sv ? nf(sv.valore) : "n.d.", "visite al sito", sv ? `${nf(sp ? sp.valore : null)} pagine viste` : "nessun giorno ancora", "sito", confronto(sv, n)),
     kpi(fo ? nf(fo.valore) : "n.d.", "follower su Instagram", fo ? `al ${gm(fo.al)}${vp ? ` · ${nf(vp.valore)} visite al profilo, ${nf(tl ? tl.valore : 0)} tocchi sul link` : ""}` : "", "instagram", foDelta),
     kpi(cpc && cpc.valore != null ? eur(cpc.valore) : "n.d.", "costo per clic delle inserzioni",
-      spe ? `${eur(spe.valore)} spesi, ${nf(cl ? cl.valore : 0)} clic` : "in arrivo da Meta", "inserzioni", confronto(cpc, n, { soldi: true, giuMeglio: true })),
-    kpi(dl ? nf(dl.valore) : "n.d.", "download nuovi dall'App Store", dl ? `${nf(av ? av.valore : 0)} visite alla scheda` : "in arrivo da Apple", "app", dalLancio()),
+      spe ? `${eur(spe.valore)} spesi, ${nf(cl ? cl.valore : 0)} clic di ogni tipo` : "in arrivo da Meta", "inserzioni", confronto(cpc, n, { soldi: true, giuMeglio: true })),
+    kpi(dl ? nf(dl.valore) : "n.d.", "download nuovi dall'App Store", dl ? `${tra(dl)} · ${nf(av ? av.valore : 0)} visite alla scheda` : "in arrivo da Apple", "app", dalLancio()),
   ].join("");
   const giorni = gi ? Math.min(n, gi.giorni) : n, [conf] = confronto(gi, n);
   document.getElementById("kicker").textContent = n === 7 ? "L'ultima settimana" : "Le ultime 4 settimane";
@@ -420,16 +421,16 @@ const disegnaImbuto = (n) => {
   const max = Math.max(1, ...I.passi.map((p) => p.totale || 0));
   let prima = null, h = "";
   I.passi.forEach((p) => {
-    if (p.totale != null && prima && p.totale > 0 && p.totale < prima) h += `<div class="salto">${prima / p.totale >= 2 ? `ne resta 1 su ${nf(Math.round(prima / p.totale))}` : `ne restano ${Math.round(p.totale / prima * 100)} su 100`}</div>`;
+    if (!p.senza_confronto && p.totale != null && prima && p.totale > 0 && p.totale < prima) h += `<div class="salto">${prima / p.totale >= 2 ? `ne resta 1 su ${nf(Math.round(prima / p.totale))}` : `ne restano ${Math.round(p.totale / prima * 100)} su 100`}</div>`;
     const piene = p.parti.filter((x) => x.valore != null);
     const barra = p.totale == null ? `<div class="barra vuota"></div>`
-      : `<div class="barra">${piene.map((x) => `<i class="${esc(x.fonte)}" style="width:${(x.valore / max * 100).toFixed(2)}%" title="${esc(NOMI_FONTE[x.fonte] || x.fonte)}: ${esc(nf(x.valore))}"></i>`).join("")}</div>`;
-    const parti = p.totale == null ? "Apple non ha ancora mandato i numeri." : p.parti.length > 1 ? p.parti.map((x) => `${NOMI_FONTE[x.fonte] || x.fonte} ${x.valore == null ? "n.d." : nf(x.valore)}`).join(" · ") : "";
+      : `<div class="barra">${piene.map((x) => `<i class="${esc(x.fonte)}" style="width:${(x.valore / max * 100).toFixed(2)}%" title="${esc(x.nome || NOMI_FONTE[x.fonte] || x.fonte)}: ${esc(nf(x.valore))}"></i>`).join("")}</div>`;
+    const parti = p.totale == null ? "Apple non ha ancora mandato i numeri." : p.parti.length > 1 ? p.parti.map((x) => `${x.nome || NOMI_FONTE[x.fonte] || x.fonte} ${x.valore == null ? "n.d." : nf(x.valore)}`).join(" · ") : "";
     h += `<div class="passo"><div class="testa"><span>${esc(p.passo)}</span><span class="v">${p.totale == null ? "n.d." : esc(nf(p.totale))}</span></div>${barra}<div class="parti">${esc(parti)}</div></div>`;
     if (p.totale != null) prima = p.totale;
   });
   document.getElementById("imbuto").innerHTML = h;
-  document.getElementById("imbnote").textContent = `Dal ${gm(I.dal)} al ${gm(I.al)}: quanti ci hanno visto, quanti hanno cliccato, quanti sono arrivati al sito e all'app. I numeri vengono da fonti diverse: danno l'ordine di grandezza, non seguono le stesse persone.`;
+  document.getElementById("imbnote").textContent = `Dal ${gm(I.dal)} al ${gm(I.al)}: quanti ci hanno visto, quanti hanno cliccato, quanti sono arrivati al sito e all'app. I numeri vengono da fonti diverse: danno l'ordine di grandezza, non seguono le stesse persone. Le visite «dirette e altre» arrivano senza provenienza, quindi non si sa chi le ha portate.`;
 };
 document.querySelectorAll(".periodo button").forEach((b) => b.addEventListener("click", () => disegnaKpi(+b.dataset.n)));
 disegnaKpi(7);
@@ -587,11 +588,17 @@ righe("appcamp", APP.campagne.map((r) => ({ ...r, v: r.viste })), (r) => esc(SEZ
 // Inserzioni: per campagna, spesa e costo per clic. Il costo per clic è spesa diviso clic, come lo calcola Meta.
 // Inserzioni: il costo per clic di ogni campagna contro la media dell'account (la riga verticale).
 // Con pochi clic il costo per clic salta: quelle campagne hanno il numero ma non la barra, e non fanno la scala.
-const conBarra = (c) => c.cpc != null && /media$/.test(c.verdetto || "");
-const maxC = Math.max(0.01, ADS.media_cpc || 0, ...ADS.campagne.filter(conBarra).map((c) => c.cpc));
-document.getElementById("ads").innerHTML = ADS.campagne.map((c) => `<div class="mrow"><div class="name">${esc(c.campagna || "Senza nome")}<span class="sub">${esc(c.dal === c.al ? gm(c.dal) : `${gm(c.dal)}–${gm(c.al)}`)} · ${esc(eur(c.spesa))} · ${esc(nf(c.clic))} clic</span></div><div class="track">${conBarra(c) ? `<div class="fill" style="width:${(c.cpc / maxC * 100).toFixed(1)}%"></div>` : ""}${ADS.media_cpc ? `<div class="media" style="left:${(ADS.media_cpc / maxC * 100).toFixed(1)}%"></div>` : ""}</div><div class="num">${c.cpc == null ? "–" : esc(eur(c.cpc))}<span>${esc(c.verdetto || "")}</span></div></div>`).join("");
-document.getElementById("adsnote").innerHTML = ADS.campagne.length
-  ? `Quanto è costato ogni clic, campagna per campagna. <span class="riga-media"><i></i>La riga verticale è la media di tutte: ${ADS.media_cpc ? esc(eur(ADS.media_cpc)) : "n.d."}.</span> Con meno di 20 clic il costo cambia troppo da un giorno all'altro: c'è il numero ma non la barra.`
+// Inserzioni: una riga per campagna con quello che ha speso e quello che ha portato, nella misura che le spetta.
+const COSA = { sito: ["clic verso il sito", "a clic"], pagina: ["clic verso la Pagina o il profilo", "a clic"], interazioni: ["tra «mi piace», commenti e condivisioni", "l'una"] };
+const rigaAds = (c) => {
+  const r = c.risultato || {}, cosa = COSA[r.tipo];
+  return `<tr><td>${esc(c.campagna || "Senza nome")}<span class="sub">${esc(c.dal === c.al ? gm(c.dal) : `dal ${gm(c.dal)} al ${gm(c.al)}`)}</span></td>`
+    + `<td class="r">${esc(eur(c.spesa))}</td><td>${cosa ? `<b>${esc(nf(r.n))}</b> ${esc(cosa[0])}` : "niente che si possa contare"}</td>`
+    + `<td class="r">${cosa ? `${esc(eur(r.costo))} ${esc(cosa[1])}${r.n < 20 ? `<span class="sub">ancora troppo pochi per fidarsi</span>` : ""}` : "–"}</td></tr>`;
+};
+document.getElementById("ads").innerHTML = ADS.campagne.length ? `<div class="scroll"><table><thead><tr><th>Inserzione</th><th class="r">Spesa</th><th>Che cosa ha portato</th><th class="r">Quanto è costato</th></tr></thead><tbody>${[...ADS.campagne].sort((x, y) => y.al.localeCompare(x.al) || y.spesa - x.spesa).map(rigaAds).join("")}</tbody></table></div>` : "";
+document.getElementById("adsnote").textContent = ADS.campagne.length
+  ? "Ogni inserzione con quello che ha speso e quello che ha portato, dalla più recente. Il costo è la spesa divisa per il risultato. Non tutte cercano la stessa cosa: un clic verso il sito e un «mi piace» non si confrontano tra loro."
   : "Non ci sono ancora numeri sulle inserzioni.";
 
 // Calendario: la coda dei post letta dal sito a ogni apertura, così è sempre quella di oggi.

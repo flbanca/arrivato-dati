@@ -90,12 +90,12 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual(ads["sette"], {"dal": "2026-12-03", "al": "2026-12-04", "spesa": 5.4, "clic": 6, "impressioni": 800, "cpc": 0.9})
         self.assertEqual(ads["campagne"], [
             {"campagna": "Gita", "spesa": 3.5, "impressioni": 900, "clic": 10, "clic_link": 3, "interazioni": 0, "cpc": 0.35, "dal": "2026-11-25", "al": "2026-12-03",
-             "verdetto": "troppo pochi clic"},  # 10 clic: sotto i 20
+             "verso_pagina": False, "risultato": {"tipo": "sito", "n": 3, "costo": 1.17}, "verdetto": "troppo pochi clic"},  # 10 clic: sotto i 20
             {"campagna": "Natale", "spesa": 3.0, "impressioni": 300, "clic": 0, "clic_link": 0, "interazioni": 0, "cpc": None, "dal": "2026-12-04", "al": "2026-12-04",
-             "verdetto": "nessun clic"},
+             "verso_pagina": False, "risultato": {"tipo": None, "n": 0, "costo": None}, "verdetto": "nessun clic"},
             # 11 reazioni e 1 condivisione: non si giudica dai clic. I totali di Meta (post_engagement) non si sommano.
             {"campagna": "Weekend", "spesa": 0.9, "impressioni": 100, "clic": 0, "clic_link": 0, "interazioni": 12, "cpc": None,
-             "dal": "2026-12-04", "al": "2026-12-04", "verdetto": "cercava interazioni, non clic"}])
+             "dal": "2026-12-04", "al": "2026-12-04", "verso_pagina": False, "risultato": {"tipo": "interazioni", "n": 12, "costo": 0.07}, "verdetto": "cercava interazioni, non clic"}])
         self.assertEqual(ads["media_cpc"], 0.74)  # 7,40 € / 10 clic
         self.assertEqual(ads["giorni"], [{"data": "2026-11-25", "spesa": 2.0}, {"data": "2026-12-03", "spesa": 1.5}, {"data": "2026-12-04", "spesa": 3.9}])
         s = {"ads_spesa_min": 3.0, "ads_clic_min": 20}
@@ -136,7 +136,21 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual((i["dal"], i["al"]), ("2026-11-28", "2026-12-04"))
         self.assertEqual(i["passi"][0], {"passo": "Ci hanno visto", "totale": 148 + 580 + 300, "parti": [
             {"fonte": "google", "valore": 148}, {"fonte": "instagram", "valore": 580}, {"fonte": "inserzioni", "valore": 300}]})
-        self.assertEqual([p["totale"] for p in i["passi"]], [1028, 4 + 18 + 5, 54, None, None])  # App Store senza dati: non zero
+        # Le visite al sito sono divise per provenienza e non si confrontano con i clic: non sono le stesse persone.
+        self.assertEqual([p["totale"] for p in i["passi"]], [1028, 4 + 18 + 5, 6, None, None])  # App Store senza dati: non zero
+        self.assertEqual(i["passi"][2], {"passo": "Visite al sito", "totale": 6, "senza_confronto": True, "parti": [
+            {"fonte": "google", "valore": 0, "nome": "da Google"}, {"fonte": "instagram", "valore": 2, "nome": "da Facebook e Instagram"},
+            {"fonte": "sito", "valore": 4, "nome": "dirette e altre"}]})
+        self.assertEqual([x.get("nome") for x in i["passi"][1]["parti"]], [None, "visite al profilo Instagram", "clic delle inserzioni verso il sito"])
+
+    def test_imbuto_senza_le_promozioni_della_pagina(self):
+        # «Promozione di www.fb.com/…» porta alla Pagina Facebook: i suoi clic non sono clic verso il sito.
+        d = f"{self.r}/dati"
+        riga = lambda c, li: {"annuncio": "A", "campagna": c, "id": "1", "spesa": 1.0, "impressioni": 100, "copertura": 90, "clic": li, "clic_link": li, "azioni": {}}
+        scrivi_json(f"{d}/inserzioni/2026-12-04.json", {"data": "2026-12-04", "valuta": "EUR", "righe": [
+            riga("[01/12/2026] Promozione di www.fb.com/61596681000996", 62), riga("[01/12/2026] Promozione di Arrivato.app", 3),
+            riga("Download iOS dicembre", 13)]})
+        self.assertEqual(cruscotto._ads_giorno(f"{d}/inserzioni", dt.date(2026, 12, 4)), {"impressioni": 300, "clic_link": 13})
 
     def test_post_sponsorizzati_e_temi(self):
         d = f"{self.r}/dati"
