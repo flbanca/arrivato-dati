@@ -58,9 +58,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 6,
+          "impressioni": 16,
           "page": "https://arriva-to.it/",
-          "posizione": 6.67,
+          "posizione": 6.5,
           "query": "arrivi in fermata"
         },
         {
@@ -68,9 +68,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 1,
+          "impressioni": 3,
           "page": "https://arriva-to.it/",
-          "posizione": 5.0,
+          "posizione": 4.33,
           "query": "arrivi in fermata tempo reale"
         },
         {
@@ -78,9 +78,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 4,
+          "impressioni": 5,
           "page": "https://arriva-to.it/",
-          "posizione": 4.5,
+          "posizione": 4.6,
           "query": "arrivo in fermata"
         },
         {
@@ -207,10 +207,10 @@
       "pagine": [
         {
           "clic": 1,
-          "ctr": 0.0175,
-          "impressioni": 57,
+          "ctr": 0.0139,
+          "impressioni": 72,
           "page": "https://arriva-to.it/",
-          "posizione": 8.68
+          "posizione": 8.22
         },
         {
           "clic": 1,
@@ -236,9 +236,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 13,
+          "impressioni": 14,
           "page": "https://arriva-to.it/come-arrivare/",
-          "posizione": 8.69
+          "posizione": 8.36
         },
         {
           "clic": 0,
@@ -250,9 +250,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 15,
+          "impressioni": 16,
           "page": "https://arriva-to.it/come-arrivare/musei/",
-          "posizione": 8.6
+          "posizione": 8.69
         },
         {
           "clic": 0,

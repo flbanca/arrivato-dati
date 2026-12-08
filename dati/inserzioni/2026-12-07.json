@@ -1,0 +1,65 @@
+{
+  "data": "2026-12-07",
+  "righe": [
+    {
+      "annuncio": "B · Avviso quando scendere",
+      "azioni": {
+        "landing_page_view": 3,
+        "link_click": 8,
+        "omni_landing_page_view": 3,
+        "onsite_conversion.post_net_like": 1,
+        "page_engagement": 55,
+        "post_engagement": 55,
+        "post_interaction_gross": 1,
+        "post_interaction_net": 1,
+        "post_reaction": 1,
+        "video_view": 46
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 13,
+      "clic_link": 8,
+      "copertura": 152,
+      "id": "52561580692771",
+      "impressioni": 167,
+      "spesa": 0.4
+    },
+    {
+      "annuncio": "Post di Instagram: Arrivato? Fallo sapere....",
+      "azioni": {
+        "onsite_conversion.post_net_like": 1,
+        "onsite_conversion.post_unlike": 1,
+        "page_engagement": 2,
+        "post_engagement": 2,
+        "post_interaction_gross": 2,
+        "post_interaction_net": 1,
+        "post_reaction": 2
+      },
+      "campagna": "Post di Instagram: Arrivato? Fallo sapere....",
+      "clic": 1,
+      "clic_link": 0,
+      "copertura": 9,
+      "id": "52561687097171",
+      "impressioni": 10,
+      "spesa": 0.26
+    },
+    {
+      "annuncio": "A · Attesa alla fermata",
+      "azioni": {
+        "landing_page_view": 5,
+        "link_click": 5,
+        "omni_landing_page_view": 5,
+        "page_engagement": 32,
+        "post_engagement": 32,
+        "video_view": 27
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 5,
+      "clic_link": 5,
+      "copertura": 92,
+      "id": "52561575443571",
+      "impressioni": 99,
+      "spesa": 0.21
+    }
+  ],
+  "valuta": "EUR"
+}
