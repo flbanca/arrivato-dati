@@ -68,9 +68,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 15,
+          "impressioni": 16,
           "page": "https://arriva-to.it/",
-          "posizione": 3.87,
+          "posizione": 3.81,
           "query": "arrivo in fermata"
         },
         {
@@ -137,6 +137,16 @@
           "clic": 0,
           "country": "ita",
           "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 46.0,
+          "query": "orari metro di torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
           "device": "MOBILE",
           "impressioni": 2,
           "page": "https://arriva-to.it/",
@@ -187,80 +197,115 @@
       "pagine": [
         {
           "clic": 2,
-          "ctr": 0.25,
-          "impressioni": 8,
+          "ctr": 0.2222,
+          "impressioni": 9,
           "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
-          "posizione": 6.88
+          "posizione": 7.78
         },
         {
           "clic": 1,
-          "ctr": 0.25,
-          "impressioni": 4,
+          "ctr": 1.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/eventi/sfera-ebbasta-inalpi-arena-30-gennaio-2027.html",
+          "posizione": 16.0
+        },
+        {
+          "clic": 1,
+          "ctr": 0.2,
+          "impressioni": 5,
           "page": "https://arriva-to.it/eventi/villaggio-di-natale-2026.html",
-          "posizione": 8.0
+          "posizione": 8.6
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 208,
+          "impressioni": 211,
           "page": "https://arriva-to.it/",
-          "posizione": 6.5
+          "posizione": 6.64
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 6,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/accessibilita.html",
+          "posizione": 6.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 7,
           "page": "https://arriva-to.it/come-arrivare/",
+          "posizione": 8.86
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 23,
+          "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
+          "posizione": 8.57
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 11,
+          "page": "https://arriva-to.it/come-arrivare/musei/",
+          "posizione": 7.91
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 7,
+          "page": "https://arriva-to.it/come-arrivare/parchi/",
+          "posizione": 9.43
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/come-arrivare/zona/ovest/",
           "posizione": 9.5
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 22,
-          "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
-          "posizione": 8.5
-        },
-        {
-          "clic": 0,
-          "ctr": 0.0,
-          "impressioni": 10,
-          "page": "https://arriva-to.it/come-arrivare/musei/",
-          "posizione": 8.0
-        },
-        {
-          "clic": 0,
-          "ctr": 0.0,
-          "impressioni": 6,
-          "page": "https://arriva-to.it/come-arrivare/parchi/",
-          "posizione": 9.67
-        },
-        {
-          "clic": 0,
-          "ctr": 0.0,
-          "impressioni": 1,
-          "page": "https://arriva-to.it/come-arrivare/zona/ovest/",
-          "posizione": 10.0
-        },
-        {
-          "clic": 0,
-          "ctr": 0.0,
-          "impressioni": 1,
+          "impressioni": 2,
           "page": "https://arriva-to.it/eventi/",
-          "posizione": 10.0
+          "posizione": 6.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/eventi/anna-inalpi-arena-15-dicembre-2026.html",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 5,
+          "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-09-dicembre-2026.html",
+          "posizione": 7.2
         },
         {
           "clic": 0,
           "ctr": 0.0,
           "impressioni": 1,
-          "page": "https://arriva-to.it/eventi/anna-inalpi-arena-15-dicembre-2026.html",
-          "posizione": 5.0
+          "page": "https://arriva-to.it/eventi/irama-inalpi-arena-21-dicembre-2026.html",
+          "posizione": 12.0
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 4,
-          "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-09-dicembre-2026.html",
-          "posizione": 5.5
+          "impressioni": 1,
+          "page": "https://arriva-to.it/locali/",
+          "posizione": 3.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/privacy.html",
+          "posizione": 4.0
         }
       ]
     },
