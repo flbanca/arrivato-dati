@@ -169,6 +169,16 @@
           "ctr": 0.0,
           "device": "DESKTOP",
           "impressioni": 1,
+          "page": "https://arriva-to.it/locali/",
+          "posizione": 66.0,
+          "query": "new prosit coffee & drinks"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
           "page": "https://arriva-to.it/",
           "posizione": 41.0,
           "query": "orari della metropolitana di torino"

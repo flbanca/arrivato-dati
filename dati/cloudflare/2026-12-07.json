@@ -98,19 +98,19 @@
       "visite": 4
     },
     {
-      "dispositivo": "desktop",
-      "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
-      "provenienza": "www.google.com",
-      "visite": 1
-    },
-    {
       "dispositivo": "mobile",
       "paese": "IT",
       "pagine_viste": 1,
       "percorso": "/eventi/villaggio-di-natale-2026.html",
       "provenienza": "arrivato.flbanca.it",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
+      "provenienza": "www.google.com",
       "visite": 1
     },
     {
