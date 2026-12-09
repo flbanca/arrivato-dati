@@ -1,0 +1,83 @@
+{
+  "data": "2026-12-08",
+  "righe": [
+    {
+      "annuncio": "B · Avviso quando scendere",
+      "azioni": {
+        "landing_page_view": 24,
+        "link_click": 29,
+        "omni_landing_page_view": 24,
+        "onsite_conversion.post_net_like": 1,
+        "onsite_conversion.post_net_save": 1,
+        "onsite_conversion.post_save": 1,
+        "page_engagement": 189,
+        "post_engagement": 189,
+        "post_interaction_gross": 2,
+        "post_interaction_net": 2,
+        "post_reaction": 1,
+        "video_view": 158
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 42,
+      "clic_link": 29,
+      "copertura": 646,
+      "id": "52561580692771",
+      "impressioni": 718,
+      "spesa": 2.51
+    },
+    {
+      "annuncio": "Post di Instagram: Gita in tram della domenica:...",
+      "azioni": {
+        "link_click": 10,
+        "onsite_conversion.post_net_like": 2,
+        "page_engagement": 12,
+        "post_engagement": 12,
+        "post_interaction_gross": 2,
+        "post_interaction_net": 2,
+        "post_reaction": 2
+      },
+      "campagna": "Post di Instagram: Gita in tram della domenica:...",
+      "clic": 12,
+      "clic_link": 10,
+      "copertura": 319,
+      "id": "52561684203571",
+      "impressioni": 362,
+      "spesa": 1.88
+    },
+    {
+      "annuncio": "Post di Instagram: Arrivato? Fallo sapere....",
+      "azioni": {
+        "onsite_conversion.post_net_like": 3,
+        "page_engagement": 4,
+        "post_engagement": 4,
+        "post_interaction_gross": 3,
+        "post_interaction_net": 3,
+        "post_reaction": 3,
+        "video_view": 1
+      },
+      "campagna": "Post di Instagram: Arrivato? Fallo sapere....",
+      "clic": 0,
+      "clic_link": 0,
+      "copertura": 87,
+      "id": "52561687097171",
+      "impressioni": 94,
+      "spesa": 0.71
+    },
+    {
+      "annuncio": "A · Attesa alla fermata",
+      "azioni": {
+        "page_engagement": 8,
+        "post_engagement": 8,
+        "video_view": 8
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 0,
+      "clic_link": 0,
+      "copertura": 35,
+      "id": "52561575443571",
+      "impressioni": 36,
+      "spesa": 0.11
+    }
+  ],
+  "valuta": "EUR"
+}

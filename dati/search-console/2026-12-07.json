@@ -48,9 +48,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 140,
+          "impressioni": 149,
           "page": "https://arriva-to.it/",
-          "posizione": 6.59,
+          "posizione": 6.47,
           "query": "arrivi in fermata"
         },
         {
@@ -58,9 +58,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 4,
+          "impressioni": 5,
           "page": "https://arriva-to.it/",
-          "posizione": 4.25,
+          "posizione": 4.8,
           "query": "arrivi in fermata tempo reale"
         },
         {
@@ -197,10 +197,10 @@
       "pagine": [
         {
           "clic": 2,
-          "ctr": 0.2222,
-          "impressioni": 9,
+          "ctr": 0.1667,
+          "impressioni": 12,
           "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
-          "posizione": 7.78
+          "posizione": 6.75
         },
         {
           "clic": 1,
@@ -211,17 +211,17 @@
         },
         {
           "clic": 1,
-          "ctr": 0.2,
-          "impressioni": 5,
+          "ctr": 0.1667,
+          "impressioni": 6,
           "page": "https://arriva-to.it/eventi/villaggio-di-natale-2026.html",
-          "posizione": 8.6
+          "posizione": 8.17
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 212,
+          "impressioni": 224,
           "page": "https://arriva-to.it/",
-          "posizione": 6.66
+          "posizione": 6.58
         },
         {
           "clic": 0,
@@ -240,16 +240,16 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 23,
+          "impressioni": 24,
           "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
-          "posizione": 8.57
+          "posizione": 8.62
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 11,
+          "impressioni": 16,
           "page": "https://arriva-to.it/come-arrivare/musei/",
-          "posizione": 7.91
+          "posizione": 8.62
         },
         {
           "clic": 0,
@@ -282,9 +282,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 5,
+          "impressioni": 6,
           "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-09-dicembre-2026.html",
-          "posizione": 7.2
+          "posizione": 6.5
         },
         {
           "clic": 0,
@@ -326,10 +326,20 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 6,
+          "impressioni": 7,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 7.17,
+          "posizione": 7.14,
           "query": "gtt arrivi in fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 8.0,
+          "query": "gtt fermata in tempo reale"
         },
         {
           "clic": 0,
@@ -356,9 +366,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 12,
+          "impressioni": 14,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 8.5
+          "posizione": 8.36
         }
       ]
     }

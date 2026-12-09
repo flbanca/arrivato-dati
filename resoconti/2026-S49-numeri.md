@@ -77,12 +77,12 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|
 | 30/11 | REELS | 2026-11-30-reel-avviso | 7 | 38 (mediana 38) | 39 | 0 | 0 |
-| 1/12 | FEED | 2026-12-01-scendi-qui | 7 | 28 (mediana 28,5) | 47 | 0 | 0 |
-| 2/12 | FEED | 2026-12-02-ricerca | 6 | 31 (provvisorio) | 56 | 0 | 0 |
+| 1/12 | FEED | 2026-12-01-scendi-qui | 7 | 28 (mediana 29) | 47 | 0 | 0 |
+| 2/12 | FEED | 2026-12-02-ricerca | 7 | 35 (mediana 29) | 62 | 0 | 0 |
 | 4/12 | STORY | https://www.instagram.com/stories/arrivato.app/4044701001318828227 | 1 | 15 (provvisorio) | 18 | n.d. | 0 |
-| 5/12 | FEED | 2026-12-04-weekend | 3 | 23 (provvisorio) | 46 | 1 | 0 |
-| 6/12 | FEED | 2026-12-06-musei-reali | 2 | 12 (provvisorio) | 23 | 0 | 0 |
-| 6/12 | FEED | 2026-12-06-gita-15-superga | 2 | 14 (provvisorio) | 32 | 0 | 0 |
+| 5/12 | FEED | 2026-12-04-weekend | 4 | 27 (provvisorio) | 56 | 1 | 0 |
+| 6/12 | FEED | 2026-12-06-musei-reali | 3 | 17 (provvisorio) | 30 | 0 | 0 |
+| 6/12 | FEED | 2026-12-06-gita-15-superga | 3 | 18 (provvisorio) | 41 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -91,14 +91,14 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|
 | 23/11 | REELS | 2026-12-05-reel-segui-il-viaggio | 12 | 88 (mediana 38) | 117 | 0 | 1 |
-| 24/11 | FEED | 2026-11-25-filmfestival | 11 | 114 (mediana 28,5) | 189 | 0 | 1 |
-| 25/11 | FEED | 2026-11-25-corteo-nudm | 10 | 124 (mediana 28,5) | 187 | 0 | 1 |
+| 24/11 | FEED | 2026-11-25-filmfestival | 11 | 114 (mediana 29) | 189 | 0 | 1 |
+| 25/11 | FEED | 2026-11-25-corteo-nudm | 10 | 124 (mediana 29) | 187 | 0 | 1 |
 | 26/11 | REELS | 2026-11-25-reel-vicino | 9 | 22 (mediana 38) | 29 | 0 | 0 |
-| 27/11 | FEED | 2026-11-24-scendi-qui | 8 | 18 (mediana 28,5) | 32 | 0 | 0 |
-| 27/11 | FEED | 2026-11-26-nuovo-in-citta | 8 | 21 (mediana 28,5) | 40 | 0 | 0 |
-| 28/11 | FEED | 2026-11-28-maratona | 7 | 19 (mediana 28,5) | 31 | 0 | 0 |
-| 28/11 | FEED | 2026-11-21-stelle | 7 | 144 (mediana 28,5) | 181 | 0 | 1 |
-| 29/11 | FEED | 2026-11-29-panettoni | 7 | 23 (mediana 28,5) | 34 | 0 | 0 |
+| 27/11 | FEED | 2026-11-24-scendi-qui | 8 | 18 (mediana 29) | 32 | 0 | 0 |
+| 27/11 | FEED | 2026-11-26-nuovo-in-citta | 8 | 21 (mediana 29) | 40 | 0 | 0 |
+| 28/11 | FEED | 2026-11-28-maratona | 7 | 19 (mediana 29) | 31 | 0 | 0 |
+| 28/11 | FEED | 2026-11-21-stelle | 7 | 144 (mediana 29) | 181 | 0 | 1 |
+| 29/11 | FEED | 2026-11-29-panettoni | 7 | 23 (mediana 29) | 34 | 0 | 0 |
 
 ## Facebook (30/11–6/12)
 
@@ -106,10 +106,10 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 |---|---|---|---|---|---|
 | 30/11 | https://www.facebook.com/reel/1694736988829982/ | 7 | 0 | 0 | 0 |
 | 1/12 | 2026-12-01-scendi-qui | 7 | 0 | 0 | 0 |
-| 2/12 | 2026-12-02-ricerca | 6 | 0 | 0 | 0 |
-| 5/12 | 2026-12-04-weekend | 3 | 0 | 0 | 0 |
-| 6/12 | 2026-12-06-musei-reali | 2 | 0 | 0 | 0 |
-| 6/12 | 2026-12-06-gita-15-superga | 2 | 0 | 0 | 0 |
+| 2/12 | 2026-12-02-ricerca | 7 | 0 | 0 | 0 |
+| 5/12 | 2026-12-04-weekend | 4 | 0 | 0 | 0 |
+| 6/12 | 2026-12-06-musei-reali | 3 | 0 | 0 | 0 |
+| 6/12 | 2026-12-06-gita-15-superga | 3 | 0 | 0 | 0 |
 
 ## Sito (30/11–6/12)
 

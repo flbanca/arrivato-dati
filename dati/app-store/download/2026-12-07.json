@@ -1,0 +1,72 @@
+{
+  "data": "2026-12-07",
+  "elaborato": "2026-12-08",
+  "righe": [
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "App Store browse",
+      "conteggi": 4
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "App Store search",
+      "conteggi": 18
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "App referrer",
+      "conteggi": 22
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "Web referrer",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "First-time download",
+      "Source Type": "App Store browse",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "First-time download",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "First-time download",
+      "Source Type": "App referrer",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPad",
+      "Download Type": "Manual update",
+      "Source Type": "App Store search",
+      "conteggi": 2
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Manual update",
+      "Source Type": "App Store search",
+      "conteggi": 4
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Manual update",
+      "Source Type": "App referrer",
+      "conteggi": 4
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Redownload",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    }
+  ]
+}
