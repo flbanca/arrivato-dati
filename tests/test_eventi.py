@@ -42,9 +42,11 @@ class PaginaEventi(unittest.TestCase):
             for vietato in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write"):
                 self.assertFalse(vietato in testo, f"{vietato} in {nome}")
 
-    def test_la_pagina_dei_numeri_la_collega(self):
+    def test_la_pagina_non_e_collegata_ne_indicizzata(self):
+        # Scelta della proprietaria (9/12/2026): la pagina resta pubblica ma non si mostra in giro.
+        self.assertIn('<meta name="robots" content="noindex">', self.html)
         for percorso in (("analisi", "cruscotto.html"), ("docs", "index.html")):
-            self.assertIn('<a href="eventi.html">Eventi in città</a>', leggi(*percorso), percorso)
+            self.assertNotIn("eventi.html", leggi(*percorso), percorso)
 
 
 @unittest.skipUnless(shutil.which("node"), "node non c'è: i test di docs/eventi.test.mjs girano nel workflow")
