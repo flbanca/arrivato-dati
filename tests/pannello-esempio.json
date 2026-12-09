@@ -1,0 +1,26 @@
+{
+  "generato": "2026-12-09T18:00:00+01:00",
+  "impostazioni": {"citta": true, "in_home": 3},
+  "eventi": [
+    {"id": "villaggio-di-natale-2026", "nome": "Villaggio di Natale in piazza Castello", "categoria": "feste",
+     "fonte": "https://www.comune.torino.it/eventi/villaggio-natale", "ultimo_controllo": "2026-12-05",
+     "inizio": "2026-12-05T00:00:00+01:00", "fine": "2027-01-06T23:59:00+01:00",
+     "linee": ["11", "14", "29", "59", "63", "67"], "attivo": true, "citta": true, "citta_permessa": true,
+     "url": "https://arriva-to.it/eventi/villaggio-di-natale-2026.html"},
+    {"id": "apertura-biblioteca-centrale-11-dicembre-2026", "nome": "Apertura della nuova Biblioteca Centrale, 11-13 dicembre 2026", "categoria": "cultura",
+     "fonte": "https://bct.comune.torino.it/news/biblioteca-centrale", "ultimo_controllo": "2026-12-07",
+     "inizio": "2026-12-07T00:00:00+01:00", "fine": "2026-12-13T17:00:00+01:00",
+     "linee": ["9", "67"], "attivo": true, "citta": false, "citta_permessa": true,
+     "url": "https://arriva-to.it/eventi/apertura-biblioteca-centrale-11-dicembre-2026.html"},
+    {"id": "concerto-palazzetto-20-dicembre-2026", "nome": "Concerto al Palazzetto <dal vivo> & ospiti", "categoria": "concerti",
+     "fonte": null, "ultimo_controllo": null,
+     "inizio": "2026-12-20T18:00:00+01:00", "fine": "2026-12-20T23:59:00+01:00",
+     "linee": ["4", "10"], "attivo": false, "citta": false, "citta_permessa": false,
+     "url": "https://arriva-to.it/eventi/concerto-palazzetto-20-dicembre-2026.html"},
+    {"id": "mercatino-sant-ambrogio-2026", "nome": "Mercatino di Sant'Ambrogio", "categoria": "",
+     "fonte": "https://www.turismotorino.org/it/eventi/mercatino", "ultimo_controllo": "2026-12-01",
+     "inizio": "2026-12-06T09:00:00+01:00", "fine": "2026-12-08T20:00:00+01:00",
+     "linee": ["16"], "attivo": true, "citta": true, "citta_permessa": true,
+     "url": "https://arriva-to.it/eventi/mercatino-sant-ambrogio-2026.html"}
+  ]
+}
