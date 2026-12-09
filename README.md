@@ -41,3 +41,9 @@ Come leggerli:
 Il lunedì una sessione di Claude Code legge i numeri, `metodo.md` e `azioni.json`, e scrive `resoconti/AAAA-Sxx.md` con al massimo 5 azioni. Le istruzioni sono in `resoconti/istruzioni.md`. Le soglie sono in `analisi/soglie.json`.
 
 Per rifare i numeri di una settimana: `python -m analisi --settimana 2026-S49`.
+
+## Eventi in città
+
+`docs/eventi.html` è il pannello degli eventi che l'app mostra come consigli (https://flbanca.github.io/arrivato-dati/eventi.html). La pagina è pubblica ma non è collegata dalla pagina dei numeri e chiede ai motori di ricerca di non indicizzarla: dentro non c'è niente di privato, e chi non è la proprietaria non può cambiare niente. Non viene rigenerato: quando si apre legge `https://arriva-to.it/consigli/pannello.json`, l'elenco che il sito scrive a ogni build. Ogni pulsante apre su `flbanca/arrivato-app` una issue già compilata con l'etichetta `pannello`; il workflow del sito la applica solo se l'ha aperta l'account della proprietaria. La logica (link delle issue, gruppo «Finiti», date di Torino) sta in `docs/eventi.js`, con i test in `docs/eventi.test.mjs` (`node --test docs/eventi.test.mjs`) e un elenco di esempio in `tests/pannello-esempio.json`.
+
+Per provare la pagina in locale con un elenco salvato: si serve `docs/` con un server locale, si copia lì il file e si apre `http://localhost:8000/eventi.html?fonte=pannello.json`. Il parametro `fonte` vale solo su `localhost` o `127.0.0.1` e solo per file dello stesso indirizzo: online la pagina legge sempre il sito.

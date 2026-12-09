@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventi in città, arrivaTO</title>
+<meta name="description" content="Gli eventi che diventano consigli nell'app arrivaTO, con fonte, date e linee.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icona.png">
+<script>try{const t=localStorage.getItem("tema");if(t==="chiaro"||t==="scuro")document.documentElement.dataset.tema=t}catch(e){}</script>
+<style>
+/* Stessi token dell'app e del sito (docs/design/README.md nel repo flbanca/arrivato). */
+@font-face{font-family:"Manrope";src:url("fonts/manrope-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-800.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Sora";src:url("fonts/sora-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Sora";src:url("fonts/sora-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --ink:#0C1220;--ink-soft:#3A4050;--ink-mute:#5B5F6B;
+  --on-bd-mute:#3E4656;--on-bd-accent:#1442B0;
+  --accent:#1A6CFF;--accent-text:#0944C0;--tint:#E4ECFF;--good:#086A3C;
+  --tile-a:#2B6FFF;--tile-b:#1A56E0;
+  --bd-top:#E6EEFF;--bd-bottom:#C9D9F5;--blob-blue:#9DBDFF;--blob-lilac:#C7B3FF;--blob-sky:#A9DBFF;
+  --glass:rgba(255,255,255,.72);--rim:rgba(255,255,255,.95);--hair:rgba(0,0,0,.09);
+  --shadow:0 10px 30px rgba(16,32,64,.10);
+}
+/* Tema: automatico (segue il sistema), chiaro o scuro, scelto dal selettore in alto. */
+:root[data-tema=scuro]{color-scheme:dark;
+  --ink:#F5F5F7;--ink-soft:#D1D1D6;--ink-mute:#A1A1AA;
+  --on-bd-mute:#C4CCDF;--on-bd-accent:#A8C8FF;
+  --accent-text:#7AAAFF;--tint:#14284F;--good:#4ADE80;
+  --bd-top:#0A1224;--bd-bottom:#101C38;--blob-blue:#2048A8;--blob-lilac:#4A33A0;--blob-sky:#174F80;
+  --glass:rgba(28,32,44,.62);--rim:rgba(255,255,255,.10);--hair:rgba(255,255,255,.10);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+:root[data-tema=chiaro]{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-tema=chiaro]){color-scheme:dark;
+  --ink:#F5F5F7;--ink-soft:#D1D1D6;--ink-mute:#A1A1AA;
+  --on-bd-mute:#C4CCDF;--on-bd-accent:#A8C8FF;
+  --accent-text:#7AAAFF;--tint:#14284F;--good:#4ADE80;
+  --bd-top:#0A1224;--bd-bottom:#101C38;--blob-blue:#2048A8;--blob-lilac:#4A33A0;--blob-sky:#174F80;
+  --glass:rgba(28,32,44,.62);--rim:rgba(255,255,255,.10);--hair:rgba(255,255,255,.10);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}}
+@media (prefers-contrast:more){:root{--glass:#fff;--rim:var(--ink-mute)}:root[data-tema=scuro]{--glass:#1c202c}}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){:root:not([data-tema=chiaro]){--glass:#1c202c}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+:root{--tasto:#fff;--tasto-bordo:#B9C4DA}
+:root[data-tema=scuro]{--tasto:#1C2233;--tasto-bordo:#4A5570}
+@media (prefers-color-scheme:dark){:root:not([data-tema=chiaro]){--tasto:#1C2233;--tasto-bordo:#4A5570}}
+body{margin:0;min-height:100vh;font:500 17px/1.55 "Manrope","Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(700px 520px at 0% 0%,color-mix(in srgb,var(--blob-blue) 75%,transparent),transparent 70%),
+    radial-gradient(640px 640px at 100% 35%,color-mix(in srgb,var(--blob-lilac) 75%,transparent),transparent 70%),
+    radial-gradient(800px 500px at 30% 100%,color-mix(in srgb,var(--blob-sky) 75%,transparent),transparent 70%),
+    linear-gradient(180deg,var(--bd-top),var(--bd-bottom));
+  background-attachment:fixed;background-color:var(--bd-top)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px max(4vw,16px) 56px}
+a{color:var(--accent-text)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.brand{display:flex;align-items:center;gap:12px;font:700 20px/1 "Sora","Manrope",sans-serif;color:var(--ink);text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:10px;box-shadow:0 6px 18px rgba(26,108,255,.25)}
+.brand span{font:600 15px/1 "Manrope",sans-serif;color:var(--on-bd-mute)}
+.tema{display:inline-flex;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--shadow)}
+.tema button{display:grid;place-items:center;color:var(--on-bd-mute);background:none;border:0;border-radius:999px;width:44px;height:44px;padding:0;cursor:pointer}
+.tema svg{width:22px;height:22px;fill:currentColor}
+.tema button[aria-pressed=true]{background:linear-gradient(180deg,var(--tile-a),var(--tile-b));color:#fff}
+.destra{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kicker{font:800 14px/1 "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--on-bd-accent);margin:0 0 12px}
+.kicker a{color:inherit}
+h1{font:700 clamp(30px,4.6vw,46px)/1.1 "Sora","Manrope",sans-serif;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:19px;color:var(--on-bd-mute);margin:0 0 28px}
+.card{background:var(--glass);border:1px solid var(--rim);border-radius:24px;box-shadow:var(--shadow);padding:24px;
+  -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}
+section.card{margin-bottom:22px}
+h2{font:700 21px/1.25 "Sora","Manrope",sans-serif;letter-spacing:-.01em;margin:0 0 4px}
+.note{color:var(--ink-mute);font-size:14px;margin:0 0 16px}
+/* I tre riquadri delle impostazioni */
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
+@media(max-width:860px){.boxes{grid-template-columns:minmax(0,1fr)}}
+.box{padding:18px 20px}
+section.box{margin-bottom:0}
+.box h2{font:700 13px/1.3 "Manrope",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin:0}
+.box .val{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:10px;font-weight:800;font-size:17px}
+.box .note{margin:8px 0 0;line-height:1.45}
+.tasto{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--tasto-bordo);background:var(--tasto);color:var(--accent-text);font:700 14px/1.2 "Manrope",sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.tasto:hover{text-decoration:underline}
+.tasto[disabled]{color:var(--ink-mute);border-style:dashed;cursor:not-allowed;text-decoration:none}
+.numeri{display:flex;gap:8px;margin-top:10px}
+.numeri a,.numeri span{display:grid;place-items:center;min-width:48px;height:44px;border-radius:12px;font:800 16px/1 "Manrope",sans-serif;text-decoration:none}
+.numeri a{background:var(--tint);color:var(--accent-text)}
+.numeri a:hover{text-decoration:underline}
+.numeri span{background:linear-gradient(180deg,var(--tile-a),var(--tile-b));color:#fff}
+.stato{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.stato::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.stato.si{color:var(--good)}.stato.no{color:var(--ink-mute)}
+/* La tabella degli eventi; sul telefono ogni riga diventa una scheda. */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--hair)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:13px;font-weight:700;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.06em}
+td.evento{font-weight:800}
+td.evento a{color:var(--ink);text-decoration-color:var(--hair);text-underline-offset:3px}
+td.evento a:hover{text-decoration-color:currentColor}
+td .sub{display:block;color:var(--ink-mute);font-size:13px;font-weight:500;margin-top:3px}
+td.fonte{color:var(--ink-soft)}
+td.date{white-space:nowrap}
+.cella{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.perche{flex-basis:100%;color:var(--ink-mute);font-size:13px;line-height:1.35}
+.finiti{margin-top:6px}
+.finiti summary{font:700 15px/1 "Manrope",sans-serif;color:var(--accent-text);padding:14px 0;cursor:pointer}
+.vuoto{color:var(--ink-mute);font-size:15px;margin:8px 0 0}
+@media(max-width:760px){
+  .card{padding:18px}
+  table,tbody,tr,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  tr{padding:14px 0;border-bottom:1px solid var(--hair)}
+  tbody tr:last-child{border-bottom:0}
+  td{border:0;padding:4px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px}
+  td::before{content:attr(data-etichetta);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute);padding-top:3px}
+  td.evento{display:block;font-size:17px;padding-bottom:6px}
+  td.evento::before{content:none}
+  td.date{white-space:normal}
+}
+footer{margin-top:30px;color:var(--on-bd-mute);font-size:14px}
+footer p{margin:0 0 10px}
+footer a{color:var(--on-bd-accent)}
+#stato.errore{color:var(--ink);font-weight:700;font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="icona.png" alt="" width="40" height="40">arrivaTO <span>i numeri</span></a>
+  <div class="destra">
+  <div class="tema" role="group" aria-label="Tema"><button type="button" data-t="auto" aria-label="Tema automatico" title="Automatico"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M402-414h159l32 93q2 8 8.54 12 6.54 4 14.38 4 13.08 0 20.58-10.9 7.5-10.89 2.5-23.1L510-682q-2.24-7.11-8.2-11.05-5.97-3.95-12.68-3.95h-16.41q-6.71 0-12.6 3.95-5.9 3.94-8.11 11.05L323-339q-5 11.9 2 22.95Q332-305 345.54-305q8.46 0 15.54-4.95 7.09-4.95 9.92-13.05l31-91Zm15-48 61.29-163H483l62 163H417Zm-70.84 302H220q-24.75 0-42.37-17.63Q160-195.25 160-220v-125.59L68-438q-9-9-13-19.81-4-10.82-4-22Q51-491 55-502q4-11 13-20l92-92.41V-740q0-24.75 17.63-42.38Q195.25-800 220-800h125.59L438-892q9-9 20.5-13t22.7-4q11.19 0 22.02 4.7 10.82 4.69 19.78 13.3l91 91h126q24.75 0 42.38 17.62Q800-764.75 800-740v125.59L892-522q9 9 13 19.81 4 10.82 4 22 0 11.19-4 22.19-4 11-13 20l-92 92.41V-220q0 24.75-17.62 42.37Q764.75-160 740-160H614l-91 90q-8.96 8.13-19.78 12.57Q492.39-53 481.2-53q-11.2 0-22.16-4.43Q448.07-61.87 439-70l-92.84-90ZM370-220l111 107 107.92-107H740v-151l109-109-109-109v-151H589L481-849 371-740H220v151L111-480l109 109v151h150Zm110-261Z"/></svg></button><button type="button" data-t="chiaro" aria-label="Tema chiaro" title="Chiaro"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M579-380.76q41-40.77 41-99Q620-538 579.24-579q-40.77-41-99-41Q422-620 381-579.24q-41 40.77-41 99Q340-422 380.76-381q40.77 41 99 41Q538-340 579-380.76ZM338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32Q57.25-510 70-510h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H70Zm720 0q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H790ZM458.5-768.63Q450-777.25 450-790v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Zm0 720Q450-57.25 450-70v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63ZM240-678l-57-56q-9-9-8.63-21.6.37-12.61 8.53-21.5 8.89-8.9 21.5-8.9 12.6 0 21.6 9l56 57q8 9 8 21t-8 20.5q-8 8.5-20.5 8.5t-21.5-8Zm494 495-56-57q-8-9-8-21.38 0-12.37 8.5-20.62 8.5-9 20.5-9t21 9l57 56q9 9 8.63 21.6-.37 12.61-8.53 21.5-8.89 8.9-21.5 8.9-12.6 0-21.6-9Zm-56-495q-9-9-9-21t9-21l56-57q9-9 21.6-8.63 12.61.37 21.5 8.53 8.9 8.89 8.9 21.5 0 12.6-9 21.6l-57 56q-8 8-20.36 8-12.37 0-21.64-8ZM182.9-182.9q-8.9-8.89-8.9-21.5 0-12.6 9-21.6l57-56q8.8-9 20.9-9 12.1 0 20.71 9 9.39 9 9.39 21t-9 21l-56 57q-9 9-21.6 8.63-12.61-.37-21.5-8.53ZM480-480Z"/></svg></button><button type="button" data-t="scuro" aria-label="Tema scuro" title="Scuro"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-120q-150 0-255-105T120-480q0-135 79.5-229T408-830q20-5 34-1t22 15q8 10 7.5 25t-8.5 35q-9 23-14 47t-5 49q0 90 63 153t153 63q25 0 48.5-4.5T754-461q22-8 38-7t26 9q10 8 13 23t-2 36q-27 121-121 200.5T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.5 16.5T660-384q-115 0-195.5-80.5T384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg></button></div></div>
+</nav>
+
+<p class="kicker">Pannello dei consigli</p>
+<h1>Eventi in città</h1>
+<p class="lede">Gli eventi che l'app mostra come consigli, con la fonte, le date e le linee. Ogni pulsante apre su GitHub una issue già compilata: la modifica vale solo se la conferma l'account della proprietaria, e l'app la vede entro circa 6 ore.</p>
+
+<div id="contenuto" hidden>
+<div class="boxes">
+<section class="card box" aria-labelledby="t-citta">
+<h2 id="t-citta">Consigli per tutta la città</h2>
+<div class="val" id="citta"></div>
+<p class="note">Spenti, l'app mostra solo i consigli legati alle fermate, anche per gli eventi segnati «sì».</p>
+</section>
+<section class="card box" aria-labelledby="t-home">
+<h2 id="t-home">Quanti in Home</h2>
+<div class="numeri" id="home"></div>
+<p class="note">In Home se ne vede uno per volta. Gli altri si sfogliano o stanno in «Vedi tutti».</p>
+</section>
+<section class="card box" aria-labelledby="t-ordine">
+<h2 id="t-ordine">Ordine</h2>
+<div class="val">Prima i consigli delle fermate preferite, poi quelli che finiscono prima.</div>
+</section>
+</div>
+
+<section class="card" aria-labelledby="t-eventi">
+<h2 id="t-eventi">Gli eventi</h2>
+<p class="note">I concerti e gli eventi a pagamento non possono essere per tutta la città: restano sulle fermate del posto.</p>
+<div id="eventi"></div>
+<details class="finiti" id="finiti" hidden><summary></summary><div id="eventi-finiti"></div></details>
+</section>
+</div>
+
+<footer>
+<p id="stato" role="status">Carico l'elenco dal sito…</p>
+<p>arrivaTO è un'app gratuita e non ufficiale per i mezzi GTT di Torino. Questa pagina legge l'elenco pubblico del sito, non usa cookie e non conta le visite. <a href="./">Torna ai numeri</a>.</p>
+</footer>
+</div>
+<script src="eventi.js"></script>
+<script>
+{
+const E = window.Eventi;
+// L'elenco è quello del sito. Per provare la pagina in locale si può passare ?fonte=<percorso>,
+// ma solo da localhost e solo verso lo stesso indirizzo: online il parametro non conta.
+let FONTE = "https://arriva-to.it/consigli/pannello.json";
+const locale = ["localhost", "127.0.0.1"].includes(location.hostname);
+const prova = new URLSearchParams(location.search).get("fonte");
+if (locale && prova) { try { const u = new URL(prova, location.href); if (u.origin === location.origin) FONTE = u.href; } catch (e) {} }
+
+// Costruisce il DOM nodo per nodo: i testi del JSON sono dati e restano testo, mai HTML.
+function el(tag, attr, ...figli) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr || {})) if (v != null && v !== false) n.setAttribute(k, v === true ? "" : String(v));
+  for (const f of figli.flat()) if (f != null && f !== false) n.append(f instanceof Node ? f : String(f));
+  return n;
+}
+// Un pulsante che apre la issue in una nuova scheda.
+const tasto = (testo, url, etichetta) => el("a", { class: "tasto", href: url, target: "_blank", rel: "noopener", "aria-label": etichetta }, testo);
+const stato = (si, testo) => el("span", { class: "stato " + (si ? "si" : "no") }, testo);
+
+function impostazioni(imp) {
+  const accesi = imp.citta !== false;
+  document.getElementById("citta").replaceChildren(
+    stato(accesi, accesi ? "Accesi" : "Spenti"),
+    accesi ? tasto("Spegni", E.urlIssue("citta-spenti"), "Spegni i consigli per tutta la città")
+           : tasto("Accendi", E.urlIssue("citta-accesi"), "Accendi i consigli per tutta la città"));
+  const n = Number(imp.in_home);
+  document.getElementById("home").replaceChildren(...E.NUMERI_HOME.map((k) => k === n
+    ? el("span", { "aria-current": "true" }, String(k), el("i", { class: "vh" }, " (adesso)"))
+    : el("a", { href: E.urlIssue("in-home", { numero: k }), target: "_blank", rel: "noopener", "aria-label": `Mostra ${k} ${k === 1 ? "consiglio" : "consigli"} in Home` }, String(k))));
+  // Se il valore attuale non è tra 1, 3 e 5 lo si dice in parole.
+  if (!E.NUMERI_HOME.includes(n) && Number.isInteger(n)) document.getElementById("home").append(el("span", { "aria-current": "true" }, String(n), el("i", { class: "vh" }, " (adesso)")));
+}
+
+function riga(e, finito) {
+  const nome = String(e.nome || e.id || "");
+  const url = E.https(e.url), fonte = E.https(e.fonte);
+  const linee = Array.isArray(e.linee) && e.linee.length ? e.linee.map(String).join(" ") : "nessuna";
+  const ok = !finito && /^[a-z0-9][a-z0-9-]*$/.test(String(e.id || ""));
+  const citta = el("div", { class: "cella" }, stato(e.citta === true, e.citta === true ? "sì" : "no"));
+  if (ok) {
+    if (e.citta_permessa === false) {
+      const id = "perche-" + e.id;
+      citta.append(el("button", { type: "button", class: "tasto", disabled: true, "aria-describedby": id }, "Accendi"),
+        el("span", { class: "perche", id }, "Evento a pagamento: resta sulle fermate"));
+    } else if (e.citta === true) citta.append(tasto("Spegni", E.urlIssue("citta-no", e), "Solo sulle fermate: " + nome));
+    else citta.append(tasto("Accendi", E.urlIssue("citta-si", e), "Per tutta la città: " + nome));
+  }
+  const dentro = e.attivo !== false;
+  const st = el("div", { class: "cella" }, stato(dentro, dentro ? "Nell'app" : "Tolto"));
+  if (ok) st.append(dentro ? tasto("Togli", E.urlIssue("togli", e), "Togli dall'app: " + nome)
+                           : tasto("Fai entrare", E.urlIssue("fai-entrare", e), "Fai entrare nell'app: " + nome));
+  return el("tr", {},
+    el("td", { class: "evento" }, url ? el("a", { href: url }, nome) : nome,
+      e.categoria ? el("span", { class: "sub" }, String(e.categoria)) : null),
+    el("td", { class: "fonte", "data-etichetta": "Fonte" }, el("div", {},
+      fonte ? el("a", { href: fonte }, E.sito(fonte)) : el("span", { class: "sub" }, "senza fonte"),
+      E.giorno(e.ultimo_controllo) ? el("span", { class: "sub" }, "controllata il " + E.giorno(e.ultimo_controllo)) : null)),
+    el("td", { class: "date", "data-etichetta": "Date" }, E.date(e.inizio, e.fine)),
+    el("td", { "data-etichetta": "Linee" }, linee),
+    el("td", { "data-etichetta": "Tutta la città" }, citta),
+    el("td", { "data-etichetta": "Stato" }, st));
+}
+
+function tabella(eventi, finiti) {
+  if (!eventi.length) return el("p", { class: "vuoto" }, "Nessun evento in corso o in arrivo.");
+  return el("table", {},
+    el("thead", {}, el("tr", {}, ["Evento", "Fonte", "Date", "Linee", "Per tutta la città", "Stato"].map((t) => el("th", { scope: "col" }, t)))),
+    el("tbody", {}, eventi.map((e) => riga(e, finiti))));
+}
+
+function mostra(dati) {
+  if (!dati || !Array.isArray(dati.eventi)) throw new Error("elenco senza eventi");
+  impostazioni(dati.impostazioni || {});
+  const { inCorso, finiti } = E.raggruppa(dati.eventi, new Date());
+  document.getElementById("eventi").replaceChildren(tabella(inCorso, false));
+  const box = document.getElementById("finiti");
+  box.hidden = !finiti.length;
+  box.querySelector("summary").textContent = `Finiti (${finiti.length})`;
+  document.getElementById("eventi-finiti").replaceChildren(finiti.length ? tabella(finiti, true) : "");
+  const quando = E.aggiornato(dati.generato);
+  document.getElementById("stato").textContent = quando ? `Elenco del sito aggiornato ${quando}.` : "Elenco del sito letto adesso.";
+  document.getElementById("contenuto").hidden = false;
+}
+
+fetch(FONTE, { cache: "no-store", credentials: "omit" })
+  .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(mostra)
+  .catch(() => {
+    const s = document.getElementById("stato");
+    s.textContent = "Non riesco a leggere l'elenco dal sito. Riprova più tardi.";
+    s.className = "errore";
+  });
+
+const radice = document.documentElement, bottoni = [...document.querySelectorAll(".tema button")];
+const segna = () => bottoni.forEach((b) => b.setAttribute("aria-pressed", String((radice.dataset.tema || "auto") === b.dataset.t)));
+bottoni.forEach((b) => b.addEventListener("click", () => {
+  if (b.dataset.t === "auto") delete radice.dataset.tema; else radice.dataset.tema = b.dataset.t;
+  try { localStorage.setItem("tema", b.dataset.t); } catch (e) {}
+  segna();
+}));
+segna();
+}
+</script>
+</body>
+</html>
