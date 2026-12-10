@@ -371,6 +371,128 @@
           "posizione": 8.36
         }
       ]
+    },
+    "sc-creator-profile:instagram.com/arrivato.app": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgDWNL3mBQx/",
+          "posizione": 47.0,
+          "query": "luci artistiche"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/Dgme_WJl9bl/",
+          "posizione": 10.0,
+          "query": "musei gratis torino prima domenica del mese"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgNnuAQo72m/",
+          "posizione": 8.0,
+          "query": "percorso tram 15 torino mappa"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 11.0,
+          "query": "qi lin"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 8.0,
+          "query": "qi lin foto"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 7.0,
+          "query": "via bellezia 22"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/arrivato.app/",
+          "posizione": 1.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Df-K8Kgl81d/",
+          "posizione": 2.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/Df9jfHJl9ls/",
+          "posizione": 6.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://www.instagram.com/p/DgDWNL3mBQx/",
+          "posizione": 22.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgPlAKpDUKI/",
+          "posizione": 8.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 8.25
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 8,
+          "page": "https://www.instagram.com/p/Dgme_WJl9bl/",
+          "posizione": 8.75
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgNnuAQo72m/",
+          "posizione": 8.0
+        }
+      ]
     }
   }
 }

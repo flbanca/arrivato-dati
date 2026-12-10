@@ -431,6 +431,168 @@
           "posizione": 12.29
         }
       ]
+    },
+    "sc-creator-profile:instagram.com/arrivato.app": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "arg",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgmpV2UjRGL/",
+          "posizione": 9.0,
+          "query": "\"gtt\" \"torinesi\""
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgDWNL3mBQx/",
+          "posizione": 20.5,
+          "query": "luci d'artista torino mappa"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgR_frEJatS/",
+          "posizione": 14.0,
+          "query": "maratona torino orari"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgR_frEJatS/",
+          "posizione": 23.0,
+          "query": "maratona torino orari"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Dgme_WJl9bl/",
+          "posizione": 6.0,
+          "query": "musei reali prima domenica del mese"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgSxRxXjk20/",
+          "posizione": 10.0,
+          "query": "nuove stelle michelin torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 9.0,
+          "query": "qi lin foto"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 11.5,
+          "query": "qi lin torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgSxRxXjk20/",
+          "posizione": 13.0,
+          "query": "ristoranti stellati torino 2027"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgH2o3elq8Z/",
+          "posizione": 34.0,
+          "query": "torino film festival biglietti"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/Df9jfHJl9ls/",
+          "posizione": 7.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://www.instagram.com/p/DgDWNL3mBQx/",
+          "posizione": 15.25
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgH2o3elq8Z/",
+          "posizione": 25.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 10.25
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgR_frEJatS/",
+          "posizione": 18.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://www.instagram.com/p/DgSxRxXjk20/",
+          "posizione": 11.67
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/Dgme_WJl9bl/",
+          "posizione": 6.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgmpV2UjRGL/",
+          "posizione": 9.0
+        }
+      ]
     }
   }
 }

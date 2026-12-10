@@ -1,0 +1,46 @@
+{
+  "data": "2026-12-09",
+  "righe": [
+    {
+      "annuncio": "B · Avviso quando scendere",
+      "azioni": {
+        "landing_page_view": 19,
+        "link_click": 25,
+        "omni_landing_page_view": 19,
+        "onsite_conversion.post_net_like": 1,
+        "onsite_conversion.post_net_save": 1,
+        "onsite_conversion.post_save": 1,
+        "onsite_conversion.post_unlike": 1,
+        "page_engagement": 153,
+        "post_engagement": 153,
+        "post_interaction_gross": 3,
+        "post_interaction_net": 2,
+        "post_reaction": 2,
+        "video_view": 125
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 34,
+      "clic_link": 25,
+      "copertura": 515,
+      "id": "52561580692771",
+      "impressioni": 556,
+      "spesa": 1.53
+    },
+    {
+      "annuncio": "A · Attesa alla fermata",
+      "azioni": {
+        "page_engagement": 10,
+        "post_engagement": 10,
+        "video_view": 10
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 0,
+      "clic_link": 0,
+      "copertura": 23,
+      "id": "52561575443571",
+      "impressioni": 26,
+      "spesa": 0.07
+    }
+  ],
+  "valuta": "EUR"
+}

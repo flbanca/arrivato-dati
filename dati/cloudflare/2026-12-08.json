@@ -58,20 +58,20 @@
       "visite": 3
     },
     {
-      "dispositivo": "mobile",
-      "paese": "IT",
-      "pagine_viste": 3,
-      "percorso": "/",
-      "provenienza": "arriva-to.it",
-      "visite": 0
-    },
-    {
       "dispositivo": "desktop",
       "paese": "TW",
       "pagine_viste": 1,
       "percorso": "/",
       "provenienza": "",
       "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 3,
+      "percorso": "/",
+      "provenienza": "arriva-to.it",
+      "visite": 0
     },
     {
       "dispositivo": "desktop",
@@ -108,16 +108,16 @@
     {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 2,
-      "percorso": "/locali/unforgettable.html",
+      "pagine_viste": 1,
+      "percorso": "/come-arrivare/museo-egizio.html",
       "provenienza": "arriva-to.it",
       "visite": 0
     },
     {
       "dispositivo": "desktop",
       "paese": "IT",
-      "pagine_viste": 1,
-      "percorso": "/come-arrivare/museo-egizio.html",
+      "pagine_viste": 2,
+      "percorso": "/locali/unforgettable.html",
       "provenienza": "arriva-to.it",
       "visite": 0
     },

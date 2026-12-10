@@ -38,9 +38,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 34,
+          "impressioni": 110,
           "page": "https://arriva-to.it/",
-          "posizione": 5.56,
+          "posizione": 5.19,
           "query": "arrivi in fermata"
         },
         {
@@ -48,9 +48,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 14,
+          "impressioni": 16,
           "page": "https://arriva-to.it/",
-          "posizione": 7.14,
+          "posizione": 6.94,
           "query": "arrivi in fermata tempo reale"
         },
         {
@@ -58,10 +58,20 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 20,
+          "impressioni": 27,
           "page": "https://arriva-to.it/",
-          "posizione": 4.05,
+          "posizione": 4.04,
           "query": "arrivo in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/locali/",
+          "posizione": 86.0,
+          "query": "chinatown torino"
         },
         {
           "clic": 0,
@@ -80,8 +90,28 @@
           "device": "MOBILE",
           "impressioni": 1,
           "page": "https://arriva-to.it/",
+          "posizione": 5.0,
+          "query": "fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
           "posizione": 11.0,
           "query": "metro torino adesso"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 11.0,
+          "query": "oggi ci sono i pullman a torino"
         },
         {
           "clic": 0,
@@ -100,17 +130,47 @@
           "device": "MOBILE",
           "impressioni": 1,
           "page": "https://arriva-to.it/",
+          "posizione": 11.0,
+          "query": "orari gtt metro"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 8.0,
+          "query": "orari gtt tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
           "posizione": 10.0,
           "query": "orari metro gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.0,
+          "query": "quando passa il bus torino"
         }
       ],
       "pagine": [
         {
           "clic": 1,
-          "ctr": 0.0082,
-          "impressioni": 122,
+          "ctr": 0.0045,
+          "impressioni": 222,
           "page": "https://arriva-to.it/",
-          "posizione": 6.05
+          "posizione": 5.68
         },
         {
           "clic": 1,
@@ -150,9 +210,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 8,
+          "impressioni": 9,
           "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
-          "posizione": 9.5
+          "posizione": 9.56
         },
         {
           "clic": 0,
@@ -178,6 +238,13 @@
         {
           "clic": 0,
           "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/come-arrivare/ospedale-molinette.html",
+          "posizione": 11.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
           "impressioni": 6,
           "page": "https://arriva-to.it/come-arrivare/parchi/",
           "posizione": 8.83
@@ -185,7 +252,7 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
           "posizione": 11.0
         },
@@ -213,16 +280,16 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 7,
+          "impressioni": 8,
           "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-09-dicembre-2026.html",
-          "posizione": 5.86
+          "posizione": 5.62
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 30,
+          "impressioni": 34,
           "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
-          "posizione": 6.03
+          "posizione": 5.85
         },
         {
           "clic": 0,
@@ -248,9 +315,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 1,
+          "impressioni": 3,
           "page": "https://arriva-to.it/locali/",
-          "posizione": 3.0
+          "posizione": 58.33
         },
         {
           "clic": 0,
@@ -285,7 +352,7 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 1,
+          "impressioni": 2,
           "page": "https://arrivato.flbanca.it/",
           "posizione": 7.0,
           "query": "arrivi in fermata gtt torino"
@@ -305,9 +372,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 7,
+          "impressioni": 19,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 7.0,
+          "posizione": 6.26,
           "query": "gtt arrivi in fermata in tempo reale"
         },
         {
@@ -325,9 +392,152 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 14,
+          "impressioni": 27,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 6.93
+          "posizione": 6.44
+        }
+      ]
+    },
+    "sc-creator-profile:instagram.com/arrivato.app": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Df-K8Kgl81d/",
+          "posizione": 35.0,
+          "query": "app gtt arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ukr",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgafnZXG7ah/",
+          "posizione": 10.0,
+          "query": "caffè mulassano tramezzini"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgPlAKpDUKI/",
+          "posizione": 9.0,
+          "query": "fermata 1763"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgshLRuF8ke/",
+          "posizione": 8.0,
+          "query": "foto di piazza solferino- mercatini di natale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgshLRuF8ke/",
+          "posizione": 9.0,
+          "query": "mercatini di natale piazza solferino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 4,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 10.5,
+          "query": "qi lin"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 1,
+          "ctr": 1.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/arrivato.app/",
+          "posizione": 1.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Df-K8Kgl81d/",
+          "posizione": 35.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgDWNL3mBQx/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgPlAKpDUKI/",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 5,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 9.6
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgSxRxXjk20/",
+          "posizione": 9.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgafnZXG7ah/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://www.instagram.com/p/Dgme_WJl9bl/",
+          "posizione": 8.75
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://www.instagram.com/p/DgshLRuF8ke/",
+          "posizione": 9.25
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/reel/DgNnuAQo72m/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgX67bvRQkG/",
+          "posizione": 9.0
         }
       ]
     }

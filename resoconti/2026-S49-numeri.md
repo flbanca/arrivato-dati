@@ -80,9 +80,9 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 1/12 | FEED | 2026-12-01-scendi-qui | 7 | 28 (mediana 29) | 47 | 0 | 0 |
 | 2/12 | FEED | 2026-12-02-ricerca | 7 | 35 (mediana 29) | 62 | 0 | 0 |
 | 4/12 | STORY | https://www.instagram.com/stories/arrivato.app/4044701001318828227 | 1 | 15 (provvisorio) | 18 | n.d. | 0 |
-| 5/12 | FEED | 2026-12-04-weekend | 4 | 27 (provvisorio) | 56 | 1 | 0 |
-| 6/12 | FEED | 2026-12-06-musei-reali | 3 | 17 (provvisorio) | 30 | 0 | 0 |
-| 6/12 | FEED | 2026-12-06-gita-15-superga | 3 | 18 (provvisorio) | 41 | 0 | 0 |
+| 5/12 | FEED | 2026-12-04-weekend | 5 | 30 (provvisorio) | 63 | 1 | 0 |
+| 6/12 | FEED | 2026-12-06-musei-reali | 4 | 22 (provvisorio) | 39 | 0 | 0 |
+| 6/12 | FEED | 2026-12-06-gita-15-superga | 4 | 22 (provvisorio) | 50 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -107,9 +107,9 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | 30/11 | https://www.facebook.com/reel/1694736988829982/ | 7 | 0 | 0 | 0 |
 | 1/12 | 2026-12-01-scendi-qui | 7 | 0 | 0 | 0 |
 | 2/12 | 2026-12-02-ricerca | 7 | 0 | 0 | 0 |
-| 5/12 | 2026-12-04-weekend | 4 | 0 | 0 | 0 |
-| 6/12 | 2026-12-06-musei-reali | 3 | 0 | 0 | 0 |
-| 6/12 | 2026-12-06-gita-15-superga | 3 | 0 | 0 | 0 |
+| 5/12 | 2026-12-04-weekend | 5 | 0 | 0 | 0 |
+| 6/12 | 2026-12-06-musei-reali | 4 | 0 | 0 | 0 |
+| 6/12 | 2026-12-06-gita-15-superga | 4 | 0 | 0 | 0 |
 
 ## Sito (30/11–6/12)
 
