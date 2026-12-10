@@ -235,6 +235,16 @@
         },
         {
           "clic": 0,
+          "country": "bra",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
+          "posizione": 9.0,
+          "query": "inalpi arena come arrivare"
+        },
+        {
+          "clic": 0,
           "country": "ita",
           "ctr": 0.0,
           "device": "DESKTOP",
@@ -360,7 +370,7 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 37,
+          "impressioni": 38,
           "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
           "posizione": 8.89
         },
