@@ -322,6 +322,12 @@ footer a{color:var(--on-bd-accent)}
 <div id="ads"></div>
 </section>
 
+<section class="card" data-fonte="tutto">
+<h2>Chi cerca arrivaTO per nome</h2>
+<p class="note" id="nomenote"></p>
+<div class="scroll"><table><thead><tr><th data-k="data">Giorno</th><th class="r" data-k="google" data-n>Ricerche su Google con il nome</th><th class="r" data-k="google_clic" data-n>Clic</th><th class="r" data-k="app_ricerca" data-n>Download dalla ricerca nell'App Store</th><th class="r" data-k="follower" data-n>Follower Instagram</th></tr></thead><tbody id="nome"></tbody></table></div>
+</section>
+
 <section class="card" data-fonte="calendario" data-solo>
 <h2>Calendario dei post</h2>
 <p class="note" id="calnote">Carico la coda dei post…</p>
@@ -793,6 +799,12 @@ const tabella = (id, rows, riga) => {
   disegna();
 };
 tabella("ric", [...D.ricerche].sort((a, b) => (b.vicina ? 1 : 0) - (a.vicina ? 1 : 0)), (r) => `<tr><td>${esc(r.ricerca)}${r.vicina ? `<span class="chip">a un passo dai primi tre</span>` : ""}</td><td class="p">${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(pos(r.posizione_media))}</td></tr>`);
+const NOME = D.nome || [];
+document.getElementById("nomenote").textContent = "Le persone che conoscono già il nome: lo scrivono su Google, cercano l'app nell'App Store o seguono il profilo. Se le campagne funzionano, questi numeri salgono. Le ricerche «arriva torino» non contano: riguardano l'azienda di autobus Arriva. I download di Apple arrivano con due giorni di ritardo.";
+// Apple manda i download con due giorni di ritardo: solo lì un vuoto vuol dire «non ancora». Altrove il dato non c'era.
+const recente = (g) => (new Date(D.aggiornato) - new Date(g)) / 864e5 <= 2;
+const vuoto = (v, g) => v == null ? (g && recente(g) ? "non ancora" : "–") : nf(v);
+tabella("nome", NOME, (r) => `<tr><td>${esc(gm(r.data))}</td><td class="r">${esc(vuoto(r.google))}</td><td class="r">${esc(vuoto(r.google_clic))}</td><td class="r">${esc(vuoto(r.app_ricerca, r.data))}</td><td class="r">${esc(vuoto(r.follower))}</td></tr>`);
 tabella("pag", D.pag, (r) => `<tr><td>${esc(r.pagina)}</td><td class="r">${esc(nf(r.impressioni))}</td><td class="r">${esc(nf(r.clic))}</td><td class="r">${esc(pos(r.posizione_media))}</td></tr>`);
 
 const radice = document.documentElement, bottoni = [...document.querySelectorAll(".tema button")];

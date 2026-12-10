@@ -44,6 +44,22 @@ class Cruscotto(unittest.TestCase):
         self.assertEqual(D["ricerche"], [{"ricerca": "gtt tempo reale", "impressioni": 30, "clic": 1, "posizione_media": 6.0, "pagina": "/", "vicina": True}])
         self.assertEqual(D["aggiornato"], "2026-12-05")
 
+    def test_ricerche_per_nome(self):
+        d = f"{self.r}/dati"
+        scrivi_json(f"{d}/search-console/2026-12-03.json", {"data": "2026-12-03", "siti": {"https://arriva-to.it/": {"pagine": [], "dettaglio": [
+            {"query": "arrivaTO app", "page": "https://arriva-to.it/", "clic": 1, "impressioni": 3, "ctr": 0.3, "posizione": 1.0},
+            {"query": "arriva to torino orari", "page": "https://arriva-to.it/", "clic": 0, "impressioni": 2, "ctr": 0.0, "posizione": 2.0},
+            # «arriva torino» è l'azienda di autobus Arriva, non il nostro nome.
+            {"query": "bus arriva torino", "page": "https://arriva-to.it/", "clic": 0, "impressioni": 5, "ctr": 0.0, "posizione": 9.0}]}}})
+        scrivi_json(f"{d}/app-store/download/2026-12-04.json", {"data": "2026-12-04", "righe": [
+            {"Device": "iPhone", "Download Type": "First-time download", "Source Type": "App Store search", "conteggi": 2},
+            {"Device": "iPhone", "Download Type": "Auto-update", "Source Type": "App Store search", "conteggi": 9},
+            {"Device": "iPhone", "Download Type": "First-time download", "Source Type": "App referrer", "conteggi": 4}]})
+        D = cruscotto.dati(d, dt.date(2026, 12, 5))
+        self.assertEqual(D["nome"], [
+            {"data": "2026-12-04", "google": 0, "google_clic": 0, "app_ricerca": 2, "follower": 35},
+            {"data": "2026-12-03", "google": 5, "google_clic": 1, "app_ricerca": None, "follower": None}])
+
     def test_download_dal_lancio(self):
         d = f"{self.r}/dati"
         for giorno, righe in (("2026-11-15", []), ("2026-11-17", [{"tipo": "nuovo", "dispositivo": "iPhone", "unita": 11}]),

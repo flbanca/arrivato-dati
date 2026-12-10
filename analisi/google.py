@@ -1,5 +1,6 @@
 # Numeri di Search Console per pagina e per ricerca. Le due proprietà (dominio nuovo e vecchio) si sommano per percorso.
 import os
+import re
 from urllib.parse import urlsplit
 
 from raccolta.comune import leggi_json
@@ -89,3 +90,21 @@ def opportunita(pagine28, query28, soglie):
         if v["impressioni"] >= soglie["query_min_28g"] and not e_guida(v["pagina"]):
             out.append({"tipo": "query_senza_guida", "query": q, **v})
     return out
+
+
+# Il nostro nome scritto in una ricerca: «arrivaTO», «arriva to», «arriva-to». «arriva torino» resta fuori: è l'azienda di autobus Arriva.
+NOME = re.compile(r"\barriva\s*-?\s*to\b|\barrivato\b", re.I)
+
+
+def per_nome(cartella, giorno):
+    """Volte e clic delle ricerche con il nostro nome in un giorno; None se quel giorno manca."""
+    f = _file(cartella, giorno)
+    if not f:
+        return None
+    imp = clic = 0
+    for sito in f.get("siti", {}).values():
+        for r in sito.get("dettaglio", []):
+            if NOME.search(r.get("query") or ""):
+                imp += r["impressioni"]
+                clic += r["clic"]
+    return {"impressioni": imp, "clic": clic}

@@ -124,6 +124,24 @@ def _download_dal_lancio(cartella):
     return {"totale": sum(s["download"] for s in storia), "storia": storia}
 
 
+def _per_nome(radice_dati, conteggi, fino_a, n=14):
+    """Giorno per giorno, chi ci cerca già per nome: su Google, nell'App Store e seguendo il profilo Instagram."""
+    follower = {r["data"]: int(float(r["ig_follower"])) for r in conteggi if r.get("ig_follower")}
+    sc, dl = os.path.join(radice_dati, "search-console"), os.path.join(radice_dati, "app-store", "download")
+    out = []
+    for g in (fino_a - dt.timedelta(days=i) for i in range(n)):
+        k = g.isoformat()
+        goo = google.per_nome(sc, g)
+        f = leggi_json(os.path.join(dl, f"{k}.json"))
+        app = None if f is None else sum(r["conteggi"] for r in f.get("righe", [])
+                                          if stessa_voce(r.get("Download Type"), "First-time Download") and r.get("Source Type") == "App Store search")
+        if goo is None and app is None and follower.get(k) is None:
+            continue
+        out.append({"data": k, "google": goo["impressioni"] if goo else None, "google_clic": goo["clic"] if goo else None,
+                    "app_ricerca": app, "follower": follower.get(k)})
+    return out
+
+
 def _cpc(spesa, clic):
     return round(spesa / clic, 2) if clic else None
 
@@ -357,6 +375,7 @@ def dati(radice_dati, oggi, coda=None):
         "ricerche": [{"ricerca": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"]),
                       "pagina": v["pagina"], "vicina": vicina(k)} for k, v in ricerche[:40]],
         "periodi": per,
+        "nome": _per_nome(radice_dati, conteggi, ieri),
         "aggiornato": oggi.isoformat(),
     }
 
