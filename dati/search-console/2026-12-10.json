@@ -198,7 +198,7 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "DESKTOP",
-          "impressioni": 1,
+          "impressioni": 3,
           "page": "https://arriva-to.it/come-arrivare/politecnico.html",
           "posizione": 7.0,
           "query": "fermata 376"
@@ -482,7 +482,7 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 52,
+          "impressioni": 54,
           "page": "https://arriva-to.it/come-arrivare/politecnico.html",
           "posizione": 7.04
         },
