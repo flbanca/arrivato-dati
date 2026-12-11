@@ -197,6 +197,16 @@
           "clic": 0,
           "country": "ita",
           "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 7.0,
+          "query": "fermata 376"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
           "device": "MOBILE",
           "impressioni": 15,
           "page": "https://arriva-to.it/come-arrivare/politecnico.html",
@@ -394,10 +404,10 @@
         },
         {
           "clic": 1,
-          "ctr": 0.05,
-          "impressioni": 20,
+          "ctr": 0.0476,
+          "impressioni": 21,
           "page": "https://arriva-to.it/come-arrivare/museo-automobile.html",
-          "posizione": 7.2
+          "posizione": 7.29
         },
         {
           "clic": 1,
@@ -472,7 +482,7 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 51,
+          "impressioni": 52,
           "page": "https://arriva-to.it/come-arrivare/politecnico.html",
           "posizione": 7.04
         },
@@ -611,9 +621,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 235,
+          "impressioni": 237,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 5.12,
+          "posizione": 5.13,
           "query": "arrivi in fermata"
         },
         {
@@ -861,9 +871,16 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 371,
+          "impressioni": 373,
           "page": "https://arrivato.flbanca.it/",
           "posizione": 5.88
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/come-arrivare/",
+          "posizione": 48.0
         }
       ]
     },

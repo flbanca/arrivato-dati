@@ -107,16 +107,6 @@
           "clic": 0,
           "country": "ita",
           "ctr": 0.0,
-          "device": "MOBILE",
-          "impressioni": 2,
-          "page": "https://arriva-to.it/",
-          "posizione": 5.5,
-          "query": "arrivi un fermata"
-        },
-        {
-          "clic": 0,
-          "country": "ita",
-          "ctr": 0.0,
           "device": "DESKTOP",
           "impressioni": 1,
           "page": "https://arriva-to.it/",
@@ -302,6 +292,16 @@
           "page": "https://arriva-to.it/come-arrivare/museo-automobile.html",
           "posizione": 10.0,
           "query": "museo automobile torino come arrivare"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
+          "posizione": 11.0,
+          "query": "piazza solferino indicazioni"
         },
         {
           "clic": 0,
