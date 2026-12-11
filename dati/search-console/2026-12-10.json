@@ -1,0 +1,939 @@
+{
+  "data": "2026-12-10",
+  "siti": {
+    "https://arriva-to.it/": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
+          "posizione": 12.0,
+          "query": "1294 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
+          "posizione": 9.0,
+          "query": "2531 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 5,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 5.6,
+          "query": "376 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/come-arrivare/mole-antonelliana.html",
+          "posizione": 9.0,
+          "query": "474 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.0,
+          "query": "arriva torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.0,
+          "query": "arriva torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 3.0,
+          "query": "arrivi fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.5,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 51,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.08,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 6,
+          "page": "https://arriva-to.it/",
+          "posizione": 4.0,
+          "query": "arrivi in fermata tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 16,
+          "page": "https://arriva-to.it/",
+          "posizione": 3.44,
+          "query": "arrivo in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/come-arrivare/ospedale-molinette.html",
+          "posizione": 8.5,
+          "query": "fermata 1237"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 5,
+          "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
+          "posizione": 9.8,
+          "query": "fermata 1294"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/reggia-di-venaria.html",
+          "posizione": 9.0,
+          "query": "fermata 2294"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/reggia-di-venaria.html",
+          "posizione": 10.0,
+          "query": "fermata 2457"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 3,
+          "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
+          "posizione": 7.33,
+          "query": "fermata 2529"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
+          "posizione": 11.0,
+          "query": "fermata 2531"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 8.0,
+          "query": "fermata 3284"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/locali/sca.html",
+          "posizione": 6.0,
+          "query": "fermata 3351"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 15,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 6.53,
+          "query": "fermata 376"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 7.5,
+          "query": "fermata 376 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/mole-antonelliana.html",
+          "posizione": 11.0,
+          "query": "fermata 601"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 6.0,
+          "query": "fermata 670"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 8.0,
+          "query": "fermata 670 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 4,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.75,
+          "query": "fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 10.0,
+          "query": "fermata politecnico"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 9.0,
+          "query": "fermata politecnico"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 4.0,
+          "query": "fermate in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 4,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 5.25,
+          "query": "gtt 376"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/",
+          "posizione": 8.5,
+          "query": "gtt orari metro"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.0,
+          "query": "gtt torino tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/locali/",
+          "posizione": 58.0,
+          "query": "horas torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/eventi/gigi-d-alessio-inalpi-arena-23-dicembre-2026.html",
+          "posizione": 30.0,
+          "query": "inalpi arena come arrivare"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 10.0,
+          "query": "metro piu vicina a me ora"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 3,
+          "page": "https://arriva-to.it/",
+          "posizione": 10.33,
+          "query": "orari metro gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 10.0,
+          "query": "orari metro gtt torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 3,
+          "page": "https://arriva-to.it/",
+          "posizione": 9.67,
+          "query": "quando passa il bus torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 8.0,
+          "query": "tram torino fino a che ora"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 1,
+          "ctr": 0.0085,
+          "impressioni": 118,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.55
+        },
+        {
+          "clic": 1,
+          "ctr": 0.05,
+          "impressioni": 20,
+          "page": "https://arriva-to.it/come-arrivare/museo-automobile.html",
+          "posizione": 7.2
+        },
+        {
+          "clic": 1,
+          "ctr": 0.0233,
+          "impressioni": 43,
+          "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
+          "posizione": 7.28
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://arriva-to.it/come-arrivare/",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/come-arrivare/allianz-stadium.html",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 5,
+          "page": "https://arriva-to.it/come-arrivare/basilica-di-superga.html",
+          "posizione": 9.4
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 28,
+          "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
+          "posizione": 9.11
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 8,
+          "page": "https://arriva-to.it/come-arrivare/mole-antonelliana.html",
+          "posizione": 7.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://arriva-to.it/come-arrivare/musei/",
+          "posizione": 9.67
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://arriva-to.it/come-arrivare/museo-egizio.html",
+          "posizione": 7.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 26,
+          "page": "https://arriva-to.it/come-arrivare/ospedale-molinette.html",
+          "posizione": 9.23
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 41,
+          "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
+          "posizione": 8.8
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 51,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 7.04
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://arriva-to.it/come-arrivare/porta-palazzo.html",
+          "posizione": 9.25
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 5,
+          "page": "https://arriva-to.it/come-arrivare/reggia-di-venaria.html",
+          "posizione": 23.4
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/eventi/",
+          "posizione": 31.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 6,
+          "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-09-dicembre-2026.html",
+          "posizione": 7.83
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://arriva-to.it/eventi/gigi-d-alessio-inalpi-arena-23-dicembre-2026.html",
+          "posizione": 10.25
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/eventi/sfera-ebbasta-inalpi-arena-30-gennaio-2027.html",
+          "posizione": 33.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/locali/",
+          "posizione": 58.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 10,
+          "page": "https://arriva-to.it/locali/sca.html",
+          "posizione": 9.4
+        }
+      ]
+    },
+    "https://arrivato.flbanca.it/": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "a che ora passa"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 10.0,
+          "query": "app gtt orari arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "arriva in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 3.0,
+          "query": "arrivi fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 4.0,
+          "query": "arrivi gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 4,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 6.25,
+          "query": "arrivi gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 5,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 5.4,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 235,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 5.12,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "TABLET",
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 5.5,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "arrivi in fermata gtt tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 6,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 5.17,
+          "query": "arrivi in fermata tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 4,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 4.75,
+          "query": "arrivi in fernata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 6,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 5.33,
+          "query": "arrivo in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 3,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 6.0,
+          "query": "gtt arrivi in fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 17,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 5.47,
+          "query": "gtt arrivi in fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "gtt arrivi in fermata tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 5.0,
+          "query": "gtt fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 6.5,
+          "query": "gtt fermate tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 3,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "gtt in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "gtt live"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 4,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 32.75,
+          "query": "gtt metro torino oggi"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "gtt pullman in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 8,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 5.25,
+          "query": "gtt tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 8.0,
+          "query": "gtt torino arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 3,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "m.gtt.to.it arrivi"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.5,
+          "query": "orari gtt tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "passaggi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "passaggi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 18.0,
+          "query": "pullman torino oggi"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "quando passa il bus"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 3,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 9.33,
+          "query": "quando passa il bus torino"
+        },
+        {
+          "clic": 0,
+          "country": "usa",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 3.0,
+          "query": "site:flbanca.it"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 371,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 5.88
+        }
+      ]
+    },
+    "sc-creator-profile:instagram.com/arrivato.app": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgNnuAQo72m/",
+          "posizione": 2.0,
+          "query": "39 fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgNnuAQo72m/",
+          "posizione": 10.0,
+          "query": "quale è più vicino?"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/arrivato.app/",
+          "posizione": 11.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgPlAKpDUKI/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgSxRxXjk20/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/Dgme_WJl9bl/",
+          "posizione": 10.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 5,
+          "page": "https://www.instagram.com/p/DgshLRuF8ke/",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/reel/DgNnuAQo72m/",
+          "posizione": 6.0
+        }
+      ]
+    }
+  }
+}
