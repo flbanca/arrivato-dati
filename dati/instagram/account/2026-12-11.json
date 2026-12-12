@@ -1,9 +1,12 @@
 {
   "accounts_engaged": 7,
   "data": "2026-12-11",
-  "follower_alla_raccolta": 66,
-  "profile_views": 40,
-  "reach": 987,
+  "follower_alla_raccolta": 67,
+  "non_misurati": [
+    "18113004512258885"
+  ],
+  "profile_views": 44,
+  "reach": 1041,
   "total_interactions": 9,
   "website_clicks": 4
 }

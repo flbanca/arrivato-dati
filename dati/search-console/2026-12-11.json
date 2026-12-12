@@ -468,7 +468,7 @@
           "country": "ita",
           "ctr": 0.0036,
           "device": "MOBILE",
-          "impressioni": 274,
+          "impressioni": 279,
           "page": "https://arrivato.flbanca.it/",
           "posizione": 5.46,
           "query": "arrivi in fermata"
@@ -728,7 +728,7 @@
         {
           "clic": 3,
           "ctr": 0.0062,
-          "impressioni": 481,
+          "impressioni": 486,
           "page": "https://arrivato.flbanca.it/",
           "posizione": 5.7
         },
