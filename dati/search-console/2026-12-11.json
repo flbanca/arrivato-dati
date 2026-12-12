@@ -138,10 +138,20 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 8,
+          "impressioni": 10,
           "page": "https://arriva-to.it/come-arrivare/politecnico.html",
-          "posizione": 7.38,
+          "posizione": 7.3,
           "query": "fermata 376"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/politecnico.html",
+          "posizione": 5.0,
+          "query": "fermata 376 gtt"
         },
         {
           "clic": 0,
@@ -297,10 +307,10 @@
       "pagine": [
         {
           "clic": 1,
-          "ctr": 0.0227,
-          "impressioni": 44,
+          "ctr": 0.0213,
+          "impressioni": 47,
           "page": "https://arriva-to.it/come-arrivare/politecnico.html",
-          "posizione": 7.57
+          "posizione": 7.49
         },
         {
           "clic": 0,
@@ -326,9 +336,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/come-arrivare/allianz-stadium.html",
-          "posizione": 47.5
+          "posizione": 35.67
         },
         {
           "clic": 0,
@@ -456,11 +466,11 @@
         {
           "clic": 1,
           "country": "ita",
-          "ctr": 0.0037,
+          "ctr": 0.0036,
           "device": "MOBILE",
-          "impressioni": 272,
+          "impressioni": 274,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 5.45,
+          "posizione": 5.46,
           "query": "arrivi in fermata"
         },
         {
@@ -478,9 +488,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 13,
+          "impressioni": 14,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 4.69,
+          "posizione": 4.71,
           "query": "arrivi gtt"
         },
         {
@@ -648,9 +658,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 7,
+          "impressioni": 10,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 5.29,
+          "posizione": 5.2,
           "query": "gtt tempo reale"
         },
         {
@@ -717,10 +727,10 @@
       "pagine": [
         {
           "clic": 3,
-          "ctr": 0.0064,
-          "impressioni": 468,
+          "ctr": 0.0062,
+          "impressioni": 481,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 5.68
+          "posizione": 5.7
         },
         {
           "clic": 0,
@@ -840,6 +850,13 @@
           "impressioni": 1,
           "page": "https://www.instagram.com/p/DgSxRxXjk20/",
           "posizione": 12.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgmpV2UjRGL/",
+          "posizione": 9.0
         },
         {
           "clic": 0,
