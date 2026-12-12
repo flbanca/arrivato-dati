@@ -1,0 +1,66 @@
+{
+  "data": "2026-12-11",
+  "righe": [
+    {
+      "annuncio": "B · Avviso quando scendere",
+      "azioni": {
+        "landing_page_view": 24,
+        "link_click": 28,
+        "omni_landing_page_view": 24,
+        "page_engagement": 175,
+        "post": 2,
+        "post_engagement": 175,
+        "post_interaction_gross": 2,
+        "post_interaction_net": 2,
+        "video_view": 145
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 46,
+      "clic_link": 28,
+      "copertura": 723,
+      "id": "52561580692771",
+      "impressioni": 761,
+      "spesa": 2.29
+    },
+    {
+      "annuncio": "Cosa succede a Torino, e come arrivarci",
+      "azioni": {
+        "link_click": 20,
+        "onsite_conversion.post_net_like": 2,
+        "page_engagement": 77,
+        "post": 1,
+        "post_engagement": 77,
+        "post_interaction_gross": 3,
+        "post_interaction_net": 3,
+        "post_reaction": 2,
+        "video_view": 54
+      },
+      "campagna": "Follower Instagram dicembre",
+      "clic": 20,
+      "clic_link": 20,
+      "copertura": 286,
+      "id": "52562461564571",
+      "impressioni": 322,
+      "spesa": 1.86
+    },
+    {
+      "annuncio": "A · Attesa alla fermata",
+      "azioni": {
+        "landing_page_view": 1,
+        "link_click": 1,
+        "omni_landing_page_view": 1,
+        "page_engagement": 8,
+        "post_engagement": 8,
+        "video_view": 7
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 2,
+      "clic_link": 1,
+      "copertura": 28,
+      "id": "52561575443571",
+      "impressioni": 28,
+      "spesa": 0.07
+    }
+  ],
+  "valuta": "EUR"
+}

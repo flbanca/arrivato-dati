@@ -1,0 +1,30 @@
+{
+  "data": "2026-12-10",
+  "elaborato": "2026-12-11",
+  "righe": [
+    {
+      "Campaign": "",
+      "Event": "Impression",
+      "conteggi": 26,
+      "unici": 20
+    },
+    {
+      "Campaign": "",
+      "Event": "Tap",
+      "conteggi": 15,
+      "unici": 15
+    },
+    {
+      "Campaign": "meta-ios-dic26",
+      "Event": "Impression",
+      "conteggi": 6,
+      "unici": 6
+    },
+    {
+      "Campaign": "meta-ios-dic26",
+      "Event": "Page view",
+      "conteggi": 5,
+      "unici": 5
+    }
+  ]
+}

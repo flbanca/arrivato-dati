@@ -1,0 +1,133 @@
+{
+  "data": "2026-12-11",
+  "righe": [
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "flbanca.github.io",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "CA",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 4,
+      "percorso": "/",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/viaggio.html",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "www.google.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 2,
+      "percorso": "/privacy.html",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 3,
+      "percorso": "/",
+      "provenienza": "facebook.com",
+      "visite": 3
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 35,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 35
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/come-arrivare/politecnico.html",
+      "provenienza": "www.google.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/gran-balon-13-dicembre-2026.html",
+      "provenienza": "flbanca.github.io",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "flbanca.github.io",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/gigi-d-alessio-inalpi-arena-23-dicembre-2026.html",
+      "provenienza": "www.google.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/locali/",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 4,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 4
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "ES",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 1
+    }
+  ]
+}

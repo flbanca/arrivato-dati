@@ -1,0 +1,16 @@
+{
+  "data": "2026-12-10",
+  "elaborato": "2026-12-11",
+  "righe": [
+    {
+      "Campaign": "",
+      "Download Type": "First-time download",
+      "conteggi": 5
+    },
+    {
+      "Campaign": "meta-ios-dic26",
+      "Download Type": "First-time download",
+      "conteggi": 7
+    }
+  ]
+}
