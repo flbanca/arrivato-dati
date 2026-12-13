@@ -1,0 +1,48 @@
+{
+  "data": "2026-12-11",
+  "elaborato": "2026-12-12",
+  "righe": [
+    {
+      "Event": "Impression",
+      "Source Type": "App Store browse",
+      "conteggi": 14,
+      "unici": 10
+    },
+    {
+      "Event": "Impression",
+      "Source Type": "App Store search",
+      "conteggi": 30,
+      "unici": 18
+    },
+    {
+      "Event": "Page view",
+      "Source Type": "App Store browse",
+      "conteggi": 5,
+      "unici": 5
+    },
+    {
+      "Event": "Page view",
+      "Source Type": "App Store search",
+      "conteggi": 8,
+      "unici": 3
+    },
+    {
+      "Event": "Page view",
+      "Source Type": "App referrer",
+      "conteggi": 13,
+      "unici": 12
+    },
+    {
+      "Event": "Tap",
+      "Source Type": "App Store browse",
+      "conteggi": 14,
+      "unici": 14
+    },
+    {
+      "Event": "Tap",
+      "Source Type": "App Store search",
+      "conteggi": 2,
+      "unici": 2
+    }
+  ]
+}
