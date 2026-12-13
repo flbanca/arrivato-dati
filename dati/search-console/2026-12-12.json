@@ -234,8 +234,8 @@
         },
         {
           "clic": 1,
-          "ctr": 0.02,
-          "impressioni": 50,
+          "ctr": 0.0196,
+          "impressioni": 51,
           "page": "https://arriva-to.it/come-arrivare/porta-palazzo.html",
           "posizione": 8.98
         },
@@ -256,9 +256,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 1,
+          "impressioni": 2,
           "page": "https://arriva-to.it/come-arrivare/",
-          "posizione": 10.0
+          "posizione": 11.5
         },
         {
           "clic": 0,
@@ -326,9 +326,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 61,
+          "impressioni": 62,
           "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
-          "posizione": 8.33
+          "posizione": 8.35
         },
         {
           "clic": 0,
@@ -616,6 +616,16 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arrivato.flbanca.it/",
+          "posizione": 7.0,
+          "query": "gtt tracker"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
           "impressioni": 2,
           "page": "https://arrivato.flbanca.it/",
           "posizione": 7.0,
@@ -646,7 +656,7 @@
         {
           "clic": 1,
           "ctr": 0.0031,
-          "impressioni": 323,
+          "impressioni": 326,
           "page": "https://arrivato.flbanca.it/",
           "posizione": 5.58
         },
@@ -661,6 +671,26 @@
     },
     "sc-creator-profile:instagram.com/arrivato.app": {
       "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/Dg0PkzPTtWi/",
+          "posizione": 59.0,
+          "query": "come arrivarci"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/Dg0PkzPTtWi/",
+          "posizione": 45.0,
+          "query": "come si arriva"
+        },
         {
           "clic": 0,
           "country": "ita",
@@ -785,9 +815,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 12,
+          "impressioni": 13,
           "page": "https://www.instagram.com/p/DgshLRuF8ke/",
-          "posizione": 8.92
+          "posizione": 13.54
         },
         {
           "clic": 0,
@@ -795,6 +825,13 @@
           "impressioni": 1,
           "page": "https://www.instagram.com/p/DgxqxOFjvHj/",
           "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/reel/Dg0PkzPTtWi/",
+          "posizione": 52.0
         },
         {
           "clic": 0,
