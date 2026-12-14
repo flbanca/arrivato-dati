@@ -38,9 +38,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 20,
+          "impressioni": 21,
           "page": "https://arriva-to.it/",
-          "posizione": 5.2,
+          "posizione": 5.1,
           "query": "arrivi in fermata"
         },
         {
@@ -65,6 +65,16 @@
         },
         {
           "clic": 0,
+          "country": "phl",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/reggia-di-venaria.html",
+          "posizione": 24.0,
+          "query": "come arrivare a venaria reale da torino porta nuova"
+        },
+        {
+          "clic": 0,
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
@@ -78,10 +88,20 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 8,
+          "impressioni": 9,
           "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
-          "posizione": 8.38,
+          "posizione": 8.56,
           "query": "fermata 1294"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/come-arrivare/porta-palazzo.html",
+          "posizione": 7.0,
+          "query": "fermata 201"
         },
         {
           "clic": 0,
@@ -159,6 +179,26 @@
           "ctr": 0.0,
           "device": "DESKTOP",
           "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 36.0,
+          "query": "gtt orari metro torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 8,
+          "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
+          "posizione": 10.62,
+          "query": "inalpi arena 12 dicembre"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
           "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
           "posizione": 10.0,
           "query": "inalpi arena indicazioni"
@@ -227,17 +267,17 @@
       "pagine": [
         {
           "clic": 2,
-          "ctr": 0.0435,
-          "impressioni": 46,
+          "ctr": 0.0417,
+          "impressioni": 48,
           "page": "https://arriva-to.it/eventi/cesare-cremonini-inalpi-arena-12-dicembre-2026.html",
-          "posizione": 7.89
+          "posizione": 7.92
         },
         {
           "clic": 1,
-          "ctr": 0.0196,
-          "impressioni": 51,
+          "ctr": 0.0189,
+          "impressioni": 53,
           "page": "https://arriva-to.it/come-arrivare/porta-palazzo.html",
-          "posizione": 8.98
+          "posizione": 8.96
         },
         {
           "clic": 1,
@@ -249,16 +289,16 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 43,
+          "impressioni": 48,
           "page": "https://arriva-to.it/",
-          "posizione": 5.84
+          "posizione": 6.54
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/come-arrivare/",
-          "posizione": 11.5
+          "posizione": 11.0
         },
         {
           "clic": 0,
@@ -270,16 +310,16 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 3,
+          "impressioni": 4,
           "page": "https://arriva-to.it/come-arrivare/basilica-di-superga.html",
-          "posizione": 7.33
+          "posizione": 7.75
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 33,
+          "impressioni": 35,
           "page": "https://arriva-to.it/come-arrivare/inalpi-arena.html",
-          "posizione": 9.3
+          "posizione": 9.31
         },
         {
           "clic": 0,
@@ -298,9 +338,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 11,
+          "impressioni": 13,
           "page": "https://arriva-to.it/come-arrivare/museo-automobile.html",
-          "posizione": 7.82
+          "posizione": 7.77
         },
         {
           "clic": 0,
@@ -312,23 +352,23 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 20,
+          "impressioni": 21,
           "page": "https://arriva-to.it/come-arrivare/ospedale-molinette.html",
-          "posizione": 8.3
+          "posizione": 8.38
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 1,
+          "impressioni": 2,
           "page": "https://arriva-to.it/come-arrivare/parchi/",
-          "posizione": 6.0
+          "posizione": 7.5
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 62,
+          "impressioni": 65,
           "page": "https://arriva-to.it/come-arrivare/piazza-solferino.html",
-          "posizione": 8.35
+          "posizione": 8.45
         },
         {
           "clic": 0,
@@ -340,9 +380,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 7,
+          "impressioni": 8,
           "page": "https://arriva-to.it/come-arrivare/reggia-di-venaria.html",
-          "posizione": 16.57
+          "posizione": 17.5
         },
         {
           "clic": 0,
@@ -389,9 +429,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 1,
+          "impressioni": 6,
           "page": "https://arriva-to.it/eventi/gran-balon-13-dicembre-2026.html",
-          "posizione": 28.0
+          "posizione": 13.0
         },
         {
           "clic": 0,
@@ -426,9 +466,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 5.0,
+          "posizione": 5.33,
           "query": "arrivi gtt"
         },
         {
@@ -446,9 +486,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 162,
+          "impressioni": 182,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 5.4,
+          "posizione": 5.32,
           "query": "arrivi in fermata"
         },
         {
@@ -466,9 +506,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 3,
+          "impressioni": 4,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 6.0,
+          "posizione": 5.75,
           "query": "arrivi in fermata gtt torino"
         },
         {
@@ -476,9 +516,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 11,
+          "impressioni": 13,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 5.91,
+          "posizione": 5.77,
           "query": "arrivi in fermata tempo reale"
         },
         {
@@ -506,9 +546,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 14,
+          "impressioni": 16,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 4.21,
+          "posizione": 4.19,
           "query": "arrivo in fermata"
         },
         {
@@ -546,9 +586,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 24,
+          "impressioni": 25,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 5.5,
+          "posizione": 5.4,
           "query": "gtt arrivi in fermata in tempo reale"
         },
         {
@@ -618,18 +658,18 @@
           "device": "MOBILE",
           "impressioni": 1,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 7.0,
-          "query": "gtt tracker"
+          "posizione": 6.0,
+          "query": "gtt torino live"
         },
         {
           "clic": 0,
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 2,
+          "impressioni": 1,
           "page": "https://arrivato.flbanca.it/",
           "posizione": 7.0,
-          "query": "m.gtt.to.it arrivi"
+          "query": "gtt tracker"
         },
         {
           "clic": 0,
@@ -655,10 +695,10 @@
       "pagine": [
         {
           "clic": 1,
-          "ctr": 0.0031,
-          "impressioni": 326,
+          "ctr": 0.0028,
+          "impressioni": 359,
           "page": "https://arrivato.flbanca.it/",
-          "posizione": 5.58
+          "posizione": 5.52
         },
         {
           "clic": 0,
@@ -676,9 +716,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "DESKTOP",
-          "impressioni": 1,
+          "impressioni": 3,
           "page": "https://www.instagram.com/reel/Dg0PkzPTtWi/",
-          "posizione": 59.0,
+          "posizione": 58.33,
           "query": "come arrivarci"
         },
         {
@@ -760,6 +800,16 @@
           "page": "https://www.instagram.com/p/Df6j7eSF5fH/",
           "posizione": 8.0,
           "query": "sciopero metro venerdi 20 novembre"
+        },
+        {
+          "clic": 0,
+          "country": "usa",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgxqxOFjvHj/",
+          "posizione": 25.0,
+          "query": "torino esposizioni biblioteca"
         }
       ],
       "pagine": [
@@ -780,9 +830,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 4,
+          "impressioni": 9,
           "page": "https://www.instagram.com/p/Dg2CnQoDMvn/",
-          "posizione": 9.25
+          "posizione": 8.0
         },
         {
           "clic": 0,
@@ -790,6 +840,13 @@
           "impressioni": 1,
           "page": "https://www.instagram.com/p/DgCb77KCfKh/",
           "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgH2o3elq8Z/",
+          "posizione": 2.0
         },
         {
           "clic": 0,
@@ -822,16 +879,16 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 1,
+          "impressioni": 2,
           "page": "https://www.instagram.com/p/DgxqxOFjvHj/",
-          "posizione": 10.0
+          "posizione": 17.5
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 4,
           "page": "https://www.instagram.com/reel/Dg0PkzPTtWi/",
-          "posizione": 52.0
+          "posizione": 55.0
         },
         {
           "clic": 0,

@@ -1,0 +1,15 @@
+{
+  "data": "2026-12-12",
+  "righe": [
+    {
+      "dispositivo": "iPhone",
+      "tipo": "aggiornamento",
+      "unita": 1
+    },
+    {
+      "dispositivo": "iPhone",
+      "tipo": "nuovo",
+      "unita": 9
+    }
+  ]
+}

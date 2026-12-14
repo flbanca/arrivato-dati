@@ -1,6 +1,6 @@
 {
   "data": "2026-12-11",
-  "elaborato": "2026-12-12",
+  "elaborato": "2026-12-13",
   "righe": [
     {
       "Campaign": "",
@@ -11,8 +11,8 @@
     {
       "Campaign": "",
       "Event": "Tap",
-      "conteggi": 13,
-      "unici": 13
+      "conteggi": 14,
+      "unici": 14
     }
   ]
 }
