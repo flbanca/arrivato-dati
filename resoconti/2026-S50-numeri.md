@@ -79,7 +79,7 @@ Giorni con dati dell'account: 7 su 7 (settimana prima: 3 su 7).
 
 |  | Questa settimana | Settimana prima | Variazione |
 |---|---|---|---|
-| Copertura (somma dei giorni) | 4763 | 1642 | n.d. (dati per 3 giorni) |
+| Copertura (somma dei giorni) | 4764 | 1642 | n.d. (dati per 3 giorni) |
 | Visite al profilo | 166 | 85 | n.d. (dati per 3 giorni) |
 | Tocchi sul link | 22 | 5 | n.d. (dati per 3 giorni) |
 | Follower a fine settimana (contati alle 7 del giorno dopo) | 81 | 46 |  |
@@ -91,19 +91,19 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|
 | 7/12 | STORY | 2026-12-07-festivo | 1 | 19 (provvisorio) | 23 | n.d. | 0 |
-| 7/12 | FEED | 2026-12-07-avvisa-chi-ti-aspetta | 7 | 0 (mediana 30) | 0 | 0 | 0 |
-| 8/12 | FEED | 2026-12-04-villaggio-natale | 6 | 0 (provvisorio) | 0 | 0 | 0 |
+| 7/12 | FEED | 2026-12-07-avvisa-chi-ti-aspetta | 7 | 30 (mediana 30) | 62 | 0 | 0 |
+| 8/12 | FEED | 2026-12-04-villaggio-natale | 6 | 32 (provvisorio) | 51 | 0 | 0 |
 | 8/12 | STORY | 2026-12-04-villaggio-natale-storia | 1 | 17 (provvisorio) | 21 | n.d. | 0 |
 | 9/12 | STORY | 2026-12-09-cremonini-oggi | 1 | 23 (provvisorio) | 38 | n.d. | 0 |
 | 10/12 | STORY | 2026-12-10-consigli-weekend | 1 | 23 (provvisorio) | 27 | n.d. | 0 |
-| 10/12 | FEED | 2026-12-10-biblioteca-centrale | 4 | 0 (provvisorio) | 0 | 0 | 0 |
+| 10/12 | FEED | 2026-12-10-biblioteca-centrale | 4 | 68 (provvisorio) | 121 | 0 | 0 |
 | 11/12 | STORY | 2026-12-11-biblioteca-apre | 1 | 105 (provvisorio) | 136 | n.d. | 1 |
-| 11/12 | REELS | 2026-12-11-reel-percorso | 3 | 0 (provvisorio) | 79 | 0 | 0 |
+| 11/12 | REELS | 2026-12-11-reel-percorso | 3 | 56 (provvisorio) | 79 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-storia-tram-storico | 1 | 31 (provvisorio) | 41 | n.d. | 0 |
-| 12/12 | FEED | 2026-12-11-babbi-natale | 2 | 0 (provvisorio) | 0 | 0 | 0 |
+| 12/12 | FEED | 2026-12-11-babbi-natale | 2 | 14 (provvisorio) | 26 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |
-| 13/12 | FEED | 2026-12-13-gita-4-balon | 1 | 0 (provvisorio) | 0 | 0 | 0 |
-| 13/12 | FEED | 2026-11-22-domanda | 1 | 0 (provvisorio) | 0 | 0 | 0 |
+| 13/12 | FEED | 2026-12-13-gita-4-balon | 1 | 21 (provvisorio) | 37 | 0 | 0 |
+| 13/12 | FEED | 2026-11-22-domanda | 1 | 5 (provvisorio) | 8 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 

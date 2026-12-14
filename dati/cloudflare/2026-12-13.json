@@ -90,20 +90,20 @@
       "visite": 9
     },
     {
-      "dispositivo": "desktop",
-      "paese": "US",
-      "pagine_viste": 6,
-      "percorso": "/",
-      "provenienza": "www.facebook.com",
-      "visite": 6
-    },
-    {
       "dispositivo": "tablet",
       "paese": "US",
       "pagine_viste": 2,
       "percorso": "/",
       "provenienza": "m.facebook.com",
       "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 6,
+      "percorso": "/",
+      "provenienza": "www.facebook.com",
+      "visite": 6
     },
     {
       "dispositivo": "desktop",

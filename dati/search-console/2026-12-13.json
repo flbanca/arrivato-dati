@@ -249,6 +249,16 @@
           "ctr": 0.0,
           "device": "MOBILE",
           "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/1860/",
+          "posizione": 7.0,
+          "query": "fermata 1860"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
           "page": "https://arriva-to.it/fermate/191/",
           "posizione": 10.0,
           "query": "fermata 191"
@@ -272,6 +282,16 @@
           "page": "https://arriva-to.it/fermate/192/",
           "posizione": 12.0,
           "query": "fermata 192"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/1955/",
+          "posizione": 12.0,
+          "query": "fermata 1955"
         },
         {
           "clic": 0,
@@ -920,6 +940,13 @@
           "clic": 0,
           "ctr": 0.0,
           "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/1860/",
+          "posizione": 7.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
           "page": "https://arriva-to.it/fermate/191/",
           "posizione": 10.0
         },
@@ -936,6 +963,13 @@
           "impressioni": 2,
           "page": "https://arriva-to.it/fermate/192/",
           "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/1955/",
+          "posizione": 12.0
         },
         {
           "clic": 0,
