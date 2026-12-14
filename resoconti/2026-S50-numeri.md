@@ -98,7 +98,7 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 10/12 | STORY | 2026-12-10-consigli-weekend | 1 | 23 (provvisorio) | 27 | n.d. | 0 |
 | 10/12 | FEED | 2026-12-10-biblioteca-centrale | 4 | 0 (provvisorio) | 0 | 0 | 0 |
 | 11/12 | STORY | 2026-12-11-biblioteca-apre | 1 | 105 (provvisorio) | 136 | n.d. | 1 |
-| 11/12 | REELS | 2026-12-11-reel-percorso | 3 | 0 (provvisorio) | 0 | 0 | 0 |
+| 11/12 | REELS | 2026-12-11-reel-percorso | 3 | 0 (provvisorio) | 79 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-storia-tram-storico | 1 | 31 (provvisorio) | 41 | n.d. | 0 |
 | 12/12 | FEED | 2026-12-11-babbi-natale | 2 | 0 (provvisorio) | 0 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |

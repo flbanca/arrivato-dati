@@ -319,6 +319,16 @@
           "ctr": 0.0,
           "device": "MOBILE",
           "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/2414/",
+          "posizione": 4.0,
+          "query": "fermata 2414"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
           "page": "https://arriva-to.it/fermate/2436/",
           "posizione": 9.0,
           "query": "fermata 2436"
@@ -462,6 +472,16 @@
           "page": "https://arriva-to.it/fermate/786/",
           "posizione": 7.0,
           "query": "fermata 786"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/84/",
+          "posizione": 7.0,
+          "query": "fermata 84"
         },
         {
           "clic": 0,
@@ -991,6 +1011,13 @@
           "clic": 0,
           "ctr": 0.0,
           "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/2414/",
+          "posizione": 4.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
           "page": "https://arriva-to.it/fermate/2436/",
           "posizione": 9.0
         },
@@ -1259,6 +1286,13 @@
           "impressioni": 1,
           "page": "https://arriva-to.it/fermate/838/",
           "posizione": 8.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/84/",
+          "posizione": 7.0
         },
         {
           "clic": 0,

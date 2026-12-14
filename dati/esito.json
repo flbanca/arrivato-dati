@@ -5,8 +5,8 @@
     "consigli": "ok",
     "facebook": "ok",
     "google": "ok",
-    "inserzioni": "errore: GET https://graph.facebook.com/v27.0/act_404959949561786/insights: HTTP 400 {\"error\":{\"message\":\"Service temporarily unavailable\",\"code\":2,\"type\":\"OAuthException\",\"error_subcode\":1504043,\"is_transient\":false,\"error_user_msg\":\"La tua richiesta ha riscontrato un errore intermittente, riprova più tardi\",\"error_user_title\":\"Errore intermittente\",\"fbtrace_id\":\"AwYhSjjLA-cABV6_wDzVz7T\"}}",
-    "instagram": "ok",
+    "inserzioni": "errore: GET https://graph.facebook.com/v27.0/act_404959949561786/insights: HTTP 400 {\"error\":{\"message\":\"Service temporarily unavailable\",\"code\":2,\"type\":\"OAuthException\",\"error_subcode\":1504043,\"is_transient\":false,\"error_user_msg\":\"La tua richiesta ha riscontrato un errore intermittente, riprova più tardi\",\"error_user_title\":\"Errore intermittente\",\"fbtrace_id\":\"A0Vu1nVbzr5rlzOaqoeh2jW\"}}",
+    "instagram": "errore: GET https://graph.facebook.com/v27.0/17841453280752624/insights: HTTP 500 {\"error\":{\"message\":\"An unexpected error has occurred. Please retry your request later.\",\"type\":\"OAuthException\",\"is_transient\":true,\"code\":2,\"fbtrace_id\":\"A-AHhNJbAepNKVpN9my_c-y\"}}",
     "vendite": "ok"
   },
   "giorno": "2026-12-14"
