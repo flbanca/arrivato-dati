@@ -1,6 +1,6 @@
 {
   "data": "2026-12-11",
-  "elaborato": "2026-12-13",
+  "elaborato": "2026-12-14",
   "righe": [
     {
       "Event": "Impression",
@@ -35,8 +35,8 @@
     {
       "Event": "Tap",
       "Source Type": "App Store browse",
-      "conteggi": 15,
-      "unici": 15
+      "conteggi": 16,
+      "unici": 16
     },
     {
       "Event": "Tap",

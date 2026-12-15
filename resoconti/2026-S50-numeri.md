@@ -91,19 +91,19 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|
 | 7/12 | STORY | 2026-12-07-festivo | 1 | 19 (provvisorio) | 23 | n.d. | 0 |
-| 7/12 | FEED | 2026-12-07-avvisa-chi-ti-aspetta | 7 | 30 (mediana 30) | 62 | 0 | 0 |
-| 8/12 | FEED | 2026-12-04-villaggio-natale | 6 | 32 (provvisorio) | 51 | 0 | 0 |
+| 7/12 | FEED | 2026-12-07-avvisa-chi-ti-aspetta | 7 | 30 (mediana 30,5) | 62 | 0 | 0 |
+| 8/12 | FEED | 2026-12-04-villaggio-natale | 7 | 35 (mediana 30,5) | 55 | 0 | 0 |
 | 8/12 | STORY | 2026-12-04-villaggio-natale-storia | 1 | 17 (provvisorio) | 21 | n.d. | 0 |
 | 9/12 | STORY | 2026-12-09-cremonini-oggi | 1 | 23 (provvisorio) | 38 | n.d. | 0 |
 | 10/12 | STORY | 2026-12-10-consigli-weekend | 1 | 23 (provvisorio) | 27 | n.d. | 0 |
-| 10/12 | FEED | 2026-12-10-biblioteca-centrale | 4 | 68 (provvisorio) | 121 | 0 | 0 |
+| 10/12 | FEED | 2026-12-10-biblioteca-centrale | 5 | 70 (provvisorio) | 124 | 0 | 0 |
 | 11/12 | STORY | 2026-12-11-biblioteca-apre | 1 | 105 (provvisorio) | 136 | n.d. | 1 |
-| 11/12 | REELS | 2026-12-11-reel-percorso | 3 | 56 (provvisorio) | 79 | 0 | 0 |
+| 11/12 | REELS | 2026-12-11-reel-percorso | 4 | 58 (provvisorio) | 81 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-storia-tram-storico | 1 | 31 (provvisorio) | 41 | n.d. | 0 |
-| 12/12 | FEED | 2026-12-11-babbi-natale | 2 | 14 (provvisorio) | 26 | 0 | 0 |
+| 12/12 | FEED | 2026-12-11-babbi-natale | 3 | 16 (provvisorio) | 29 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |
-| 13/12 | FEED | 2026-12-13-gita-4-balon | 1 | 21 (provvisorio) | 37 | 0 | 0 |
-| 13/12 | FEED | 2026-11-22-domanda | 1 | 5 (provvisorio) | 8 | 0 | 0 |
+| 13/12 | FEED | 2026-12-13-gita-4-balon | 2 | 24 (provvisorio) | 52 | 0 | 0 |
+| 13/12 | FEED | 2026-11-22-domanda | 2 | 6 (provvisorio) | 12 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -112,24 +112,24 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|
 | 30/11 | REELS | 2026-11-30-reel-avviso | 7 | 38 (mediana 38) | 39 | 0 | 0 |
-| 1/12 | FEED | 2026-12-01-scendi-qui | 7 | 28 (mediana 30) | 47 | 0 | 0 |
-| 2/12 | FEED | 2026-12-02-ricerca | 7 | 35 (mediana 30) | 62 | 0 | 0 |
+| 1/12 | FEED | 2026-12-01-scendi-qui | 7 | 28 (mediana 30,5) | 47 | 0 | 0 |
+| 2/12 | FEED | 2026-12-02-ricerca | 7 | 35 (mediana 30,5) | 62 | 0 | 0 |
 | 4/12 | STORY | https://www.instagram.com/stories/arrivato.app/4044701001318828227 | 1 | 15 (provvisorio) | 18 | n.d. | 0 |
-| 5/12 | FEED | 2026-12-04-weekend | 7 | 32 (mediana 30) | 66 | 1 | 0 |
-| 6/12 | FEED | 2026-12-06-musei-reali | 7 | 31 (mediana 30) | 51 | 0 | 0 |
-| 6/12 | FEED | 2026-12-06-gita-15-superga | 7 | 31 (mediana 30) | 65 | 1 | 0 |
+| 5/12 | FEED | 2026-12-04-weekend | 7 | 32 (mediana 30,5) | 66 | 1 | 0 |
+| 6/12 | FEED | 2026-12-06-musei-reali | 7 | 31 (mediana 30,5) | 51 | 0 | 0 |
+| 6/12 | FEED | 2026-12-06-gita-15-superga | 7 | 31 (mediana 30,5) | 65 | 1 | 0 |
 
 ## Facebook (7/12–13/12)
 
 | Giorno | Post | Età misura | Reazioni | Commenti | Condivisioni |
 |---|---|---|---|---|---|
 | 7/12 | 2026-12-07-avvisa-chi-ti-aspetta | 7 | 0 | 0 | 0 |
-| 8/12 | 2026-12-04-villaggio-natale | 6 | 0 | 0 | 0 |
-| 10/12 | 2026-12-10-biblioteca-centrale | 4 | 0 | 0 | 0 |
-| 11/12 | https://www.facebook.com/reel/1350961380452393/ | 3 | 0 | 0 | 0 |
-| 12/12 | 2026-12-11-babbi-natale | 2 | 0 | 0 | 0 |
-| 13/12 | 2026-12-13-gita-4-balon | 1 | 0 | 0 | 0 |
-| 13/12 | 2026-11-22-domanda | 1 | 0 | 0 | 0 |
+| 8/12 | 2026-12-04-villaggio-natale | 7 | 0 | 0 | 0 |
+| 10/12 | 2026-12-10-biblioteca-centrale | 5 | 0 | 0 | 0 |
+| 11/12 | https://www.facebook.com/reel/1350961380452393/ | 4 | 0 | 0 | 0 |
+| 12/12 | 2026-12-11-babbi-natale | 3 | 0 | 0 | 0 |
+| 13/12 | 2026-12-13-gita-4-balon | 2 | 0 | 0 | 0 |
+| 13/12 | 2026-11-22-domanda | 2 | 0 | 0 | 0 |
 
 ## Sito (7/12–13/12)
 
