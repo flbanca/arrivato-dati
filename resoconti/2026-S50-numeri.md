@@ -103,7 +103,7 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 12/12 | FEED | 2026-12-11-babbi-natale | 4 | 23 (provvisorio) | 39 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |
 | 13/12 | FEED | 2026-12-13-gita-4-balon | 3 | 32 (provvisorio) | 75 | 0 | 0 |
-| 13/12 | FEED | 2026-11-22-domanda | 3 | 15 (provvisorio) | 29 | 0 | 0 |
+| 13/12 | FEED | 2026-11-22-domanda | 3 | 16 (provvisorio) | 30 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
