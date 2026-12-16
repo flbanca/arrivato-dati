@@ -1,0 +1,24 @@
+{
+  "data": "2026-12-14",
+  "elaborato": "2026-12-15",
+  "righe": [
+    {
+      "Device": "iPhone",
+      "Download Type": "First-time download",
+      "Source Type": "App referrer",
+      "conteggi": 8
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Manual update",
+      "Source Type": "App Store browse",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPad",
+      "Download Type": "Restore",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    }
+  ]
+}

@@ -96,14 +96,14 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 8/12 | STORY | 2026-12-04-villaggio-natale-storia | 1 | 17 (provvisorio) | 21 | n.d. | 0 |
 | 9/12 | STORY | 2026-12-09-cremonini-oggi | 1 | 23 (provvisorio) | 38 | n.d. | 0 |
 | 10/12 | STORY | 2026-12-10-consigli-weekend | 1 | 23 (provvisorio) | 27 | n.d. | 0 |
-| 10/12 | FEED | 2026-12-10-biblioteca-centrale | 5 | 70 (provvisorio) | 124 | 0 | 0 |
+| 10/12 | FEED | 2026-12-10-biblioteca-centrale | 6 | 71 (provvisorio) | 127 | 0 | 0 |
 | 11/12 | STORY | 2026-12-11-biblioteca-apre | 1 | 105 (provvisorio) | 136 | n.d. | 1 |
-| 11/12 | REELS | 2026-12-11-reel-percorso | 4 | 58 (provvisorio) | 81 | 0 | 0 |
+| 11/12 | REELS | 2026-12-11-reel-percorso | 5 | 61 (provvisorio) | 85 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-storia-tram-storico | 1 | 31 (provvisorio) | 41 | n.d. | 0 |
-| 12/12 | FEED | 2026-12-11-babbi-natale | 3 | 16 (provvisorio) | 29 | 0 | 0 |
+| 12/12 | FEED | 2026-12-11-babbi-natale | 4 | 22 (provvisorio) | 38 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |
-| 13/12 | FEED | 2026-12-13-gita-4-balon | 2 | 24 (provvisorio) | 58 | 0 | 0 |
-| 13/12 | FEED | 2026-11-22-domanda | 2 | 7 (provvisorio) | 12 | 0 | 0 |
+| 13/12 | FEED | 2026-12-13-gita-4-balon | 3 | 31 (provvisorio) | 74 | 0 | 0 |
+| 13/12 | FEED | 2026-11-22-domanda | 3 | 14 (provvisorio) | 27 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -125,11 +125,11 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 |---|---|---|---|---|---|
 | 7/12 | 2026-12-07-avvisa-chi-ti-aspetta | 7 | 0 | 0 | 0 |
 | 8/12 | 2026-12-04-villaggio-natale | 7 | 0 | 0 | 0 |
-| 10/12 | 2026-12-10-biblioteca-centrale | 5 | 0 | 0 | 0 |
-| 11/12 | https://www.facebook.com/reel/1350961380452393/ | 4 | 0 | 0 | 0 |
-| 12/12 | 2026-12-11-babbi-natale | 3 | 0 | 0 | 0 |
-| 13/12 | 2026-12-13-gita-4-balon | 2 | 0 | 0 | 0 |
-| 13/12 | 2026-11-22-domanda | 2 | 0 | 0 | 0 |
+| 10/12 | 2026-12-10-biblioteca-centrale | 6 | 0 | 0 | 0 |
+| 11/12 | https://www.facebook.com/reel/1350961380452393/ | 5 | 0 | 0 | 0 |
+| 12/12 | 2026-12-11-babbi-natale | 4 | 0 | 0 | 0 |
+| 13/12 | 2026-12-13-gita-4-balon | 3 | 0 | 0 | 0 |
+| 13/12 | 2026-11-22-domanda | 3 | 0 | 0 | 0 |
 
 ## Sito (7/12–13/12)
 
