@@ -100,10 +100,10 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 11/12 | STORY | 2026-12-11-biblioteca-apre | 1 | 105 (provvisorio) | 136 | n.d. | 1 |
 | 11/12 | REELS | 2026-12-11-reel-percorso | 5 | 61 (provvisorio) | 85 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-storia-tram-storico | 1 | 31 (provvisorio) | 41 | n.d. | 0 |
-| 12/12 | FEED | 2026-12-11-babbi-natale | 4 | 22 (provvisorio) | 38 | 0 | 0 |
+| 12/12 | FEED | 2026-12-11-babbi-natale | 4 | 23 (provvisorio) | 39 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |
-| 13/12 | FEED | 2026-12-13-gita-4-balon | 3 | 31 (provvisorio) | 74 | 0 | 0 |
-| 13/12 | FEED | 2026-11-22-domanda | 3 | 14 (provvisorio) | 27 | 0 | 0 |
+| 13/12 | FEED | 2026-12-13-gita-4-balon | 3 | 32 (provvisorio) | 75 | 0 | 0 |
+| 13/12 | FEED | 2026-11-22-domanda | 3 | 15 (provvisorio) | 29 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 

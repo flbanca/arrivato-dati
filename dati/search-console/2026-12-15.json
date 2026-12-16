@@ -1578,9 +1578,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 3,
+          "impressioni": 4,
           "page": "https://arriva-to.it/fermate/970/",
-          "posizione": 6.33,
+          "posizione": 6.75,
           "query": "970 fermata"
         },
         {
@@ -1962,6 +1962,16 @@
           "page": "https://arriva-to.it/fermate/125/",
           "posizione": 6.0,
           "query": "fermata 125"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/127/",
+          "posizione": 11.0,
+          "query": "fermata 127"
         },
         {
           "clic": 0,
@@ -2358,9 +2368,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 10,
+          "impressioni": 11,
           "page": "https://arriva-to.it/fermate/1754/",
-          "posizione": 5.5,
+          "posizione": 5.64,
           "query": "fermata 1754"
         },
         {
@@ -2618,9 +2628,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/fermate/1985/",
-          "posizione": 11.0,
+          "posizione": 10.67,
           "query": "fermata 1985"
         },
         {
@@ -4608,6 +4618,16 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/400/",
+          "posizione": 6.0,
+          "query": "gtt 400"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
           "impressioni": 2,
           "page": "https://arriva-to.it/fermate/1023/",
           "posizione": 8.5,
@@ -4919,9 +4939,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 9,
+          "impressioni": 10,
           "page": "https://arriva-to.it/fermate/1217/",
-          "posizione": 8.89
+          "posizione": 8.6
         },
         {
           "clic": 0,
@@ -4982,9 +5002,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 10,
+          "impressioni": 11,
           "page": "https://arriva-to.it/fermate/127/",
-          "posizione": 9.6
+          "posizione": 9.73
         },
         {
           "clic": 0,
@@ -5521,7 +5541,7 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 22,
+          "impressioni": 23,
           "page": "https://arriva-to.it/fermate/1754/",
           "posizione": 6.91
         },
@@ -5780,9 +5800,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/fermate/1985/",
-          "posizione": 11.0
+          "posizione": 10.67
         },
         {
           "clic": 0,
@@ -6214,9 +6234,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 14,
+          "impressioni": 15,
           "page": "https://arriva-to.it/fermate/2419/",
-          "posizione": 6.86
+          "posizione": 6.73
         },
         {
           "clic": 0,
@@ -7208,9 +7228,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 8,
+          "impressioni": 9,
           "page": "https://arriva-to.it/fermate/400/",
-          "posizione": 8.12
+          "posizione": 7.89
         },
         {
           "clic": 0,
@@ -7852,9 +7872,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 13,
+          "impressioni": 14,
           "page": "https://arriva-to.it/fermate/970/",
-          "posizione": 7.85
+          "posizione": 7.86
         },
         {
           "clic": 0,
@@ -7961,9 +7981,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 28,
+          "impressioni": 29,
           "page": "https://www.instagram.com/p/Dg7WgA7F1L_/",
-          "posizione": 7.82
+          "posizione": 7.9
         },
         {
           "clic": 0,
