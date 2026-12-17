@@ -1,0 +1,82 @@
+{
+  "data": "2026-12-16",
+  "righe": [
+    {
+      "annuncio": "Post di Instagram: Qual è la linea più bella di...",
+      "azioni": {
+        "onsite_conversion.post_net_like": 15,
+        "page_engagement": 15,
+        "post_engagement": 15,
+        "post_interaction_gross": 15,
+        "post_interaction_net": 15,
+        "post_reaction": 15
+      },
+      "campagna": "Post di Instagram: Qual è la linea più bella di...",
+      "clic": 0,
+      "clic_link": 0,
+      "copertura": 260,
+      "id": "52563400863371",
+      "impressioni": 290,
+      "spesa": 2.89
+    },
+    {
+      "annuncio": "B · Avviso quando scendere",
+      "azioni": {
+        "landing_page_view": 18,
+        "link_click": 22,
+        "omni_landing_page_view": 18,
+        "page_engagement": 122,
+        "post_engagement": 122,
+        "video_view": 100
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 29,
+      "clic_link": 22,
+      "copertura": 564,
+      "id": "52561580692771",
+      "impressioni": 611,
+      "spesa": 1.9
+    },
+    {
+      "annuncio": "Cosa succede a Torino, e come arrivarci",
+      "azioni": {
+        "link_click": 23,
+        "onsite_conversion.post_net_like": 1,
+        "onsite_conversion.post_net_save": 1,
+        "onsite_conversion.post_save": 1,
+        "page_engagement": 101,
+        "post_engagement": 101,
+        "post_interaction_gross": 2,
+        "post_interaction_net": 2,
+        "post_reaction": 1,
+        "video_view": 76
+      },
+      "campagna": "Follower Instagram dicembre",
+      "clic": 25,
+      "clic_link": 23,
+      "copertura": 396,
+      "id": "52562461564571",
+      "impressioni": 415,
+      "spesa": 1.79
+    },
+    {
+      "annuncio": "A · Attesa alla fermata",
+      "azioni": {
+        "landing_page_view": 2,
+        "link_click": 2,
+        "omni_landing_page_view": 2,
+        "page_engagement": 19,
+        "post_engagement": 19,
+        "video_view": 17
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 2,
+      "clic_link": 2,
+      "copertura": 70,
+      "id": "52561575443571",
+      "impressioni": 72,
+      "spesa": 0.25
+    }
+  ],
+  "valuta": "EUR"
+}
