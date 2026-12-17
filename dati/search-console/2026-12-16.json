@@ -2198,9 +2198,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 9,
+          "impressioni": 10,
           "page": "https://arriva-to.it/fermate/28/",
-          "posizione": 7.44,
+          "posizione": 7.5,
           "query": "fermata 28"
         },
         {
@@ -4456,9 +4456,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 17,
+          "impressioni": 18,
           "page": "https://arriva-to.it/fermate/28/",
-          "posizione": 8.65
+          "posizione": 8.61
         },
         {
           "clic": 0,
@@ -5212,9 +5212,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/fermate/644/",
-          "posizione": 8.0
+          "posizione": 7.67
         },
         {
           "clic": 0,
