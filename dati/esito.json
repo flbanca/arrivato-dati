@@ -5,7 +5,7 @@
     "consigli": "ok",
     "facebook": "ok",
     "google": "ok",
-    "inserzioni": "ok",
+    "inserzioni": "errore: GET https://graph.facebook.com/v27.0/act_404959949561786/insights: HTTP 403 {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":1504022,\"is_transient\":true,\"error_user_msg\":\"Ci sono state troppe chiamate da questa app. Attendi un po' e riprova. Per ulteriori informazioni, fai riferimento a https://developers.facebook.com/docs/marketing-api/insig",
     "instagram": "ok",
     "vendite": "ok"
   },
