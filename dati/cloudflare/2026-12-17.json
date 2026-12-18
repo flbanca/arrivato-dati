@@ -1,0 +1,149 @@
+{
+  "data": "2026-12-17",
+  "righe": [
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "tablet",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "facebook.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "l.instagram.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 5,
+      "percorso": "/",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "TR",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/t-rex-museo-del-cinema-2026.html",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/fermate/1279/",
+      "provenienza": "www.google.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 4,
+      "percorso": "/privacy.html",
+      "provenienza": "",
+      "visite": 4
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "DE",
+      "pagine_viste": 1,
+      "percorso": "/eventi/villaggio-di-natale-2026.html",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "MY",
+      "pagine_viste": 1,
+      "percorso": "/privacy.html",
+      "provenienza": "mokka.corp.google.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 5,
+      "percorso": "/",
+      "provenienza": "facebook.com",
+      "visite": 5
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 4,
+      "percorso": "/",
+      "provenienza": "www.facebook.com",
+      "visite": 4
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/fermate/3042/",
+      "provenienza": "www.google.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 14,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 14
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 4,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 4
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/cabaret-di-natale-19-dicembre-2026.html",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "MY",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "mokka.corp.google.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    }
+  ]
+}

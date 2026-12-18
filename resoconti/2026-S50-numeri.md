@@ -98,12 +98,12 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 10/12 | STORY | 2026-12-10-consigli-weekend | 1 | 23 (provvisorio) | 27 | n.d. | 0 |
 | 10/12 | FEED | 2026-12-10-biblioteca-centrale | 7 | 74 (mediana 31) | 131 | 0 | 0 |
 | 11/12 | STORY | 2026-12-11-biblioteca-apre | 1 | 105 (provvisorio) | 136 | n.d. | 1 |
-| 11/12 | REELS | 2026-12-11-reel-percorso | 6 | 62 (provvisorio) | 86 | 0 | 0 |
+| 11/12 | REELS | 2026-12-11-reel-percorso | 7 | 64 (mediana 51) | 88 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-storia-tram-storico | 1 | 31 (provvisorio) | 41 | n.d. | 0 |
-| 12/12 | FEED | 2026-12-11-babbi-natale | 5 | 24 (provvisorio) | 40 | 0 | 0 |
+| 12/12 | FEED | 2026-12-11-babbi-natale | 6 | 28 (provvisorio) | 44 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |
-| 13/12 | FEED | 2026-12-13-gita-4-balon | 4 | 34 (provvisorio) | 79 | 0 | 0 |
-| 13/12 | FEED | 2026-11-22-domanda | 4 | 20 (provvisorio) | 35 | 0 | 0 |
+| 13/12 | FEED | 2026-12-13-gita-4-balon | 5 | 39 (provvisorio) | 88 | 0 | 0 |
+| 13/12 | FEED | 2026-11-22-domanda | 5 | 22 (provvisorio) | 38 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -111,7 +111,7 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|
-| 30/11 | REELS | 2026-11-30-reel-avviso | 7 | 38 (mediana 38) | 39 | 0 | 0 |
+| 30/11 | REELS | 2026-11-30-reel-avviso | 7 | 38 (mediana 51) | 39 | 0 | 0 |
 | 1/12 | FEED | 2026-12-01-scendi-qui | 7 | 28 (mediana 31) | 47 | 0 | 0 |
 | 2/12 | FEED | 2026-12-02-ricerca | 7 | 35 (mediana 31) | 62 | 0 | 0 |
 | 4/12 | STORY | https://www.instagram.com/stories/arrivato.app/4044701001318828227 | 1 | 15 (provvisorio) | 18 | n.d. | 0 |
@@ -126,10 +126,10 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | 7/12 | 2026-12-07-avvisa-chi-ti-aspetta | 7 | 0 | 0 | 0 |
 | 8/12 | 2026-12-04-villaggio-natale | 7 | 0 | 0 | 0 |
 | 10/12 | 2026-12-10-biblioteca-centrale | 7 | 0 | 0 | 0 |
-| 11/12 | https://www.facebook.com/reel/1350961380452393/ | 6 | 0 | 0 | 0 |
-| 12/12 | 2026-12-11-babbi-natale | 5 | 0 | 0 | 0 |
-| 13/12 | 2026-12-13-gita-4-balon | 4 | 0 | 0 | 0 |
-| 13/12 | 2026-11-22-domanda | 4 | 0 | 0 | 0 |
+| 11/12 | https://www.facebook.com/reel/1350961380452393/ | 7 | 0 | 0 | 0 |
+| 12/12 | 2026-12-11-babbi-natale | 6 | 0 | 0 | 0 |
+| 13/12 | 2026-12-13-gita-4-balon | 5 | 0 | 0 | 0 |
+| 13/12 | 2026-11-22-domanda | 5 | 0 | 0 | 0 |
 
 ## Sito (7/12–13/12)
 
@@ -183,4 +183,5 @@ Nessuna.
 
 ## Post da approvare (14/12–20/12)
 
-Nessuno.
+- 18/12 alle 18:15: 2026-12-18-android-test. Da controllare: Fermato il 17/12: l'app è già su Google Play. Da sostituire con l'annuncio dell'uscita quando esce l'ultima versione Android..
+- 18/12 alle 18:25: 2026-12-18-android-test-storia. Da controllare: Fermato il 17/12: l'app è già su Google Play. Da sostituire con l'annuncio dell'uscita quando esce l'ultima versione Android..

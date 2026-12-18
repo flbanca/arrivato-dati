@@ -1,0 +1,90 @@
+{
+  "data": "2026-12-16",
+  "elaborato": "2026-12-17",
+  "righe": [
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "App Store browse",
+      "conteggi": 6
+    },
+    {
+      "Device": "iPad",
+      "Download Type": "Auto-update",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "App Store search",
+      "conteggi": 46
+    },
+    {
+      "Device": "iPad",
+      "Download Type": "Auto-update",
+      "Source Type": "App referrer",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "App referrer",
+      "conteggi": 63
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "Web referrer",
+      "conteggi": 3
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "First-time download",
+      "Source Type": "App Store search",
+      "conteggi": 2
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "First-time download",
+      "Source Type": "App referrer",
+      "conteggi": 2
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Manual update",
+      "Source Type": "App Store browse",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPad",
+      "Download Type": "Manual update",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Manual update",
+      "Source Type": "App Store search",
+      "conteggi": 2
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Manual update",
+      "Source Type": "App referrer",
+      "conteggi": 3
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Redownload",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Restore",
+      "Source Type": "App referrer",
+      "conteggi": 1
+    }
+  ]
+}
