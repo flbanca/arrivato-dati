@@ -988,10 +988,30 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/1349/",
+          "posizione": 9.0,
+          "query": "fermata 1349"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
           "impressioni": 5,
           "page": "https://arriva-to.it/fermate/1361/",
           "posizione": 9.4,
           "query": "fermata 1361"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/1393/",
+          "posizione": 14.0,
+          "query": "fermata 1393"
         },
         {
           "clic": 0,
@@ -1578,9 +1598,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 3,
+          "impressioni": 4,
           "page": "https://arriva-to.it/fermate/3013/",
-          "posizione": 9.33,
+          "posizione": 9.5,
           "query": "fermata 3013"
         },
         {
@@ -2439,9 +2459,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 5,
+          "impressioni": 6,
           "page": "https://arriva-to.it/fermate/1349/",
-          "posizione": 8.6
+          "posizione": 8.67
         },
         {
           "clic": 0,
@@ -2453,9 +2473,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/fermate/1393/",
-          "posizione": 8.0
+          "posizione": 10.0
         },
         {
           "clic": 0,
@@ -3132,9 +3152,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 12,
+          "impressioni": 13,
           "page": "https://arriva-to.it/fermate/3013/",
-          "posizione": 10.17
+          "posizione": 10.15
         },
         {
           "clic": 0,
