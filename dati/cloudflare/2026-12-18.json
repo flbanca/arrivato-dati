@@ -1,0 +1,157 @@
+{
+  "data": "2026-12-18",
+  "righe": [
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 3,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 3
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 3,
+      "percorso": "/fermate/1868/",
+      "provenienza": "www.google.com",
+      "visite": 3
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/supporto.html",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "CA",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 3,
+      "percorso": "/",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "l.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 4,
+      "percorso": "/privacy.html",
+      "provenienza": "",
+      "visite": 4
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "facebook.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "www.bing.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "www.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "tablet",
+      "paese": "US",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 12,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 12
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 11,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 11
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "SE",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "tablet",
+      "paese": "SE",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "CH",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 3,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 3
+    }
+  ]
+}

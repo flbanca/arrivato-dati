@@ -1,0 +1,25 @@
+{
+  "data": "2026-12-17",
+  "righe": [
+    {
+      "dispositivo": "iPad",
+      "tipo": "aggiornamento",
+      "unita": 1
+    },
+    {
+      "dispositivo": "iPhone",
+      "tipo": "aggiornamento",
+      "unita": 8
+    },
+    {
+      "dispositivo": "iPhone",
+      "tipo": "nuovo",
+      "unita": 4
+    },
+    {
+      "dispositivo": "iPhone",
+      "tipo": "reinstallazione",
+      "unita": 1
+    }
+  ]
+}

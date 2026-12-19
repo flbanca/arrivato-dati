@@ -1,12 +1,12 @@
 {
   "data": "2026-12-15",
-  "elaborato": "2026-12-17",
+  "elaborato": "2026-12-18",
   "righe": [
     {
       "Event": "Impression",
       "Source Type": "App Store browse",
-      "conteggi": 46,
-      "unici": 18
+      "conteggi": 47,
+      "unici": 19
     },
     {
       "Event": "Impression",
@@ -17,8 +17,8 @@
     {
       "Event": "Page view",
       "Source Type": "App Store browse",
-      "conteggi": 13,
-      "unici": 8
+      "conteggi": 14,
+      "unici": 9
     },
     {
       "Event": "Page view",
