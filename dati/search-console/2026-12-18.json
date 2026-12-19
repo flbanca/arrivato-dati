@@ -1508,9 +1508,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 23,
+          "impressioni": 24,
           "page": "https://arriva-to.it/fermate/28/",
-          "posizione": 7.0,
+          "posizione": 7.12,
           "query": "fermata 28"
         },
         {
@@ -1947,6 +1947,16 @@
           "clic": 0,
           "country": "ita",
           "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/8174/",
+          "posizione": 5.0,
+          "query": "fermata 8175"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
           "device": "MOBILE",
           "impressioni": 2,
           "page": "https://arriva-to.it/fermate/857/",
@@ -1968,7 +1978,7 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/fermate/2903/",
           "posizione": 7.0,
           "query": "fermata giardini sartore"
@@ -2731,9 +2741,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/fermate/212/",
-          "posizione": 8.5
+          "posizione": 8.33
         },
         {
           "clic": 0,
@@ -3032,9 +3042,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 31,
+          "impressioni": 32,
           "page": "https://arriva-to.it/fermate/28/",
-          "posizione": 7.55
+          "posizione": 7.62
         },
         {
           "clic": 0,
@@ -3081,9 +3091,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 4,
+          "impressioni": 5,
           "page": "https://arriva-to.it/fermate/2903/",
-          "posizione": 6.5
+          "posizione": 6.6
         },
         {
           "clic": 0,
@@ -3446,6 +3456,13 @@
           "clic": 0,
           "ctr": 0.0,
           "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/427/",
+          "posizione": 7.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
           "page": "https://arriva-to.it/fermate/439/",
           "posizione": 6.0
         },
@@ -3634,9 +3651,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 4,
+          "impressioni": 5,
           "page": "https://arriva-to.it/fermate/8174/",
-          "posizione": 6.5
+          "posizione": 6.2
         },
         {
           "clic": 0,
