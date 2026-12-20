@@ -159,6 +159,35 @@ class Cruscotto(unittest.TestCase):
             {"fonte": "sito", "valore": 4, "nome": "dirette e altre"}]})
         self.assertEqual([x.get("nome") for x in i["passi"][1]["parti"]], [None, "visite al profilo Instagram", "clic delle inserzioni verso il sito"])
 
+    def test_google_play(self):
+        d = f"{self.r}/dati"
+        scrivi_json(f"{d}/google-play/scheda/2026-12-03.json", {"data": "2026-12-03", "righe": [
+            {"fonte": "Other", "ricerca": "Other", "utm_source": "meta", "utm_campaign": "meta-android-dic26", "acquisizioni": 1, "visitatori": 4},
+            {"fonte": "Google Play search", "ricerca": "arrivato", "utm_source": "Other", "utm_campaign": "Other", "acquisizioni": 2, "visitatori": 3}]})
+        scrivi_json(f"{d}/google-play/scheda/2026-12-04.json", {"data": "2026-12-04", "righe": [
+            {"fonte": "Other", "ricerca": "Other", "utm_source": "meta", "utm_campaign": "meta-android-dic26", "acquisizioni": 0, "visitatori": 2}]})
+        for g, n, a in (("2026-12-03", 3, 13), ("2026-12-04", 1, 14)):
+            scrivi_json(f"{d}/google-play/installazioni/{g}.json", {"data": g, "installazioni_utente": n, "disinstallazioni_utente": 0,
+                                                                     "installazioni_dispositivo": n, "aggiornamenti": 0, "dispositivi_attivi": a})
+        scrivi_json(f"{d}/google-play/crash/2026-12-04.json", {"data": "2026-12-04", "crash": 1, "anr": 0})
+        p = cruscotto.dati(d, dt.date(2026, 12, 5))["play"]
+        self.assertEqual(p["campagne"], [{"campagna": "meta-android-dic26", "visitatori": 6, "installazioni": 1}])
+        self.assertEqual(p["fonti"], [{"fonte": "Other", "visitatori": 6, "installazioni": 1},
+                                      {"fonte": "Google Play search", "visitatori": 3, "installazioni": 2}])
+        self.assertEqual((p["installazioni"], p["crash"], p["ultimo"], p["attivi"]), (4, 1, "2026-12-04", 14))
+
+    def test_google_play_senza_dati(self):
+        p = cruscotto.dati(f"{self.r}/dati", dt.date(2026, 12, 5))["play"]
+        self.assertEqual(p, {"fonti": [], "campagne": [], "installazioni": None, "crash": None, "ultimo": None, "attivi": None})
+
+    def test_imbuto_con_google_play(self):
+        d = f"{self.r}/dati"
+        with open(f"{d}/conteggi.csv", "w") as f:
+            f.write("data,app_primi_download,app_viste_scheda,play_installazioni,play_visite_scheda\n2026-12-04,2,10,1,6\n")
+        i = cruscotto.dati(d, dt.date(2026, 12, 5))["imbuto"]["7"]["passi"]
+        self.assertEqual(i[3], {"passo": "Scheda negli store", "totale": 16, "parti": [{"fonte": "app", "valore": 10}, {"fonte": "play", "valore": 6}]})
+        self.assertEqual(i[4], {"passo": "Download nuovi", "totale": 3, "parti": [{"fonte": "app", "valore": 2}, {"fonte": "play", "valore": 1}]})
+
     def test_imbuto_senza_le_promozioni_della_pagina(self):
         # «Promozione di www.fb.com/…» porta alla Pagina Facebook: i suoi clic non sono clic verso il sito.
         d = f"{self.r}/dati"

@@ -8,7 +8,8 @@ from . import vendite
 from .comune import leggi_json, stessa_voce
 
 CAMPI = ["data", "google_impressioni", "google_clic", "ig_copertura", "ig_visite_profilo", "ig_tocchi_link",
-         "ig_follower", "sito_visite", "sito_pagine_viste", "app_primi_download", "app_viste_scheda"]
+         "ig_follower", "sito_visite", "sito_pagine_viste", "app_primi_download", "app_viste_scheda",
+         "play_installazioni", "play_visite_scheda"]
 
 
 def _date(radice, sotto):
@@ -44,12 +45,20 @@ def riga(radice, data):
     sch = leggi_json(f"{radice}/app-store/scheda/{data}.json")
     if sch:
         r["app_viste_scheda"] = sum(x["conteggi"] for x in sch["righe"] if stessa_voce(x.get("Event"), "Page view"))
+    # Google Play: persone che installano per la prima volta (non i dispositivi) e visite alla scheda di Play.
+    pi = leggi_json(f"{radice}/google-play/installazioni/{data}.json")
+    if pi:
+        r["play_installazioni"] = pi["installazioni_utente"]
+    ps = leggi_json(f"{radice}/google-play/scheda/{data}.json")
+    if ps:
+        r["play_visite_scheda"] = sum(x["visitatori"] for x in ps["righe"])
     return r
 
 
 def scrivi(radice):
     date = sorted(_date(radice, "search-console") | _date(radice, "instagram/account") | _date(radice, "cloudflare")
-                  | _date(radice, "app-store/download") | _date(radice, "app-store/scheda") | _date(radice, "app-store/vendite"))
+                  | _date(radice, "app-store/download") | _date(radice, "app-store/scheda") | _date(radice, "app-store/vendite")
+                  | _date(radice, "google-play/installazioni") | _date(radice, "google-play/scheda"))
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=CAMPI, lineterminator="\n")
     w.writeheader()

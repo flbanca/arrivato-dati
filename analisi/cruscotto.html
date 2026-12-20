@@ -121,9 +121,9 @@ section.card{margin-bottom:22px}
 .attese ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink-mute)}
 .attese li{padding:6px 0;border-bottom:1px solid var(--hair)}.attese li:last-child{border-bottom:0}
 .attese b{color:var(--ink);font-weight:700}
-:root{--f-google:#1A6CFF;--f-instagram:#D9480F;--f-inserzioni:#12907F}
-:root[data-tema=scuro]{--f-google:#4F8BFF;--f-instagram:#E8793A;--f-inserzioni:#22A99A}
-@media (prefers-color-scheme:dark){:root:not([data-tema=chiaro]){--f-google:#4F8BFF;--f-instagram:#E8793A;--f-inserzioni:#22A99A}}
+:root{--f-google:#1A6CFF;--f-instagram:#D9480F;--f-inserzioni:#12907F;--f-play:#7048E8}
+:root[data-tema=scuro]{--f-google:#4F8BFF;--f-instagram:#E8793A;--f-inserzioni:#22A99A;--f-play:#9775FA}
+@media (prefers-color-scheme:dark){:root:not([data-tema=chiaro]){--f-google:#4F8BFF;--f-instagram:#E8793A;--f-inserzioni:#22A99A;--f-play:#9775FA}}
 .trend{position:relative}
 .trend svg{display:block;width:100%;height:auto;overflow:visible}
 .trend .gr{stroke:var(--hair);stroke-width:1}
@@ -158,7 +158,7 @@ section.card{margin-bottom:22px}
 .passo .testa .v{font:700 22px/1 "Sora",sans-serif;font-variant-numeric:tabular-nums}
 .passo .barra{display:flex;gap:2px;height:22px;margin:8px 0 6px}
 .passo .barra i{display:block;min-width:4px;border-radius:4px;background:var(--ink-mute)}
-.passo .barra i.google{background:var(--f-google)}.passo .barra i.instagram{background:var(--f-instagram)}.passo .barra i.inserzioni{background:var(--f-inserzioni)}
+.passo .barra i.google{background:var(--f-google)}.passo .barra i.instagram{background:var(--f-instagram)}.passo .barra i.inserzioni{background:var(--f-inserzioni)}.passo .barra i.play{background:var(--f-play)}
 .passo .barra.vuota{border:1px dashed var(--ink-mute);border-radius:4px;opacity:.5}
 .passo .parti{font-size:13px;color:var(--ink-mute)}
 .salto{font-size:13px;font-weight:700;color:var(--ink-soft);padding:2px 0 2px 2px}
@@ -272,7 +272,7 @@ footer a{color:var(--on-bd-accent)}
 
 <div class="kpis" id="kpis"></div>
 
-<div class="filtri"><div class="fonti" role="group" aria-label="Mostra i numeri di"><button type="button" data-f="tutto" aria-label="Tutte le fonti"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z"/></svg></button><button type="button" data-f="google" aria-label="Ricerche su Google"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button><button type="button" data-f="sito" aria-label="Visite al sito"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg></button><button type="button" data-f="instagram" aria-label="Post su Instagram"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H638l-73-80H395l-73 80H160v480Zm320-240Z"/></svg></button><button type="button" data-f="inserzioni" aria-label="Inserzioni su Meta"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M720-440v-80h160v80H720Zm48 280-128-96 48-64 128 96-48 64Zm-80-480-48-64 128-96 48 64-128 96ZM200-200v-160h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l200-120v480L320-360h-40v160h-80Zm240-182v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z"/></svg></button><button type="button" data-f="app" aria-label="Download dall'App Store"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg></button><button type="button" data-f="calendario" aria-label="Calendario dei post"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button></div><span class="etichetta" id="etichetta" aria-hidden="true"></span><div class="periodo" role="group" aria-label="Periodo dei numeri in alto"><button type="button" data-n="7">7 giorni</button><button type="button" data-n="28">28 giorni</button></div></div>
+<div class="filtri"><div class="fonti" role="group" aria-label="Mostra i numeri di"><button type="button" data-f="tutto" aria-label="Tutte le fonti"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z"/></svg></button><button type="button" data-f="google" aria-label="Ricerche su Google"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button><button type="button" data-f="sito" aria-label="Visite al sito"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg></button><button type="button" data-f="instagram" aria-label="Post su Instagram"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H638l-73-80H395l-73 80H160v480Zm320-240Z"/></svg></button><button type="button" data-f="inserzioni" aria-label="Inserzioni su Meta"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M720-440v-80h160v80H720Zm48 280-128-96 48-64 128 96-48 64Zm-80-480-48-64 128-96 48 64-128 96ZM200-200v-160h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l200-120v480L320-360h-40v160h-80Zm240-182v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z"/></svg></button><button type="button" data-f="app" aria-label="Download dagli store"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg></button><button type="button" data-f="calendario" aria-label="Calendario dei post"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button></div><span class="etichetta" id="etichetta" aria-hidden="true"></span><div class="periodo" role="group" aria-label="Periodo dei numeri in alto"><button type="button" data-n="7">7 giorni</button><button type="button" data-n="28">28 giorni</button></div></div>
 
 <section class="card" data-fonte="tutto">
 <h2>Cosa fare adesso</h2>
@@ -284,7 +284,7 @@ footer a{color:var(--on-bd-accent)}
 <section class="card" data-fonte="tutto">
 <h2>Dove si perde la gente</h2>
 <p class="note" id="imbnote"></p>
-<div class="legenda" aria-hidden="true"><span><i style="background:var(--f-google)"></i>Google</span><span><i style="background:var(--f-instagram)"></i>Instagram</span><span><i style="background:var(--f-inserzioni)"></i>Inserzioni</span></div>
+<div class="legenda" aria-hidden="true"><span><i style="background:var(--f-google)"></i>Google</span><span><i style="background:var(--f-instagram)"></i>Instagram</span><span><i style="background:var(--f-inserzioni)"></i>Inserzioni</span><span><i style="background:var(--ink-mute)"></i>App Store</span><span><i style="background:var(--f-play)"></i>Google Play</span></div>
 <div id="imbuto"></div>
 </section>
 
@@ -347,12 +347,15 @@ footer a{color:var(--on-bd-accent)}
 </section>
 
 <section class="card" data-fonte="app">
-<h2>App Store</h2>
+<h2>App Store e Google Play</h2>
 <p class="note" id="appnote"></p>
 <div id="appstoria-box" hidden><h3 id="appstoria-tit"></h3><p class="note" id="appstoria-note"></p><div class="trend" id="appstoria"></div>
 <details class="numeri"><summary>Guarda i numeri giorno per giorno</summary><div class="scroll"><table><thead><tr><th>Giorno</th><th class="r">Download</th></tr></thead><tbody id="appstoria-tab"></tbody></table></div></details></div>
 <div id="appfonti-box"><h3>Da dove arrivano i download</h3><p class="note">Apple dice la provenienza solo da quando le abbiamo chiesto i report, il 5 dicembre.</p><div id="appfonti"></div></div>
 <div id="appcamp-box"><h3>Dalle sezioni del sito</h3><p class="note">Visite alla scheda dell'App Store e download partiti dai pulsanti del sito. Apple non mostra i numeri sotto le 5 persone.</p><div id="appcamp"></div></div>
+<div id="play-box"><h3>Google Play</h3><p class="note" id="playnote"></p>
+<div id="playfonti-box" hidden><h3>Da dove arrivano le visite alla scheda di Play</h3><p class="note">Visite alla scheda e installazioni partite da lì, per provenienza.</p><div id="playfonti"></div></div>
+<div id="playcamp-box" hidden><h3>Campagne su Google Play</h3><p class="note">Visite e installazioni arrivate da link con una campagna (utm_campaign), per esempio le inserzioni.</p><div id="playcamp"></div></div></div>
 </section>
 
 <section class="card" data-fonte="google">
@@ -383,6 +386,7 @@ const pos = (v) => v == null ? "n.d." : String(v).replace(".", ",");
 const G = D.giorni.map((r) => ({ d: r.data, i: val(r.google_impressioni), c: val(r.google_clic) }));
 
 const APP = { fonti: [], campagne: [], storia: [], totale: null, ...(D.app || {}) };
+const PLAY = { fonti: [], campagne: [], installazioni: null, crash: null, ultimo: null, attivi: null, ...(D.play || {}) };
 const ADS = D.ads || { valuta: "", sette: null, campagne: [] };
 const eur = (v) => Number(v).toLocaleString("it-IT", { style: "currency", currency: ADS.valuta || "EUR" });
 
@@ -412,7 +416,7 @@ let trendN = 7, disegnaTrend = () => {};  // il grafico dell'andamento si defini
 const disegnaKpi = (n) => {
   const P = (D.periodi || {})[n] || {};
   const gi = P.google_impressioni, gc = P.google_clic, sv = P.sito_visite, sp = P.sito_pagine_viste, fo = P.ig_follower;
-  const vp = P.ig_visite_profilo, tl = P.ig_tocchi_link, cpc = P.ads_cpc, spe = P.ads_spesa, cl = P.ads_clic, dl = P.app_download, av = P.app_viste;
+  const vp = P.ig_visite_profilo, tl = P.ig_tocchi_link, cpc = P.ads_cpc, spe = P.ads_spesa, cl = P.ads_clic, dl = P.app_download, av = P.app_viste, pd = P.play_download;
   const foDelta = fo && fo.delta != null ? [`${fo.delta > 0 ? "+" : ""}${nf(fo.delta)} in ${n === 7 ? "una settimana" : "4 settimane"}`, fo.delta > 0 ? "meglio" : ""] : ["", ""];
   document.getElementById("kpis").innerHTML = [
     kpi(gi ? nf(gi.valore) : "n.d.", "volte nelle ricerche di Google", gi ? tra(gi) : "nessun giorno ancora", "google", confronto(gi, n)),
@@ -421,7 +425,7 @@ const disegnaKpi = (n) => {
     kpi(fo ? nf(fo.valore) : "n.d.", "follower su Instagram", fo ? `al ${gm(fo.al)}${vp ? ` · ${nf(vp.valore)} visite al profilo, ${nf(tl ? tl.valore : 0)} tocchi sul link` : ""}` : "", "instagram", foDelta),
     kpi(cpc && cpc.valore != null ? eur(cpc.valore) : "n.d.", "costo per clic delle inserzioni",
       spe ? `${eur(spe.valore)} spesi, ${nf(cl ? cl.valore : 0)} clic di ogni tipo` : "in arrivo da Meta", "inserzioni", confronto(cpc, n, { soldi: true, giuMeglio: true })),
-    kpi(dl ? nf(dl.valore) : "n.d.", "download nuovi dall'App Store", dl ? `${tra(dl)} · ${nf(av ? av.valore : 0)} visite alla scheda` : "in arrivo da Apple", "app", dalLancio()),
+    kpi(dl ? nf(dl.valore) : "n.d.", "download nuovi dall'App Store", `${dl ? `${tra(dl)} · ${nf(av ? av.valore : 0)} visite alla scheda` : "in arrivo da Apple"}${pd ? ` · Google Play ${nf(pd.valore)} fino al ${gm(pd.al)}` : ""}`, "app", dalLancio()),
   ].join("");
   const giorni = gi ? Math.min(n, gi.giorni) : n, [conf] = confronto(gi, n);
   document.getElementById("kicker").textContent = n === 7 ? "L'ultima settimana" : "Le ultime 4 settimane";
@@ -432,7 +436,7 @@ const disegnaKpi = (n) => {
   trendN = n; disegnaTrend();
 };
 // Imbuto: cinque passi negli stessi giorni. Le barre hanno la stessa scala; una fonte senza dati non è uno zero.
-const NOMI_FONTE = { google: "Google", instagram: "Instagram", inserzioni: "inserzioni", sito: "sito", app: "App Store" };
+const NOMI_FONTE = { google: "Google", instagram: "Instagram", inserzioni: "inserzioni", sito: "sito", app: "App Store", play: "Google Play" };
 const disegnaImbuto = (n) => {
   const I = (D.imbuto || {})[n];
   if (!I) return;
@@ -443,7 +447,7 @@ const disegnaImbuto = (n) => {
     const piene = p.parti.filter((x) => x.valore != null);
     const barra = p.totale == null ? `<div class="barra vuota"></div>`
       : `<div class="barra">${piene.map((x) => `<i class="${esc(x.fonte)}" style="width:${(x.valore / max * 100).toFixed(2)}%" title="${esc(x.nome || NOMI_FONTE[x.fonte] || x.fonte)}: ${esc(nf(x.valore))}"></i>`).join("")}</div>`;
-    const parti = p.totale == null ? "Apple non ha ancora mandato i numeri." : p.parti.length > 1 ? p.parti.map((x) => `${x.nome || NOMI_FONTE[x.fonte] || x.fonte} ${x.valore == null ? "n.d." : nf(x.valore)}`).join(" · ") : "";
+    const parti = p.totale == null ? "Gli store non hanno ancora mandato i numeri." : p.parti.length > 1 ? p.parti.map((x) => `${x.nome || NOMI_FONTE[x.fonte] || x.fonte} ${x.valore == null ? "n.d." : nf(x.valore)}`).join(" · ") : "";
     h += `<div class="passo"><div class="testa"><span>${esc(p.passo)}</span><span class="v">${p.totale == null ? "n.d." : esc(nf(p.totale))}</span></div>${barra}<div class="parti">${esc(parti)}</div></div>`;
     if (p.totale != null) prima = p.totale;
   });
@@ -455,7 +459,7 @@ disegnaKpi(7);
 
 // Consigli: regole fisse calcolate dalla raccolta. In pagina i primi tre; gli altri e le regole senza dati sotto.
 const C = D.consigli || { consigli: [], in_attesa: [] };
-const NOMI_SEZIONE = { google: "Google", sito: "il sito", instagram: "Instagram", inserzioni: "le inserzioni", app: "l'App Store", calendario: "il calendario" };
+const NOMI_SEZIONE = { google: "Google", sito: "il sito", instagram: "Instagram", inserzioni: "le inserzioni", app: "gli store", calendario: "il calendario" };
 const voce = (c) => `<li><div><div class="t">${esc(c.titolo)}</div><div class="n">${esc(c.numeri)}</div></div><button type="button" data-vai="${esc(c.fonte)}">Vedi ${esc(NOMI_SEZIONE[c.fonte] || c.fonte)}</button></li>`;
 document.getElementById("fare").innerHTML = C.consigli.slice(0, 3).map(voce).join("");
 const regole = C.consigli.length + C.in_attesa.length;
@@ -601,6 +605,18 @@ document.getElementById("appcamp-box").hidden = !APP.campagne.length;
 righe("appfonti", APP.fonti.map((r) => ({ ...r, v: r.download })), (r) => esc(FONTI_APP[r.fonte] || r.fonte), (r) => r.v);
 righe("appcamp", APP.campagne.map((r) => ({ ...r, v: r.viste })), (r) => esc(SEZIONI[r.campagna] || r.campagna), (r) => r.v,
   (r) => `${nf(r.download)} download`);
+
+// Google Play: i report arrivano con qualche giorno di ritardo; «Other» è il nome che Google dà a ciò che non sa dividere.
+const FONTI_PLAY = { "Google Play search": "Ricerca su Google Play", "Google Play explore": "Navigazione su Google Play",
+  "Third-party referrals": "Link da siti e app", "Other": "Altro o non indicato" };
+const installa = (n) => n === 1 ? "1 installazione" : `${nf(n)} installazioni`;
+document.getElementById("playnote").textContent = PLAY.ultimo
+  ? `${installa(PLAY.installazioni)} nuove fino al ${gm(PLAY.ultimo)}, quando l'app era su ${nf(PLAY.attivi)} dispositivi Android.${PLAY.crash ? ` Google ha segnalato ${PLAY.crash === 1 ? "1 crash" : `${nf(PLAY.crash)} crash`}.` : ""} Google manda i numeri con qualche giorno di ritardo; qui si contano le persone che installano per la prima volta.`
+  : "Google non ha ancora mandato i numeri di Play: arrivano con qualche giorno di ritardo.";
+document.getElementById("playfonti-box").hidden = !PLAY.fonti.length;
+document.getElementById("playcamp-box").hidden = !PLAY.campagne.length;
+righe("playfonti", PLAY.fonti.map((r) => ({ ...r, v: r.visitatori })), (r) => esc(FONTI_PLAY[r.fonte] || r.fonte), (r) => r.v, (r) => installa(r.installazioni));
+righe("playcamp", PLAY.campagne.map((r) => ({ ...r, v: r.visitatori })), (r) => esc(SEZIONI[r.campagna] || r.campagna), (r) => r.v, (r) => installa(r.installazioni));
 
 
 // Inserzioni: per campagna, spesa e costo per clic. Il costo per clic è spesa diviso clic, come lo calcola Meta.
