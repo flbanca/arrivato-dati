@@ -1,0 +1,107 @@
+{
+  "data": "2026-12-19",
+  "righe": [
+    {
+      "annuncio": "B · Avviso quando scendere",
+      "azioni": {
+        "landing_page_view": 20,
+        "link_click": 19,
+        "omni_landing_page_view": 20,
+        "onsite_conversion.post_net_like": 1,
+        "onsite_conversion.post_unlike": 1,
+        "page_engagement": 129,
+        "post_engagement": 129,
+        "post_interaction_gross": 2,
+        "post_interaction_net": 1,
+        "post_reaction": 2,
+        "video_view": 108
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 22,
+      "clic_link": 19,
+      "copertura": 635,
+      "id": "52561580692771",
+      "impressioni": 678,
+      "spesa": 2.0
+    },
+    {
+      "annuncio": "Cosa succede a Torino, e come arrivarci",
+      "azioni": {
+        "link_click": 17,
+        "onsite_conversion.post_net_like": 1,
+        "page_engagement": 79,
+        "post_engagement": 79,
+        "post_interaction_gross": 1,
+        "post_interaction_net": 1,
+        "post_reaction": 1,
+        "video_view": 61
+      },
+      "campagna": "Follower Instagram dicembre",
+      "clic": 17,
+      "clic_link": 17,
+      "copertura": 360,
+      "id": "52562461564571",
+      "impressioni": 375,
+      "spesa": 1.84
+    },
+    {
+      "annuncio": "B · Avviso quando scendere",
+      "azioni": {
+        "landing_page_view": 26,
+        "link_click": 26,
+        "omni_landing_page_view": 26,
+        "onsite_conversion.post_net_save": 1,
+        "onsite_conversion.post_save": 1,
+        "page_engagement": 184,
+        "post_engagement": 184,
+        "post_interaction_gross": 1,
+        "post_interaction_net": 1,
+        "video_view": 157
+      },
+      "campagna": "Download Android dicembre",
+      "clic": 30,
+      "clic_link": 26,
+      "copertura": 686,
+      "id": "52564157965971",
+      "impressioni": 704,
+      "spesa": 1.83
+    },
+    {
+      "annuncio": "A · Attesa alla fermata",
+      "azioni": {
+        "landing_page_view": 5,
+        "link_click": 7,
+        "omni_landing_page_view": 5,
+        "page_engagement": 35,
+        "post_engagement": 35,
+        "video_view": 28
+      },
+      "campagna": "Download Android dicembre",
+      "clic": 6,
+      "clic_link": 7,
+      "copertura": 107,
+      "id": "52564157966371",
+      "impressioni": 119,
+      "spesa": 0.4
+    },
+    {
+      "annuncio": "A · Attesa alla fermata",
+      "azioni": {
+        "landing_page_view": 2,
+        "link_click": 2,
+        "omni_landing_page_view": 2,
+        "page_engagement": 14,
+        "post_engagement": 14,
+        "video_view": 12
+      },
+      "campagna": "Download iOS dicembre",
+      "clic": 2,
+      "clic_link": 2,
+      "copertura": 38,
+      "id": "52561575443571",
+      "impressioni": 38,
+      "spesa": 0.16
+    }
+  ],
+  "valuta": "EUR"
+}

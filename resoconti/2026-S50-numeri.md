@@ -102,8 +102,8 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 12/12 | STORY | 2026-12-12-storia-tram-storico | 1 | 31 (provvisorio) | 41 | n.d. | 0 |
 | 12/12 | FEED | 2026-12-11-babbi-natale | 7 | 32 (mediana 31) | 53 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |
-| 13/12 | FEED | 2026-12-13-gita-4-balon | 6 | 44 (provvisorio) | 101 | 0 | 0 |
-| 13/12 | FEED | 2026-11-22-domanda | 6 | 26 (provvisorio) | 43 | 0 | 0 |
+| 13/12 | FEED | 2026-12-13-gita-4-balon | 7 | 48 (mediana 31) | 105 | 0 | 0 |
+| 13/12 | FEED | 2026-11-22-domanda | 7 | 29 (mediana 31) | 47 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -128,8 +128,8 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | 10/12 | 2026-12-10-biblioteca-centrale | 7 | 0 | 0 | 0 |
 | 11/12 | https://www.facebook.com/reel/1350961380452393/ | 7 | 0 | 0 | 0 |
 | 12/12 | 2026-12-11-babbi-natale | 7 | 0 | 0 | 0 |
-| 13/12 | 2026-12-13-gita-4-balon | 6 | 0 | 0 | 0 |
-| 13/12 | 2026-11-22-domanda | 6 | 0 | 0 | 0 |
+| 13/12 | 2026-12-13-gita-4-balon | 7 | 0 | 0 | 0 |
+| 13/12 | 2026-11-22-domanda | 7 | 0 | 0 | 0 |
 
 ## Sito (7/12–13/12)
 
