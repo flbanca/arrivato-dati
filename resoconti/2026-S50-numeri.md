@@ -102,7 +102,7 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 12/12 | STORY | 2026-12-12-storia-tram-storico | 1 | 31 (provvisorio) | 41 | n.d. | 0 |
 | 12/12 | FEED | 2026-12-11-babbi-natale | 7 | 32 (mediana 31) | 53 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |
-| 13/12 | FEED | 2026-12-13-gita-4-balon | 7 | 48 (mediana 31) | 105 | 0 | 0 |
+| 13/12 | FEED | 2026-12-13-gita-4-balon | 7 | 49 (mediana 31) | 105 | 0 | 0 |
 | 13/12 | FEED | 2026-11-22-domanda | 7 | 29 (mediana 31) | 47 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)

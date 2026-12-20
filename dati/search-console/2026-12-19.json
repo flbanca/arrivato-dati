@@ -318,6 +318,16 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/208/",
+          "posizione": 10.0,
+          "query": "208 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
           "impressioni": 5,
           "page": "https://arriva-to.it/fermate/2089/",
           "posizione": 9.0,
@@ -2283,6 +2293,13 @@
         {
           "clic": 0,
           "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/208/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
           "impressioni": 5,
           "page": "https://arriva-to.it/fermate/2089/",
           "posizione": 9.0
@@ -2577,9 +2594,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 11,
+          "impressioni": 12,
           "page": "https://arriva-to.it/fermate/3010/",
-          "posizione": 9.27
+          "posizione": 9.33
         },
         {
           "clic": 0,
