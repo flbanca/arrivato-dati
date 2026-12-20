@@ -7,13 +7,14 @@ import json
 import os
 import sys
 
-from . import app_store, cloudflare, conteggi, google_auth, inserzioni, meta, search_console, vendite
+from . import app_store, cloudflare, conteggi, google_auth, google_play, inserzioni, meta, search_console, vendite
 from .comune import ErroreFonte, giorni, http_json, oggi_roma, scrivi_json
 
 IG_USER = "17841453280752624"
 PAGINA = "1441718615691796"
 SEGRETI = {
     "google": ["GSC_SERVICE_ACCOUNT"],
+    "google-play": ["GSC_SERVICE_ACCOUNT"],  # lo stesso account di servizio, invitato anche in Play Console
     "instagram": ["META_INSIGHTS_TOKEN"],
     "facebook": ["META_INSIGHTS_TOKEN"],
     "inserzioni": ["META_INSIGHTS_TOKEN"],
@@ -61,8 +62,8 @@ def _senza_segreti(msg, ambiente):
     return msg
 
 
-def _token_google(ambiente, http):
-    token = google_auth.token_accesso(_credenziali_google(ambiente["GSC_SERVICE_ACCOUNT"]), http=http)
+def _token_google(ambiente, http, scope=google_auth.SCOPE):
+    token = google_auth.token_accesso(_credenziali_google(ambiente["GSC_SERVICE_ACCOUNT"]), scope=scope, http=http)
     SEGRETI_TROVATI.add(token)
     return token
 
@@ -95,7 +96,7 @@ def esegui(argv, ambiente, http=http_json, adesso=None, radice="dati"):
     if os.path.exists(f"{radice}/esito.json"):
         os.remove(f"{radice}/esito.json")
     ieri = oggi - dt.timedelta(days=1)
-    cartelle = {f: f"{radice}/{f}" for f in ("search-console", "instagram", "facebook", "inserzioni", "cloudflare", "app-store")}
+    cartelle = {f: f"{radice}/{f}" for f in ("search-console", "instagram", "facebook", "inserzioni", "cloudflare", "app-store", "google-play")}
     # Meta non dipende da --da: senza post salvati si prendono tutti, poi solo quelli degli ultimi 30 giorni.
     vita = {f: VITA_TUTTA if _vuota(cartelle[f], "*.json") else VITA_NORMALE for f in ("instagram", "facebook")}
 
@@ -104,6 +105,9 @@ def esegui(argv, ambiente, http=http_json, adesso=None, radice="dati"):
         "google": lambda: search_console.raccogli(
             giorni(_inizio(a.da, INIZIO_GSC, cartelle["search-console"], oggi - dt.timedelta(days=5)), ieri),
             _token_google(ambiente, http), cartelle["search-console"], http),
+        # Google Play riscrive i report del mese con qualche giorno di ritardo: si rileggono mese in corso e mese prima.
+        "google-play": lambda: google_play.raccogli(
+            _token_google(ambiente, http, google_play.SCOPE), cartelle["google-play"], oggi, http),
         "instagram": lambda: meta.raccogli_instagram(
             IG_USER, ambiente["META_INSIGHTS_TOKEN"], oggi, cartelle["instagram"], http, vita["instagram"]),
         "facebook": lambda: meta.raccogli_facebook(

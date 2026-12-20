@@ -19,8 +19,8 @@ class Conteggi(unittest.TestCase):
             with open(os.path.join(r, "conteggi.csv")) as f:
                 righe = f.read().splitlines()
             self.assertEqual(righe[0], ",".join(conteggi.CAMPI))
-            self.assertEqual(righe[1], "2026-12-03,60,3,,,,,,,,")
-            self.assertEqual(righe[2], "2026-12-04,,,300,12,3,120,12,15,,")
+            self.assertEqual(righe[1], "2026-12-03,60,3,,,,,,,,,,")
+            self.assertEqual(righe[2], "2026-12-04,,,300,12,3,120,12,15,,,,")
             self.assertFalse(conteggi.scrivi(r))
 
     def test_search_console_senza_righe_non_e_zero(self):
@@ -31,7 +31,7 @@ class Conteggi(unittest.TestCase):
             conteggi.scrivi(r)
             with open(os.path.join(r, "conteggi.csv")) as f:
                 righe = f.read().splitlines()
-            self.assertEqual(righe[1], "2026-12-04,,,,,,,9,12,,")
+            self.assertEqual(righe[1], "2026-12-04,,,,,,,9,12,,,,")
 
     def test_app_store(self):
         with tempfile.TemporaryDirectory() as r:
@@ -45,7 +45,19 @@ class Conteggi(unittest.TestCase):
             conteggi.scrivi(r)
             with open(os.path.join(r, "conteggi.csv")) as f:
                 righe = f.read().splitlines()
-            self.assertEqual(righe[1], "2026-12-05,,,,,,,,,6,30")
+            self.assertEqual(righe[1], "2026-12-05,,,,,,,,,6,30,,")
+
+    def test_google_play(self):
+        with tempfile.TemporaryDirectory() as r:
+            scrivi_json(f"{r}/google-play/installazioni/2026-12-15.json", {"data": "2026-12-15", "installazioni_utente": 3,
+                        "disinstallazioni_utente": 1, "installazioni_dispositivo": 4, "aggiornamenti": 2, "dispositivi_attivi": 14})
+            scrivi_json(f"{r}/google-play/scheda/2026-12-15.json", {"data": "2026-12-15", "righe": [
+                {"fonte": "Other", "ricerca": "Other", "utm_source": "meta", "utm_campaign": "meta-android-dic26", "acquisizioni": 1, "visitatori": 4},
+                {"fonte": "Google Play search", "ricerca": "arrivato", "utm_source": "Other", "utm_campaign": "Other", "acquisizioni": 2, "visitatori": 3}]})
+            conteggi.scrivi(r)
+            with open(os.path.join(r, "conteggi.csv")) as f:
+                righe = f.read().splitlines()
+            self.assertEqual(righe[1], "2026-12-15,,,,,,,,,,,3,7")
 
     def test_i_report_di_vendita_vincono_e_portano_la_storia(self):
         with tempfile.TemporaryDirectory() as r:

@@ -15,6 +15,14 @@ Serve il segreto `GSC_SERVICE_ACCOUNT`.
 7. Vai su search.google.com/search-console → Impostazioni → Utenti e autorizzazioni → Aggiungi utente: incolla l'email, permesso «Limitato». Ripeti per tutte e due le proprietà del sito.
 8. Cancella il file JSON dal Mac (anche dal Cestino).
 
+### Google Play
+
+Non serve un segreto nuovo: la raccolta usa lo stesso account di servizio di `GSC_SERVICE_ACCOUNT`.
+
+1. Vai su play.google.com/console → Utenti e autorizzazioni → Invita nuovi utenti.
+2. Incolla l'email dell'account di servizio. Nella scheda Autorizzazioni account spunta «Visualizza informazioni sull'app e scarica report collettivi» e nient'altro.
+3. L'accesso all'archivio dei report può arrivare fino a 24 ore dopo l'invito.
+
 ## 2. Meta (Instagram e Facebook)
 
 Serve il segreto `META_INSIGHTS_TOKEN`.

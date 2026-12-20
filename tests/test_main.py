@@ -11,6 +11,13 @@ from raccolta.comune import scrivi_json
 ADESSO = dt.datetime(2026, 12, 5, 6, 0, tzinfo=dt.timezone.utc)  # 07:00 a Torino
 
 
+def setUpModule():
+    # Google Play usa lo stesso segreto di Search Console: nei test non deve mai andare in rete.
+    finto = mock.patch.object(principale.google_play, "raccogli", return_value=[])
+    finto.start()
+    unittest.addModuleCleanup(finto.stop)
+
+
 class Esegui(unittest.TestCase):
     def test_senza_segreti_tutto_saltato(self):
         with tempfile.TemporaryDirectory() as r:
@@ -84,6 +91,29 @@ class Esegui(unittest.TestCase):
 AMB_TUTTI = {"GSC_SERVICE_ACCOUNT": json.dumps({"client_email": "a", "private_key": "k"}), "CF_API_TOKEN": "t",
              "CF_ACCOUNT_ID": "a", "META_INSIGHTS_TOKEN": "m", "ASC_KEY_ID": "K", "ASC_ISSUER_ID": "I", "ASC_VENDOR_NUMBER": "85000000",
              "ASC_PRIVATE_KEY": "-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n"}
+
+
+class GooglePlay(unittest.TestCase):
+    def test_token_con_lo_scope_di_cloud_storage(self):
+        visto = {}
+
+        def token(credenziali, scope, http):
+            visto["scope"] = scope
+            return "T"
+
+        def raccogli(t, cartella, oggi, http):
+            visto["chiamata"] = (t, os.path.basename(cartella), oggi.isoformat())
+            return ["installazioni/2026-12-04"]
+
+        amb = {"GSC_SERVICE_ACCOUNT": json.dumps({"client_email": "a", "private_key": "k"})}
+        with tempfile.TemporaryDirectory() as r, \
+                mock.patch.object(principale.google_auth, "token_accesso", side_effect=token), \
+                mock.patch.object(principale.search_console, "raccogli", return_value=[]), \
+                mock.patch.object(principale.google_play, "raccogli", side_effect=raccogli):
+            esito = principale.esegui([], amb, adesso=ADESSO, radice=r)
+        self.assertEqual(esito["google-play"], "ok")
+        self.assertEqual(visto["scope"], "https://www.googleapis.com/auth/devstorage.read_only")
+        self.assertEqual(visto["chiamata"], ("T", "google-play", "2026-12-05"))
 
 
 class Finestre(unittest.TestCase):

@@ -108,6 +108,32 @@ def _app_store(cartella, giorni):
             **_download_dal_lancio(cartella)}
 
 
+def _google_play(cartella, giorni):
+    """Visite alla scheda di Play per provenienza e per campagna (utm_campaign), installazioni e crash negli stessi giorni."""
+    fonti, campagne, inst, crash, letti = {}, {}, None, None, []
+    for g in giorni:
+        k = g.isoformat()
+        for r in (leggi_json(os.path.join(cartella, "scheda", f"{k}.json")) or {}).get("righe", []):
+            f = fonti.setdefault(r["fonte"], {"fonte": r["fonte"], "visitatori": 0, "installazioni": 0})
+            f["visitatori"] += r["visitatori"]
+            f["installazioni"] += r["acquisizioni"]
+            if r.get("utm_campaign") not in ("", "Other", None):
+                c = campagne.setdefault(r["utm_campaign"], {"campagna": r["utm_campaign"], "visitatori": 0, "installazioni": 0})
+                c["visitatori"] += r["visitatori"]
+                c["installazioni"] += r["acquisizioni"]
+        i = leggi_json(os.path.join(cartella, "installazioni", f"{k}.json"))
+        if i:
+            inst = (inst or 0) + i["installazioni_utente"]
+            letti.append(i)
+        c = leggi_json(os.path.join(cartella, "crash", f"{k}.json"))
+        if c:
+            crash = (crash or 0) + c["crash"]
+    ultimo = max(letti, key=lambda x: x["data"]) if letti else None
+    ordina = lambda d: sorted(d.values(), key=lambda x: (-x["visitatori"], -x["installazioni"], x.get("fonte") or x.get("campagna")))
+    return {"fonti": ordina(fonti), "campagne": ordina(campagne), "installazioni": inst, "crash": crash,
+            "ultimo": ultimo["data"] if ultimo else None, "attivi": ultimo["dispositivi_attivi"] if ultimo else None}
+
+
 def _download_dal_lancio(cartella):
     """Primi download giorno per giorno dai report di vendita, dal primo giorno con almeno un download."""
     file = [leggi_json(p) for p in sorted(glob.glob(os.path.join(cartella, "vendite", "????-??-??.json")))]
@@ -220,7 +246,8 @@ def _inserzioni(cartella, giorni, soglie=None):
 
 SOMME = {"google_impressioni": "google_impressioni", "google_clic": "google_clic", "sito_visite": "sito_visite",
          "sito_pagine_viste": "sito_pagine_viste", "ig_visite_profilo": "ig_visite_profilo", "ig_tocchi_link": "ig_tocchi_link",
-         "app_download": "app_primi_download", "app_viste": "app_viste_scheda"}
+         "app_download": "app_primi_download", "app_viste": "app_viste_scheda",
+         "play_download": "play_installazioni", "play_viste": "play_visite_scheda"}
 
 
 def _serie(conteggi, colonna):
@@ -298,8 +325,8 @@ def _imbuto(conteggi, cartella_ads, fino_a, n, cartella_sito=None):
     passi = [("Ci hanno visto", [("google", col("google_impressioni")), ("instagram", col("ig_copertura")), ("inserzioni", da_ads("impressioni"))]),
              ("Hanno cliccato", [("google", col("google_clic")), ("instagram", col("ig_visite_profilo")), ("inserzioni", da_ads("clic_link"))]),
              ("Visite al sito", [("sito", col("sito_visite"))]),
-             ("Scheda dell'App Store", [("app", col("app_viste_scheda"))]),
-             ("Download nuovi", [("app", col("app_primi_download"))])]
+             ("Scheda negli store", [("app", col("app_viste_scheda")), ("play", col("play_visite_scheda"))]),
+             ("Download nuovi", [("app", col("app_primi_download")), ("play", col("play_installazioni"))])]
     out = [{"passo": nome, "parti": [{"fonte": f, "valore": v} for f, v in parti],
             "totale": sum(v for _, v in parti if v is not None) if any(v is not None for _, v in parti) else None}
            for nome, parti in passi]
@@ -369,6 +396,7 @@ def dati(radice_dati, oggi, coda=None):
         "prov": [{"provenienza": k, "visite": v} for k, v in prov],
         "ai": [{"assistente": k, "visite": v} for k, v in ai],
         "app": _app_store(os.path.join(radice_dati, "app-store"), giorni),
+        "play": _google_play(os.path.join(radice_dati, "google-play"), giorni),
         "ads": ads,
         "pag": [{"pagina": k, "impressioni": v["impressioni"], "clic": v["clic"], "posizione_media": _pos(v["posizione"])}
                 for k, v in pagine[:30]],
