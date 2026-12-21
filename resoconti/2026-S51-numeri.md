@@ -147,10 +147,10 @@ Giorni con dati dell'account: 7 su 7 (settimana prima: 7 su 7).
 
 |  | Questa settimana | Settimana prima | Variazione |
 |---|---|---|---|
-| Copertura (somma dei giorni) | 7950 | 4764 | +67% |
-| Visite al profilo | 207 | 166 | +25% |
-| Tocchi sul link | 73 | 22 | +232% |
-| Follower a fine settimana (contati alle 7 del giorno dopo) | 133 | 81 |  |
+| Copertura (somma dei giorni) | 8070 | 4764 | +69% |
+| Visite al profilo | 214 | 166 | +29% |
+| Tocchi sul link | 117 | 22 | +432% |
+| Follower a fine settimana (contati alle 7 del giorno dopo) | 135 | 81 |  |
 
 ### Post della settimana
 
@@ -158,18 +158,18 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|
-| 14/12 | FEED | 2026-12-14-concerti-inalpi | 7 | 31 (mediana 31) | 44 | 0 | 0 |
+| 14/12 | FEED | 2026-12-14-concerti-inalpi | 7 | 32 (mediana 32) | 45 | 0 | 0 |
 | 15/12 | STORY | 2026-12-15-storia-concerto-conservatorio | 1 | 28 (provvisorio) | 39 | n.d. | 0 |
-| 15/12 | REELS | 2026-12-15-reel-segui-il-mezzo | 6 | 54 (provvisorio) | 65 | 0 | 0 |
+| 15/12 | REELS | 2026-12-15-reel-segui-il-mezzo | 6 | 56 (provvisorio) | 67 | 0 | 0 |
 | 16/12 | STORY | 2026-12-16-trex-storia | 1 | 100 (provvisorio) | 139 | n.d. | 1 |
-| 16/12 | FEED | 2026-12-16-scendi-qui-fiorio | 5 | 35 (provvisorio) | 62 | 0 | 0 |
-| 17/12 | FEED | 2026-12-17-trex-museo-cinema | 4 | 34 (provvisorio) | 44 | 0 | 2 |
-| 19/12 | FEED | 2026-12-19-ogr-pop-up-market | 2 | 32 (provvisorio) | 29 | 1 | 1 |
+| 16/12 | FEED | 2026-12-16-scendi-qui-fiorio | 5 | 37 (provvisorio) | 65 | 0 | 0 |
+| 17/12 | FEED | 2026-12-17-trex-museo-cinema | 4 | 36 (provvisorio) | 46 | 0 | 2 |
+| 19/12 | FEED | 2026-12-19-ogr-pop-up-market | 2 | 35 (provvisorio) | 31 | 1 | 1 |
 | 19/12 | STORY | 2026-12-19-storia-cabaret-di-natale | 1 | 186 (provvisorio) | 236 | n.d. | 1 |
 | 19/12 | STORY | 2026-12-19-storia-ludoday | 1 | 34 (provvisorio) | 37 | n.d. | 0 |
 | 19/12 | STORY | 2026-12-19-storia-operaio-logistica | 1 | 28 (provvisorio) | 32 | n.d. | 0 |
-| 20/12 | FEED | 2026-12-20-gita-9-valentino | 1 | 10 (provvisorio) | 19 | 0 | 0 |
-| 20/12 | FEED | 2026-12-20-scendi-qui-stratta | 1 | 5 (provvisorio) | 9 | 0 | 0 |
+| 20/12 | FEED | 2026-12-20-gita-9-valentino | 1 | 13 (provvisorio) | 23 | 0 | 0 |
+| 20/12 | FEED | 2026-12-20-scendi-qui-stratta | 1 | 7 (provvisorio) | 11 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -178,19 +178,19 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | Giorno | Tipo | Post | Età misura | Copertura | Visualizzazioni | Salvati | Condivisioni |
 |---|---|---|---|---|---|---|---|
 | 7/12 | STORY | 2026-12-07-festivo | 1 | 19 (provvisorio) | 23 | n.d. | 0 |
-| 7/12 | FEED | 2026-12-07-avvisa-chi-ti-aspetta | 7 | 30 (mediana 31) | 62 | 0 | 0 |
-| 8/12 | FEED | 2026-12-04-villaggio-natale | 7 | 35 (mediana 31) | 55 | 0 | 0 |
+| 7/12 | FEED | 2026-12-07-avvisa-chi-ti-aspetta | 7 | 30 (mediana 32) | 62 | 0 | 0 |
+| 8/12 | FEED | 2026-12-04-villaggio-natale | 7 | 35 (mediana 32) | 55 | 0 | 0 |
 | 8/12 | STORY | 2026-12-04-villaggio-natale-storia | 1 | 17 (provvisorio) | 21 | n.d. | 0 |
 | 9/12 | STORY | 2026-12-09-cremonini-oggi | 1 | 23 (provvisorio) | 38 | n.d. | 0 |
 | 10/12 | STORY | 2026-12-10-consigli-weekend | 1 | 23 (provvisorio) | 27 | n.d. | 0 |
-| 10/12 | FEED | 2026-12-10-biblioteca-centrale | 7 | 74 (mediana 31) | 131 | 0 | 0 |
+| 10/12 | FEED | 2026-12-10-biblioteca-centrale | 7 | 74 (mediana 32) | 131 | 0 | 0 |
 | 11/12 | STORY | 2026-12-11-biblioteca-apre | 1 | 105 (provvisorio) | 136 | n.d. | 1 |
 | 11/12 | REELS | 2026-12-11-reel-percorso | 7 | 64 (mediana 51) | 88 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-storia-tram-storico | 1 | 31 (provvisorio) | 41 | n.d. | 0 |
-| 12/12 | FEED | 2026-12-11-babbi-natale | 7 | 32 (mediana 31) | 53 | 0 | 0 |
+| 12/12 | FEED | 2026-12-11-babbi-natale | 7 | 32 (mediana 32) | 53 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |
-| 13/12 | FEED | 2026-12-13-gita-4-balon | 7 | 49 (mediana 31) | 105 | 0 | 0 |
-| 13/12 | FEED | 2026-11-22-domanda | 7 | 29 (mediana 31) | 47 | 0 | 0 |
+| 13/12 | FEED | 2026-12-13-gita-4-balon | 7 | 49 (mediana 32) | 105 | 0 | 0 |
+| 13/12 | FEED | 2026-11-22-domanda | 7 | 29 (mediana 32) | 47 | 0 | 0 |
 
 ## Facebook (14/12–20/12)
 
