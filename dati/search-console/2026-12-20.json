@@ -169,6 +169,16 @@
           "ctr": 0.0,
           "device": "MOBILE",
           "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.0,
+          "query": "5t arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
           "page": "https://arriva-to.it/arrivi/",
           "posizione": 7.0,
           "query": "5t arrivi in fermata"
@@ -468,9 +478,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 5,
+          "impressioni": 6,
           "page": "https://arriva-to.it/",
-          "posizione": 6.8
+          "posizione": 6.83
         },
         {
           "clic": 0,

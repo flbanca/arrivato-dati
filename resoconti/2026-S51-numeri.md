@@ -147,7 +147,7 @@ Giorni con dati dell'account: 7 su 7 (settimana prima: 7 su 7).
 
 |  | Questa settimana | Settimana prima | Variazione |
 |---|---|---|---|
-| Copertura (somma dei giorni) | 7929 | 4764 | +66% |
+| Copertura (somma dei giorni) | 7950 | 4764 | +67% |
 | Visite al profilo | 207 | 166 | +25% |
 | Tocchi sul link | 73 | 22 | +232% |
 | Follower a fine settimana (contati alle 7 del giorno dopo) | 133 | 81 |  |
@@ -168,7 +168,7 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 19/12 | STORY | 2026-12-19-storia-cabaret-di-natale | 1 | 186 (provvisorio) | 236 | n.d. | 1 |
 | 19/12 | STORY | 2026-12-19-storia-ludoday | 1 | 34 (provvisorio) | 37 | n.d. | 0 |
 | 19/12 | STORY | 2026-12-19-storia-operaio-logistica | 1 | 28 (provvisorio) | 32 | n.d. | 0 |
-| 20/12 | FEED | 2026-12-20-gita-9-valentino | 1 | 9 (provvisorio) | 18 | 0 | 0 |
+| 20/12 | FEED | 2026-12-20-gita-9-valentino | 1 | 10 (provvisorio) | 19 | 0 | 0 |
 | 20/12 | FEED | 2026-12-20-scendi-qui-stratta | 1 | 5 (provvisorio) | 9 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
