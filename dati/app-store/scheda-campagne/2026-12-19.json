@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-19",
+  "elaborato": "2026-12-20",
+  "righe": [
+    {
+      "Campaign": "",
+      "Event": "Impression",
+      "conteggi": 26,
+      "unici": 26
+    },
+    {
+      "Campaign": "",
+      "Event": "Tap",
+      "conteggi": 17,
+      "unici": 17
+    }
+  ]
+}
