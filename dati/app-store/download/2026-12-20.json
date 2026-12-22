@@ -1,0 +1,36 @@
+{
+  "data": "2026-12-20",
+  "elaborato": "2026-12-21",
+  "righe": [
+    {
+      "Device": "iPad",
+      "Download Type": "Auto-update",
+      "Source Type": "App Store search",
+      "conteggi": 2
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPad",
+      "Download Type": "Auto-update",
+      "Source Type": "App referrer",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "First-time download",
+      "Source Type": "App referrer",
+      "conteggi": 3
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Restore",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    }
+  ]
+}

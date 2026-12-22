@@ -1,0 +1,93 @@
+{
+  "data": "2026-12-21",
+  "righe": [
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 4,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 4
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "HK",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "l.instagram.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "l.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 2,
+      "percorso": "/privacy.html",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/come-arrivare/parco-del-valentino.html",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 3,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 3
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 12,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 12
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 14,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 14
+    }
+  ]
+}

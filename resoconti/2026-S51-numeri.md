@@ -160,16 +160,16 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 |---|---|---|---|---|---|---|---|
 | 14/12 | FEED | 2026-12-14-concerti-inalpi | 7 | 32 (mediana 32) | 45 | 0 | 0 |
 | 15/12 | STORY | 2026-12-15-storia-concerto-conservatorio | 1 | 28 (provvisorio) | 39 | n.d. | 0 |
-| 15/12 | REELS | 2026-12-15-reel-segui-il-mezzo | 6 | 56 (provvisorio) | 67 | 0 | 0 |
+| 15/12 | REELS | 2026-12-15-reel-segui-il-mezzo | 7 | 56 (mediana 56) | 67 | 0 | 0 |
 | 16/12 | STORY | 2026-12-16-trex-storia | 1 | 100 (provvisorio) | 139 | n.d. | 1 |
-| 16/12 | FEED | 2026-12-16-scendi-qui-fiorio | 5 | 37 (provvisorio) | 65 | 0 | 0 |
-| 17/12 | FEED | 2026-12-17-trex-museo-cinema | 4 | 36 (provvisorio) | 46 | 0 | 2 |
-| 19/12 | FEED | 2026-12-19-ogr-pop-up-market | 2 | 35 (provvisorio) | 31 | 1 | 1 |
+| 16/12 | FEED | 2026-12-16-scendi-qui-fiorio | 6 | 38 (provvisorio) | 67 | 0 | 0 |
+| 17/12 | FEED | 2026-12-17-trex-museo-cinema | 5 | 37 (provvisorio) | 46 | 0 | 2 |
+| 19/12 | FEED | 2026-12-19-ogr-pop-up-market | 3 | 42 (provvisorio) | 35 | 1 | 1 |
 | 19/12 | STORY | 2026-12-19-storia-cabaret-di-natale | 1 | 186 (provvisorio) | 236 | n.d. | 1 |
 | 19/12 | STORY | 2026-12-19-storia-ludoday | 1 | 34 (provvisorio) | 37 | n.d. | 0 |
 | 19/12 | STORY | 2026-12-19-storia-operaio-logistica | 1 | 28 (provvisorio) | 32 | n.d. | 0 |
-| 20/12 | FEED | 2026-12-20-gita-9-valentino | 1 | 13 (provvisorio) | 23 | 0 | 0 |
-| 20/12 | FEED | 2026-12-20-scendi-qui-stratta | 1 | 7 (provvisorio) | 11 | 0 | 0 |
+| 20/12 | FEED | 2026-12-20-gita-9-valentino | 2 | 15 (provvisorio) | 25 | 0 | 0 |
+| 20/12 | FEED | 2026-12-20-scendi-qui-stratta | 2 | 9 (provvisorio) | 13 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -185,7 +185,7 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | 10/12 | STORY | 2026-12-10-consigli-weekend | 1 | 23 (provvisorio) | 27 | n.d. | 0 |
 | 10/12 | FEED | 2026-12-10-biblioteca-centrale | 7 | 74 (mediana 32) | 131 | 0 | 0 |
 | 11/12 | STORY | 2026-12-11-biblioteca-apre | 1 | 105 (provvisorio) | 136 | n.d. | 1 |
-| 11/12 | REELS | 2026-12-11-reel-percorso | 7 | 64 (mediana 51) | 88 | 0 | 0 |
+| 11/12 | REELS | 2026-12-11-reel-percorso | 7 | 64 (mediana 56) | 88 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-storia-tram-storico | 1 | 31 (provvisorio) | 41 | n.d. | 0 |
 | 12/12 | FEED | 2026-12-11-babbi-natale | 7 | 32 (mediana 32) | 53 | 0 | 0 |
 | 12/12 | STORY | 2026-12-12-cremonini-oggi | 1 | 27 (provvisorio) | 33 | n.d. | 0 |
@@ -197,12 +197,12 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | Giorno | Post | Età misura | Reazioni | Commenti | Condivisioni |
 |---|---|---|---|---|---|
 | 14/12 | 2026-12-14-concerti-inalpi | 7 | 0 | 0 | 0 |
-| 15/12 | https://www.facebook.com/reel/1193213186540337/ | 6 | 0 | 0 | 0 |
-| 16/12 | 2026-12-16-scendi-qui-fiorio | 5 | 0 | 0 | 0 |
-| 17/12 | 2026-12-17-trex-museo-cinema | 4 | 0 | 0 | 0 |
-| 19/12 | 2026-12-19-ogr-pop-up-market | 2 | 0 | 0 | 0 |
-| 20/12 | 2026-12-20-gita-9-valentino | 1 | 0 | 0 | 0 |
-| 20/12 | 2026-12-20-scendi-qui-stratta | 1 | 0 | 0 | 0 |
+| 15/12 | https://www.facebook.com/reel/1193213186540337/ | 7 | 0 | 0 | 0 |
+| 16/12 | 2026-12-16-scendi-qui-fiorio | 6 | 0 | 0 | 0 |
+| 17/12 | 2026-12-17-trex-museo-cinema | 5 | 0 | 0 | 0 |
+| 19/12 | 2026-12-19-ogr-pop-up-market | 3 | 0 | 0 | 0 |
+| 20/12 | 2026-12-20-gita-9-valentino | 2 | 0 | 0 | 0 |
+| 20/12 | 2026-12-20-scendi-qui-stratta | 2 | 0 | 0 | 0 |
 
 ## Sito (14/12–20/12)
 

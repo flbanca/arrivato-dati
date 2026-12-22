@@ -1,6 +1,6 @@
 {
   "data": "2026-12-19",
-  "elaborato": "2026-12-20",
+  "elaborato": "2026-12-21",
   "righe": [
     {
       "Event": "Impression",
@@ -23,8 +23,8 @@
     {
       "Event": "Page view",
       "Source Type": "App referrer",
-      "conteggi": 3,
-      "unici": 3
+      "conteggi": 4,
+      "unici": 4
     },
     {
       "Event": "Page view",
