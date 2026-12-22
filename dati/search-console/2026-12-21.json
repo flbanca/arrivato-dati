@@ -7,6 +7,16 @@
           "clic": 0,
           "country": "ita",
           "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/1692/",
+          "posizione": 20.0,
+          "query": "1692"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
           "device": "MOBILE",
           "impressioni": 3,
           "page": "https://arriva-to.it/fermate/1692/",
@@ -288,7 +298,7 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 116,
+          "impressioni": 120,
           "page": "https://arriva-to.it/",
           "posizione": 7.16
         },
@@ -316,9 +326,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 13,
+          "impressioni": 14,
           "page": "https://arriva-to.it/fermate/1692/",
-          "posizione": 8.69
+          "posizione": 9.5
         },
         {
           "clic": 0,
@@ -464,6 +474,13 @@
           "impressioni": 2,
           "page": "https://www.instagram.com/p/Df2QuKUAST_/",
           "posizione": 9.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Df2ax4VA-nq/",
+          "posizione": 44.0
         },
         {
           "clic": 0,
