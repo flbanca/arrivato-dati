@@ -118,9 +118,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 45,
+          "impressioni": 46,
           "page": "https://arriva-to.it/",
-          "posizione": 6.71,
+          "posizione": 6.7,
           "query": "arrivi in fermata gtt"
         },
         {
@@ -208,9 +208,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "DESKTOP",
-          "impressioni": 2,
+          "impressioni": 5,
           "page": "https://arriva-to.it/fermate/590/",
-          "posizione": 12.0,
+          "posizione": 11.6,
           "query": "fermata 590"
         },
         {
@@ -378,9 +378,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 186,
+          "impressioni": 187,
           "page": "https://arriva-to.it/",
-          "posizione": 6.95
+          "posizione": 6.94
         },
         {
           "clic": 0,
@@ -483,9 +483,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 5,
           "page": "https://arriva-to.it/fermate/590/",
-          "posizione": 12.0
+          "posizione": 11.6
         },
         {
           "clic": 0,
