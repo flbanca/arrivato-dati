@@ -1,0 +1,43 @@
+{
+  "data": "2026-12-22",
+  "righe": [
+    {
+      "annuncio": "B · Avviso quando scendere",
+      "azioni": {
+        "landing_page_view": 24,
+        "link_click": 26,
+        "omni_landing_page_view": 24,
+        "onsite_conversion.post_net_like": 2,
+        "page_engagement": 223,
+        "post_engagement": 223,
+        "post_interaction_gross": 2,
+        "post_interaction_net": 2,
+        "post_reaction": 2,
+        "video_view": 195
+      },
+      "campagna": "Download Android dicembre",
+      "clic": 48,
+      "clic_link": 26,
+      "copertura": 895,
+      "id": "52564157965971",
+      "impressioni": 925,
+      "spesa": 2.0
+    },
+    {
+      "annuncio": "A · Attesa alla fermata",
+      "azioni": {
+        "page_engagement": 1,
+        "post_engagement": 1,
+        "video_view": 1
+      },
+      "campagna": "Download Android dicembre",
+      "clic": 0,
+      "clic_link": 0,
+      "copertura": 3,
+      "id": "52564157966371",
+      "impressioni": 3,
+      "spesa": 0.01
+    }
+  ],
+  "valuta": "EUR"
+}
