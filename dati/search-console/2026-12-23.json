@@ -1,0 +1,536 @@
+{
+  "data": "2026-12-23",
+  "siti": {
+    "https://arriva-to.it/": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 8,
+          "page": "https://arriva-to.it/fermate/1738/",
+          "posizione": 6.62,
+          "query": "1738 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 4,
+          "page": "https://arriva-to.it/fermate/2269/",
+          "posizione": 6.75,
+          "query": "2269 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/2300/",
+          "posizione": 8.0,
+          "query": "2300 gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.0,
+          "query": "arrivi fermata gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 9.0,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 10,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.2,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 3,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.67,
+          "query": "arrivi in fermata gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 58,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.9,
+          "query": "arrivi in fermata gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 5,
+          "page": "https://arriva-to.it/fermate/1418/",
+          "posizione": 8.8,
+          "query": "fermata 1418"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 3,
+          "page": "https://arriva-to.it/fermate/1857/",
+          "posizione": 7.0,
+          "query": "fermata 1857"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/fermate/2300/",
+          "posizione": 11.0,
+          "query": "fermata 2300"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/2604/",
+          "posizione": 11.0,
+          "query": "fermata 2604"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/3678/",
+          "posizione": 8.0,
+          "query": "fermata 3678"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 4,
+          "page": "https://arriva-to.it/fermate/478/",
+          "posizione": 8.0,
+          "query": "fermata 478"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/532/",
+          "posizione": 10.0,
+          "query": "fermata 532"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/fermate/3324/",
+          "posizione": 10.5,
+          "query": "fermata massaua cap"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/208/",
+          "posizione": 9.0,
+          "query": "fermata rossini 208"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/fermate/1857/",
+          "posizione": 4.0,
+          "query": "gtt 1857"
+        },
+        {
+          "clic": 0,
+          "country": "fra",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.0,
+          "query": "gtt arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "gbr",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.0,
+          "query": "gtt arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 11,
+          "page": "https://arriva-to.it/",
+          "posizione": 8.55,
+          "query": "gtt arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 3,
+          "page": "https://arriva-to.it/",
+          "posizione": 9.0,
+          "query": "gtt arrivi in fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.0,
+          "query": "gtt fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 33.0,
+          "query": "gtt tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.0,
+          "query": "quando passa il bus"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 111,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.39
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 6,
+          "page": "https://arriva-to.it/fermate/1418/",
+          "posizione": 8.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 11,
+          "page": "https://arriva-to.it/fermate/1738/",
+          "posizione": 6.55
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 8,
+          "page": "https://arriva-to.it/fermate/1857/",
+          "posizione": 5.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/208/",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 5,
+          "page": "https://arriva-to.it/fermate/2149/",
+          "posizione": 8.6
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 5,
+          "page": "https://arriva-to.it/fermate/2269/",
+          "posizione": 6.8
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 7,
+          "page": "https://arriva-to.it/fermate/2300/",
+          "posizione": 8.57
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/2604/",
+          "posizione": 11.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/3186/",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://arriva-to.it/fermate/3324/",
+          "posizione": 10.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 6,
+          "page": "https://arriva-to.it/fermate/3587/",
+          "posizione": 6.17
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/3678/",
+          "posizione": 8.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/4079/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 6,
+          "page": "https://arriva-to.it/fermate/478/",
+          "posizione": 8.33
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://arriva-to.it/fermate/532/",
+          "posizione": 8.33
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/590/",
+          "posizione": 11.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/827/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://arriva-to.it/fermate/847/",
+          "posizione": 11.0
+        }
+      ]
+    },
+    "https://arrivato.flbanca.it/": {
+      "dettaglio": [],
+      "pagine": []
+    },
+    "sc-creator-profile:instagram.com/arrivato.app": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgX67bvRQkG/",
+          "posizione": 7.0,
+          "query": "gtt torino passaggi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Df2QuKUAST_/",
+          "posizione": 9.0,
+          "query": "quando passa il bus"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/arrivato.app/",
+          "posizione": 8.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Df-K8Kgl81d/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Df2QuKUAST_/",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Df9jfHJl9ls/",
+          "posizione": 5.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Dg4q6X4DvFl/",
+          "posizione": 6.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Dg5ZJZxlHkp/",
+          "posizione": 11.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgPlAKpDUKI/",
+          "posizione": 11.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgkBHZ6jHkW/",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DhBHi50m3MV/",
+          "posizione": 7.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DhDE4gzDpiN/",
+          "posizione": 6.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DhLauWfCWty/",
+          "posizione": 11.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://www.instagram.com/reel/DgFVRjPjcza/",
+          "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgNnuAQo72m/",
+          "posizione": 7.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://www.instagram.com/reel/DgX67bvRQkG/",
+          "posizione": 5.33
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DhN_k9pizPN/",
+          "posizione": 5.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "data": "2026-12-23",
+  "righe": [
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "l.instagram.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/fermate/1331/",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 5,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 5
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/fermate/1198/",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 3,
+      "percorso": "/privacy.html",
+      "provenienza": "",
+      "visite": 3
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "www.google.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/fermate/1193/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "DE",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 10,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 10
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/fermate/1192/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/fermate/1199/",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 13,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 13
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/fermate/1330/",
+      "provenienza": "",
+      "visite": 1
+    }
+  ]
+}
