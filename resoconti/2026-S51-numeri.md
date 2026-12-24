@@ -256,6 +256,5 @@ Nessuna.
 
 ## Post da approvare (21/12–27/12)
 
-- 24/12 alle 16:00: 2026-12-24-storia-feste-vigilia. Da controllare: confermare con il comunicato GTT delle feste che il 24/12 il servizio serale finisce prima, ok alla storia.
 - 25/12 alle 10:00: 2026-12-25-storia-feste-natale. Da controllare: confermare con il comunicato GTT che il 25/12 vale l’orario festivo, ok alla storia.
 - 26/12 alle 10:00: 2026-12-26-storia-feste-stefano. Da controllare: confermare con il comunicato GTT che il 26/12 vale l’orario festivo, ok alla storia.
