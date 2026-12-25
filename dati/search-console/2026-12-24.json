@@ -87,6 +87,16 @@
           "clic": 0,
           "country": "ita",
           "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 5,
+          "page": "https://arriva-to.it/fermate/827/",
+          "posizione": 14.2,
+          "query": "fermata 826"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
           "device": "MOBILE",
           "impressioni": 1,
           "page": "https://arriva-to.it/",
@@ -210,6 +220,13 @@
           "impressioni": 1,
           "page": "https://arriva-to.it/fermate/590/",
           "posizione": 10.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 5,
+          "page": "https://arriva-to.it/fermate/827/",
+          "posizione": 14.2
         }
       ]
     },
@@ -275,6 +292,13 @@
           "impressioni": 1,
           "page": "https://www.instagram.com/p/DgSxRxXjk20/",
           "posizione": 8.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Dgp8aXDmitV/",
+          "posizione": 2.0
         },
         {
           "clic": 0,
