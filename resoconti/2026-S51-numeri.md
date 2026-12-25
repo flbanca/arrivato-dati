@@ -164,12 +164,12 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 16/12 | STORY | 2026-12-16-trex-storia | 1 | 100 (provvisorio) | 139 | n.d. | 1 |
 | 16/12 | FEED | 2026-12-16-scendi-qui-fiorio | 7 | 39 (mediana 32) | 69 | 0 | 0 |
 | 17/12 | FEED | 2026-12-17-trex-museo-cinema | 7 | 40 (mediana 32) | 51 | 0 | 2 |
-| 19/12 | FEED | 2026-12-19-ogr-pop-up-market | 5 | 50 (provvisorio) | 41 | 1 | 1 |
+| 19/12 | FEED | 2026-12-19-ogr-pop-up-market | 6 | 50 (provvisorio) | 41 | 1 | 1 |
 | 19/12 | STORY | 2026-12-19-storia-cabaret-di-natale | 1 | 186 (provvisorio) | 236 | n.d. | 1 |
 | 19/12 | STORY | 2026-12-19-storia-ludoday | 1 | 34 (provvisorio) | 37 | n.d. | 0 |
 | 19/12 | STORY | 2026-12-19-storia-operaio-logistica | 1 | 28 (provvisorio) | 32 | n.d. | 0 |
-| 20/12 | FEED | 2026-12-20-gita-9-valentino | 4 | 22 (provvisorio) | 36 | 0 | 0 |
-| 20/12 | FEED | 2026-12-20-scendi-qui-stratta | 4 | 15 (provvisorio) | 21 | 0 | 0 |
+| 20/12 | FEED | 2026-12-20-gita-9-valentino | 5 | 23 (provvisorio) | 38 | 0 | 0 |
+| 20/12 | FEED | 2026-12-20-scendi-qui-stratta | 5 | 15 (provvisorio) | 21 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -200,9 +200,9 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | 15/12 | https://www.facebook.com/reel/1193213186540337/ | 7 | 0 | 0 | 0 |
 | 16/12 | 2026-12-16-scendi-qui-fiorio | 7 | 0 | 0 | 0 |
 | 17/12 | 2026-12-17-trex-museo-cinema | 7 | 0 | 0 | 0 |
-| 19/12 | 2026-12-19-ogr-pop-up-market | 5 | 0 | 0 | 0 |
-| 20/12 | 2026-12-20-gita-9-valentino | 4 | 0 | 0 | 0 |
-| 20/12 | 2026-12-20-scendi-qui-stratta | 4 | 0 | 0 | 0 |
+| 19/12 | 2026-12-19-ogr-pop-up-market | 6 | 0 | 0 | 0 |
+| 20/12 | 2026-12-20-gita-9-valentino | 5 | 0 | 0 | 0 |
+| 20/12 | 2026-12-20-scendi-qui-stratta | 5 | 0 | 0 | 0 |
 
 ## Sito (14/12–20/12)
 
