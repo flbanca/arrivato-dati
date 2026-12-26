@@ -164,12 +164,12 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 16/12 | STORY | 2026-12-16-trex-storia | 1 | 100 (provvisorio) | 139 | n.d. | 1 |
 | 16/12 | FEED | 2026-12-16-scendi-qui-fiorio | 7 | 39 (mediana 32) | 69 | 0 | 0 |
 | 17/12 | FEED | 2026-12-17-trex-museo-cinema | 7 | 40 (mediana 32) | 51 | 0 | 2 |
-| 19/12 | FEED | 2026-12-19-ogr-pop-up-market | 6 | 51 (provvisorio) | 42 | 1 | 1 |
+| 19/12 | FEED | 2026-12-19-ogr-pop-up-market | 7 | 55 (mediana 32) | 46 | 1 | 1 |
 | 19/12 | STORY | 2026-12-19-storia-cabaret-di-natale | 1 | 186 (provvisorio) | 236 | n.d. | 1 |
 | 19/12 | STORY | 2026-12-19-storia-ludoday | 1 | 34 (provvisorio) | 37 | n.d. | 0 |
 | 19/12 | STORY | 2026-12-19-storia-operaio-logistica | 1 | 28 (provvisorio) | 32 | n.d. | 0 |
-| 20/12 | FEED | 2026-12-20-gita-9-valentino | 5 | 24 (provvisorio) | 40 | 0 | 0 |
-| 20/12 | FEED | 2026-12-20-scendi-qui-stratta | 5 | 16 (provvisorio) | 23 | 0 | 0 |
+| 20/12 | FEED | 2026-12-20-gita-9-valentino | 6 | 28 (provvisorio) | 44 | 0 | 0 |
+| 20/12 | FEED | 2026-12-20-scendi-qui-stratta | 6 | 20 (provvisorio) | 27 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
@@ -200,9 +200,9 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 | 15/12 | https://www.facebook.com/reel/1193213186540337/ | 7 | 0 | 0 | 0 |
 | 16/12 | 2026-12-16-scendi-qui-fiorio | 7 | 0 | 0 | 0 |
 | 17/12 | 2026-12-17-trex-museo-cinema | 7 | 0 | 0 | 0 |
-| 19/12 | 2026-12-19-ogr-pop-up-market | 6 | 0 | 0 | 0 |
-| 20/12 | 2026-12-20-gita-9-valentino | 5 | 0 | 0 | 0 |
-| 20/12 | 2026-12-20-scendi-qui-stratta | 5 | 0 | 0 | 0 |
+| 19/12 | 2026-12-19-ogr-pop-up-market | 7 | 0 | 0 | 0 |
+| 20/12 | 2026-12-20-gita-9-valentino | 6 | 0 | 0 | 0 |
+| 20/12 | 2026-12-20-scendi-qui-stratta | 6 | 0 | 0 | 0 |
 
 ## Sito (14/12–20/12)
 
@@ -256,5 +256,4 @@ Nessuna.
 
 ## Post da approvare (21/12–27/12)
 
-- 25/12 alle 10:00: 2026-12-25-storia-feste-natale. Da controllare: confermare con il comunicato GTT che il 25/12 vale l’orario festivo, ok alla storia.
 - 26/12 alle 10:00: 2026-12-26-storia-feste-stefano. Da controllare: confermare con il comunicato GTT che il 26/12 vale l’orario festivo, ok alla storia.

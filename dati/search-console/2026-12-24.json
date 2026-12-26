@@ -58,9 +58,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 21,
+          "impressioni": 22,
           "page": "https://arriva-to.it/",
-          "posizione": 7.24,
+          "posizione": 7.23,
           "query": "arrivi in fermata gtt"
         },
         {
@@ -88,9 +88,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "DESKTOP",
-          "impressioni": 5,
+          "impressioni": 6,
           "page": "https://arriva-to.it/fermate/827/",
-          "posizione": 14.2,
+          "posizione": 20.0,
           "query": "fermata 826"
         },
         {
@@ -138,9 +138,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 11,
+          "impressioni": 12,
           "page": "https://arriva-to.it/",
-          "posizione": 6.91,
+          "posizione": 6.92,
           "query": "gtt arrivi in fermata"
         },
         {
@@ -168,9 +168,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 54,
+          "impressioni": 57,
           "page": "https://arriva-to.it/",
-          "posizione": 7.24
+          "posizione": 7.23
         },
         {
           "clic": 0,
@@ -182,7 +182,7 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 1,
+          "impressioni": 2,
           "page": "https://arriva-to.it/fermate/2149/",
           "posizione": 9.0
         },
@@ -224,9 +224,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 5,
+          "impressioni": 6,
           "page": "https://arriva-to.it/fermate/827/",
-          "posizione": 14.2
+          "posizione": 20.0
         }
       ]
     },
@@ -245,6 +245,16 @@
           "page": "https://www.instagram.com/reel/Dg0PkzPTtWi/",
           "posizione": 1.0,
           "query": "calcola percorso mezzi pubblici"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/Dg0PkzPTtWi/",
+          "posizione": 6.0,
+          "query": "come muoversi a torino"
         },
         {
           "clic": 0,
@@ -275,9 +285,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 1,
+          "impressioni": 2,
           "page": "https://www.instagram.com/p/Df9jfHJl9ls/",
-          "posizione": 10.0
+          "posizione": 8.0
         },
         {
           "clic": 0,
@@ -304,15 +314,22 @@
           "clic": 0,
           "ctr": 0.0,
           "impressioni": 1,
+          "page": "https://www.instagram.com/p/DhBHi50m3MV/",
+          "posizione": 1.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
           "page": "https://www.instagram.com/p/DhDE4gzDpiN/",
           "posizione": 1.0
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://www.instagram.com/reel/Dg0PkzPTtWi/",
-          "posizione": 1.0
+          "posizione": 2.67
         }
       ]
     }
