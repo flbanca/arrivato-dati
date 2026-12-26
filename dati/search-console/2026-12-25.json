@@ -58,9 +58,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 32,
+          "impressioni": 33,
           "page": "https://arriva-to.it/",
-          "posizione": 6.66,
+          "posizione": 6.64,
           "query": "gtt arrivi in fermata"
         },
         {
@@ -88,9 +88,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 92,
+          "impressioni": 93,
           "page": "https://arriva-to.it/",
-          "posizione": 6.96
+          "posizione": 6.95
         }
       ]
     },
