@@ -1,0 +1,101 @@
+{
+  "data": "2026-12-26",
+  "righe": [
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/android.html",
+      "provenienza": "flbanca.github.io",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/155-anni-di-tram-27-dicembre-2026.html",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "l.facebook.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/privacy.html",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 4,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 4
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 3,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 3
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/privacy.html",
+      "provenienza": "www.google.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "tablet",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 17,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 17
+    }
+  ]
+}

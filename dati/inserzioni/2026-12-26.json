@@ -1,0 +1,44 @@
+{
+  "data": "2026-12-26",
+  "righe": [
+    {
+      "annuncio": "Cosa succede a Torino, e come arrivarci",
+      "azioni": {
+        "link_click": 29,
+        "onsite_conversion.post_net_like": 2,
+        "page_engagement": 52,
+        "post_engagement": 52,
+        "post_interaction_gross": 2,
+        "post_interaction_net": 2,
+        "post_reaction": 2,
+        "video_view": 21
+      },
+      "campagna": "Follower Instagram dicembre",
+      "clic": 29,
+      "clic_link": 29,
+      "copertura": 776,
+      "id": "52562461564571",
+      "impressioni": 825,
+      "spesa": 2.7
+    },
+    {
+      "annuncio": "B · Avviso quando scendere",
+      "azioni": {
+        "landing_page_view": 20,
+        "link_click": 24,
+        "omni_landing_page_view": 20,
+        "page_engagement": 232,
+        "post_engagement": 232,
+        "video_view": 208
+      },
+      "campagna": "Download Android dicembre",
+      "clic": 40,
+      "clic_link": 24,
+      "copertura": 876,
+      "id": "52564157965971",
+      "impressioni": 879,
+      "spesa": 1.5
+    }
+  ],
+  "valuta": "EUR"
+}
