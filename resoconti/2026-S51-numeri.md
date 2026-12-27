@@ -168,7 +168,7 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 19/12 | STORY | 2026-12-19-storia-cabaret-di-natale | 1 | 186 (provvisorio) | 236 | n.d. | 1 |
 | 19/12 | STORY | 2026-12-19-storia-ludoday | 1 | 34 (provvisorio) | 37 | n.d. | 0 |
 | 19/12 | STORY | 2026-12-19-storia-operaio-logistica | 1 | 28 (provvisorio) | 32 | n.d. | 0 |
-| 20/12 | FEED | 2026-12-20-gita-9-valentino | 7 | 32 (mediana 32) | 48 | 0 | 0 |
+| 20/12 | FEED | 2026-12-20-gita-9-valentino | 7 | 33 (mediana 32) | 49 | 0 | 0 |
 | 20/12 | FEED | 2026-12-20-scendi-qui-stratta | 7 | 23 (mediana 32) | 31 | 0 | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
