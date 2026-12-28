@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-26",
+  "elaborato": "2026-12-27",
+  "righe": [
+    {
+      "Event": "Impression",
+      "Source Type": "App Store browse",
+      "conteggi": 3,
+      "unici": 2
+    },
+    {
+      "Event": "Impression",
+      "Source Type": "App Store search",
+      "conteggi": 12,
+      "unici": 10
+    }
+  ]
+}

@@ -28,9 +28,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 10,
+          "impressioni": 11,
           "page": "https://arriva-to.it/",
-          "posizione": 5.2,
+          "posizione": 5.18,
           "query": "arrivi in fermata"
         },
         {
@@ -38,9 +38,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 1,
+          "impressioni": 3,
           "page": "https://arriva-to.it/",
-          "posizione": 6.0,
+          "posizione": 9.67,
           "query": "arrivi in fermata gtt"
         },
         {
@@ -88,9 +88,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 30,
+          "impressioni": 35,
           "page": "https://arriva-to.it/",
-          "posizione": 7.6,
+          "posizione": 7.63,
           "query": "gtt arrivi in fermata"
         },
         {
@@ -158,9 +158,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 74,
+          "impressioni": 82,
           "page": "https://arriva-to.it/",
-          "posizione": 8.22
+          "posizione": 8.23
         }
       ]
     },
@@ -216,18 +216,48 @@
           "ctr": 0.0,
           "device": "MOBILE",
           "impressioni": 1,
+          "page": "https://www.instagram.com/reel/Dg-iwQDz8rk/",
+          "posizione": 7.0,
+          "query": "percorso linea 4 torino mappa"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgNnuAQo72m/",
+          "posizione": 5.0,
+          "query": "percorso tram 4 torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
           "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
           "posizione": 6.0,
           "query": "qi lin"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DhDE4gzDpiN/",
+          "posizione": 23.0,
+          "query": "t. rex vs. t. rex. da fossili a icone del cinema"
         }
       ],
       "pagine": [
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://www.instagram.com/p/Df9jfHJl9ls/",
-          "posizione": 8.0
+          "posizione": 6.67
         },
         {
           "clic": 0,
@@ -298,6 +328,20 @@
           "impressioni": 1,
           "page": "https://www.instagram.com/p/DhTJGw3j9OW/",
           "posizione": 11.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/Dg-iwQDz8rk/",
+          "posizione": 7.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgNnuAQo72m/",
+          "posizione": 5.0
         },
         {
           "clic": 0,
