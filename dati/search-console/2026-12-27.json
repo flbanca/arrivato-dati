@@ -135,6 +135,16 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "DESKTOP",
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgkBHZ6jHkW/",
+          "posizione": 7.0,
+          "query": "mercati torino domenica"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
           "impressioni": 1,
           "page": "https://www.instagram.com/p/DhLauWfCWty/",
           "posizione": 1.0,
@@ -204,16 +214,16 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 1,
+          "impressioni": 3,
           "page": "https://www.instagram.com/p/DgkBHZ6jHkW/",
-          "posizione": 5.0
+          "posizione": 6.33
         },
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 3,
+          "impressioni": 4,
           "page": "https://www.instagram.com/p/Dgme_WJl9bl/",
-          "posizione": 9.0
+          "posizione": 8.75
         },
         {
           "clic": 0,

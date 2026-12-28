@@ -168,8 +168,8 @@ Giorni con dati dell'account: 7 su 7 (settimana prima: 7 su 7).
 
 |  | Questa settimana | Settimana prima | Variazione |
 |---|---|---|---|
-| Copertura (somma dei giorni) | 7322 | 8070 | -9% |
-| Visite al profilo | 138 | 214 | -36% |
+| Copertura (somma dei giorni) | 7335 | 8070 | -9% |
+| Visite al profilo | 139 | 214 | -35% |
 | Tocchi sul link | 55 | 117 | -53% |
 | Follower a fine settimana (contati alle 7 del giorno dopo) | 164 | 135 |  |
 
@@ -193,7 +193,7 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 26/12 | FEED | 2026-12-26-155-anni-tram | 2 | 18 (provvisorio) | 28 | 0 | 0 |
 | 26/12 | STORY | 2026-12-26-storia-leggere-le-stelle | 1 | 39 (provvisorio) | 55 | n.d. | 0 |
 | 27/12 | FEED | 2026-12-27-novita-mappa | 1 | 8 (provvisorio) | 10 | 0 | 0 |
-| 27/12 | STORY | 2026-12-27-novita-mappa-storia | 1 | 34 (provvisorio) | 45 | n.d. | 0 |
+| 27/12 | STORY | 2026-12-27-novita-mappa-storia | 1 | 34 (provvisorio) | 46 | n.d. | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
 
