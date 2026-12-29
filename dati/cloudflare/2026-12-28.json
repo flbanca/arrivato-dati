@@ -1,0 +1,69 @@
+{
+  "data": "2026-12-28",
+  "righe": [
+    {
+      "dispositivo": "desktop",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/jam-popolare-off-topic-6-gennaio-2027.html",
+      "provenienza": "flbanca.github.io",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/capodanno-pala-gianni-asti-2027.html",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "FI",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "l.facebook.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/alessandro-pessoli-gam-dicembre-2026.html",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 4,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 4
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 7,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 7
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 14,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 14
+    }
+  ]
+}

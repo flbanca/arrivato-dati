@@ -38,19 +38,29 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 12,
+          "impressioni": 14,
           "page": "https://arriva-to.it/",
-          "posizione": 5.0,
+          "posizione": 5.07,
           "query": "arrivi in fermata"
         },
         {
           "clic": 0,
           "country": "ita",
           "ctr": 0.0,
-          "device": "MOBILE",
+          "device": "DESKTOP",
           "impressioni": 1,
           "page": "https://arriva-to.it/",
-          "posizione": 4.0,
+          "posizione": 6.0,
+          "query": "arrivi in fermata gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 7,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.71,
           "query": "arrivi in fermata gtt"
         },
         {
@@ -78,9 +88,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "DESKTOP",
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/",
-          "posizione": 8.0,
+          "posizione": 6.67,
           "query": "gtt arrivi in fermata"
         },
         {
@@ -88,10 +98,30 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 21,
+          "impressioni": 30,
           "page": "https://arriva-to.it/",
-          "posizione": 7.19,
+          "posizione": 7.2,
           "query": "gtt arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 8.0,
+          "query": "gtt arrivi in fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 6,
+          "page": "https://arriva-to.it/",
+          "posizione": 8.33,
+          "query": "gtt arrivi in fermata in tempo reale"
         },
         {
           "clic": 0,
@@ -108,9 +138,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 55,
+          "impressioni": 82,
           "page": "https://arriva-to.it/",
-          "posizione": 6.89
+          "posizione": 6.99
         }
       ]
     },
@@ -120,6 +150,16 @@
     },
     "sc-creator-profile:instagram.com/arrivato.app": {
       "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DhBHi50m3MV/",
+          "posizione": 30.0,
+          "query": "caffè florio"
+        },
         {
           "clic": 0,
           "country": "ita",
@@ -245,6 +285,13 @@
           "impressioni": 2,
           "page": "https://www.instagram.com/p/DhBHi50m3MV/",
           "posizione": 20.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DhDE4gzDpiN/",
+          "posizione": 4.0
         },
         {
           "clic": 0,
