@@ -18,19 +18,19 @@
       "visite": 1
     },
     {
-      "dispositivo": "tablet",
-      "paese": "US",
-      "pagine_viste": 2,
-      "percorso": "/",
-      "provenienza": "m.facebook.com",
-      "visite": 2
-    },
-    {
       "dispositivo": "desktop",
       "paese": "US",
       "pagine_viste": 2,
       "percorso": "/",
       "provenienza": "www.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "tablet",
+      "paese": "US",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
       "visite": 2
     },
     {

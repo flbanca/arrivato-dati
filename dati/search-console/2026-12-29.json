@@ -108,9 +108,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "DESKTOP",
-          "impressioni": 1,
+          "impressioni": 2,
           "page": "https://arriva-to.it/",
-          "posizione": 99.0,
+          "posizione": 89.0,
           "query": "fermara"
         },
         {
@@ -198,9 +198,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 114,
+          "impressioni": 115,
           "page": "https://arriva-to.it/",
-          "posizione": 7.48
+          "posizione": 8.1
         }
       ]
     },
