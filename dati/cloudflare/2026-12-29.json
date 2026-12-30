@@ -1,0 +1,117 @@
+{
+  "data": "2026-12-29",
+  "righe": [
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "l.instagram.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "facebook.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "tablet",
+      "paese": "US",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "www.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 6,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 6
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 8,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 8
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "lm.facebook.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "tablet",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "tablet",
+      "paese": "SE",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/android.html",
+      "provenienza": "arriva-to.it",
+      "visite": 0
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "FR",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 18,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 18
+    }
+  ]
+}

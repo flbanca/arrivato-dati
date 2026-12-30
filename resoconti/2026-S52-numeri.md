@@ -186,13 +186,13 @@ Ultima misura disponibile, con la sua età. Sotto i 7 giorni è provvisoria e no
 | 22/12 | STORY | 2026-12-22-storia-schiaccianoci-biblioteca-musicale | 1 | 31 (provvisorio) | 32 | n.d. | 0 |
 | 22/12 | FEED | 2026-12-22-novita-affidabili | 7 | 29 (mediana 32) | 39 | 1 | 0 |
 | 23/12 | STORY | 2026-12-23-storia-capodanno-inalpi-arena | 1 | 29 (provvisorio) | 35 | n.d. | 0 |
-| 23/12 | FEED | 2026-12-23-avvisi | 6 | 21 (provvisorio) | 31 | 0 | 0 |
+| 23/12 | FEED | 2026-12-23-avvisi | 7 | 22 (mediana 32) | 31 | 0 | 0 |
 | 24/12 | STORY | 2026-12-24-storia-feste-vigilia | 1 | 29 (provvisorio) | 33 | n.d. | 0 |
 | 25/12 | STORY | 2026-12-25-storia-star-plus | 1 | 32 (provvisorio) | 36 | n.d. | 0 |
 | 26/12 | STORY | https://www.instagram.com/stories/arrivato.app/4060531549597079485 | 1 | 57 (provvisorio) | 83 | n.d. | 0 |
-| 26/12 | FEED | 2026-12-26-155-anni-tram | 3 | 21 (provvisorio) | 33 | 0 | 0 |
+| 26/12 | FEED | 2026-12-26-155-anni-tram | 4 | 24 (provvisorio) | 36 | 0 | 0 |
 | 26/12 | STORY | 2026-12-26-storia-leggere-le-stelle | 1 | 39 (provvisorio) | 55 | n.d. | 0 |
-| 27/12 | FEED | 2026-12-27-novita-mappa | 2 | 10 (provvisorio) | 15 | 0 | 0 |
+| 27/12 | FEED | 2026-12-27-novita-mappa | 3 | 13 (provvisorio) | 18 | 0 | 0 |
 | 27/12 | STORY | 2026-12-27-novita-mappa-storia | 1 | 34 (provvisorio) | 46 | n.d. | 0 |
 
 ### Post della settimana prima (misure a 7 giorni)
@@ -220,9 +220,9 @@ Per ogni post vale la prima misura presa ad almeno 7 giorni dalla pubblicazione.
 |---|---|---|---|---|---|
 | 21/12 | https://www.facebook.com/reel/2210161219578614/ | 7 | 0 | 0 | 0 |
 | 22/12 | 2026-12-22-novita-affidabili | 7 | 0 | 0 | 0 |
-| 23/12 | 2026-12-23-avvisi | 6 | 0 | 0 | 0 |
-| 26/12 | 2026-12-26-155-anni-tram | 3 | 0 | 0 | 0 |
-| 27/12 | 2026-12-27-novita-mappa | 2 | 0 | 0 | 0 |
+| 23/12 | 2026-12-23-avvisi | 7 | 0 | 0 | 0 |
+| 26/12 | 2026-12-26-155-anni-tram | 4 | 0 | 0 | 0 |
+| 27/12 | 2026-12-27-novita-mappa | 3 | 0 | 0 | 0 |
 
 ## Sito (21/12–27/12)
 

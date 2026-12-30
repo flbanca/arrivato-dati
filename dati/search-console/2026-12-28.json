@@ -18,9 +18,29 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 22,
+          "impressioni": 3,
           "page": "https://arriva-to.it/",
-          "posizione": 5.23,
+          "posizione": 7.0,
+          "query": "arrivi gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 66.0,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 23,
+          "page": "https://arriva-to.it/",
+          "posizione": 5.22,
           "query": "arrivi in fermata"
         },
         {
@@ -38,9 +58,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 17,
+          "impressioni": 21,
           "page": "https://arriva-to.it/",
-          "posizione": 6.71,
+          "posizione": 6.76,
           "query": "arrivi in fermata gtt"
         },
         {
@@ -78,7 +98,7 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 57,
+          "impressioni": 65,
           "page": "https://arriva-to.it/",
           "posizione": 6.89,
           "query": "gtt arrivi in fermata"
@@ -88,9 +108,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 8,
+          "impressioni": 13,
           "page": "https://arriva-to.it/",
-          "posizione": 7.25,
+          "posizione": 7.31,
           "query": "gtt arrivi in fermata in tempo reale"
         },
         {
@@ -128,9 +148,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 149,
+          "impressioni": 173,
           "page": "https://arriva-to.it/",
-          "posizione": 6.54
+          "posizione": 6.93
         },
         {
           "clic": 0,
@@ -268,9 +288,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://www.instagram.com/p/DgSxRxXjk20/",
-          "posizione": 13.0
+          "posizione": 12.33
         },
         {
           "clic": 0,
