@@ -1,0 +1,42 @@
+{
+  "data": "2026-12-29",
+  "elaborato": "2026-12-30",
+  "righe": [
+    {
+      "Device": "iPad",
+      "Download Type": "Auto-update",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "App Store search",
+      "conteggi": 13
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "App referrer",
+      "conteggi": 15
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "Web referrer",
+      "conteggi": 2
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Manual update",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Manual update",
+      "Source Type": "App referrer",
+      "conteggi": 3
+    }
+  ]
+}

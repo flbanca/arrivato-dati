@@ -1,0 +1,61 @@
+{
+  "data": "2026-12-30",
+  "righe": [
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "l.instagram.com",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 1,
+      "percorso": "/eventi/capodanno-pala-gianni-asti-2027.html",
+      "provenienza": "",
+      "visite": 1
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 3,
+      "percorso": "/",
+      "provenienza": "l.facebook.com",
+      "visite": 3
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 2,
+      "percorso": "/",
+      "provenienza": "instagram.com",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 6,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 6
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 4,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 4
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 21,
+      "percorso": "/",
+      "provenienza": "m.facebook.com",
+      "visite": 21
+    }
+  ]
+}
