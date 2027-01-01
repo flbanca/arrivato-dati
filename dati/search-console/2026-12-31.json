@@ -1,0 +1,246 @@
+{
+  "data": "2026-12-31",
+  "siti": {
+    "https://arriva-to.it/": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.0,
+          "query": "5t arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.0,
+          "query": "arrivi fermata gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.0,
+          "query": "arrivi gtt fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 9.0,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 16,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.88,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 6,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.0,
+          "query": "arrivi in fermata gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 3,
+          "page": "https://arriva-to.it/",
+          "posizione": 4.33,
+          "query": "gtt arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 12,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.5,
+          "query": "gtt arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 4,
+          "page": "https://arriva-to.it/",
+          "posizione": 8.25,
+          "query": "gtt arrivi in fermata in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 19.0,
+          "query": "gtt in tempo reale"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 2,
+          "page": "https://arriva-to.it/",
+          "posizione": 10.0,
+          "query": "gtt orari arrivi in fermata"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 69,
+          "page": "https://arriva-to.it/",
+          "posizione": 7.06
+        }
+      ]
+    },
+    "https://arrivato.flbanca.it/": {
+      "dettaglio": [],
+      "pagine": []
+    },
+    "sc-creator-profile:instagram.com/arrivato.app": {
+      "dettaglio": [
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgshLRuF8ke/",
+          "posizione": 58.0,
+          "query": "piazza solferino mercatini di natale"
+        }
+      ],
+      "pagine": [
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/arrivato.app/",
+          "posizione": 8.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Df2RPXcgquI/",
+          "posizione": 11.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Df6j7eSF5fH/",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Dg4q6X4DvFl/",
+          "posizione": 7.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgPlAKpDUKI/",
+          "posizione": 6.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 4,
+          "page": "https://www.instagram.com/p/DgQMgqnjYMF/",
+          "posizione": 8.25
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/p/DgkBHZ6jHkW/",
+          "posizione": 11.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Dgme_WJl9bl/",
+          "posizione": 1.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 3,
+          "page": "https://www.instagram.com/p/DgshLRuF8ke/",
+          "posizione": 26.67
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DhBHi50m3MV/",
+          "posizione": 1.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DhDE4gzDpiN/",
+          "posizione": 9.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DhaQCuEjgim/",
+          "posizione": 1.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgFVRjPjcza/",
+          "posizione": 28.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 2,
+          "page": "https://www.instagram.com/reel/DgNnuAQo72m/",
+          "posizione": 7.0
+        }
+      ]
+    }
+  }
+}

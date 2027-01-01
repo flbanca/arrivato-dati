@@ -38,9 +38,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 19,
+          "impressioni": 20,
           "page": "https://arriva-to.it/",
-          "posizione": 6.58,
+          "posizione": 6.65,
           "query": "arrivi in fermata"
         },
         {
@@ -128,9 +128,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 63,
+          "impressioni": 64,
           "page": "https://arriva-to.it/",
-          "posizione": 7.0,
+          "posizione": 7.02,
           "query": "gtt arrivi in fermata"
         },
         {
@@ -178,9 +178,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 144,
+          "impressioni": 147,
           "page": "https://arriva-to.it/",
-          "posizione": 7.03
+          "posizione": 7.05
         }
       ]
     },
@@ -209,6 +209,16 @@
           "page": "https://www.instagram.com/p/Dhil4hQI0io/",
           "posizione": 1.5,
           "query": "nextop"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Dgme_WJl9bl/",
+          "posizione": 9.0,
+          "query": "palazzo reale domenica gratis"
         },
         {
           "clic": 0,
@@ -294,6 +304,20 @@
           "impressioni": 2,
           "page": "https://www.instagram.com/p/Dgme_WJl9bl/",
           "posizione": 9.5
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/Dgp8aXDmitV/",
+          "posizione": 7.0
+        },
+        {
+          "clic": 0,
+          "ctr": 0.0,
+          "impressioni": 1,
+          "page": "https://www.instagram.com/p/DgshLRuF8ke/",
+          "posizione": 5.0
         },
         {
           "clic": 0,

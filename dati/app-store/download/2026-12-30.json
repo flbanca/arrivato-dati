@@ -1,0 +1,30 @@
+{
+  "data": "2026-12-30",
+  "elaborato": "2026-12-31",
+  "righe": [
+    {
+      "Device": "iPad",
+      "Download Type": "Auto-update",
+      "Source Type": "App Store search",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPad",
+      "Download Type": "Auto-update",
+      "Source Type": "App referrer",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "Auto-update",
+      "Source Type": "App referrer",
+      "conteggi": 1
+    },
+    {
+      "Device": "iPhone",
+      "Download Type": "First-time download",
+      "Source Type": "App Store browse",
+      "conteggi": 1
+    }
+  ]
+}

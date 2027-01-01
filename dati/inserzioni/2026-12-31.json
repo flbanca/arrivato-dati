@@ -1,0 +1,22 @@
+{
+  "data": "2026-12-31",
+  "righe": [
+    {
+      "annuncio": "Cosa succede a Torino, e come arrivarci",
+      "azioni": {
+        "link_click": 22,
+        "page_engagement": 58,
+        "post_engagement": 58,
+        "video_view": 36
+      },
+      "campagna": "Follower Instagram dicembre",
+      "clic": 23,
+      "clic_link": 22,
+      "copertura": 636,
+      "id": "52562461564571",
+      "impressioni": 650,
+      "spesa": 2.21
+    }
+  ],
+  "valuta": "EUR"
+}
