@@ -48,9 +48,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 16,
+          "impressioni": 21,
           "page": "https://arriva-to.it/",
-          "posizione": 6.88,
+          "posizione": 6.71,
           "query": "arrivi in fermata"
         },
         {
@@ -58,10 +58,30 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 6,
+          "impressioni": 10,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.6,
+          "query": "arrivi in fermata gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
           "page": "https://arriva-to.it/",
           "posizione": 7.0,
-          "query": "arrivi in fermata gtt"
+          "query": "arrivo in fermata gtt"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "MOBILE",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 6.0,
+          "query": "gtt arrivi"
         },
         {
           "clic": 0,
@@ -78,9 +98,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 18,
+          "impressioni": 32,
           "page": "https://arriva-to.it/",
-          "posizione": 7.39,
+          "posizione": 7.09,
           "query": "gtt arrivi in fermata"
         },
         {
@@ -88,7 +108,7 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 5,
+          "impressioni": 6,
           "page": "https://arriva-to.it/",
           "posizione": 8.0,
           "query": "gtt arrivi in fermata in tempo reale"
@@ -110,6 +130,16 @@
           "device": "DESKTOP",
           "impressioni": 1,
           "page": "https://arriva-to.it/",
+          "posizione": 8.0,
+          "query": "gtt arrivo in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
           "posizione": 19.0,
           "query": "gtt in tempo reale"
         },
@@ -118,9 +148,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://arriva-to.it/",
-          "posizione": 10.0,
+          "posizione": 9.33,
           "query": "gtt orari arrivi in fermata"
         }
       ],
@@ -128,9 +158,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 77,
+          "impressioni": 106,
           "page": "https://arriva-to.it/",
-          "posizione": 7.06
+          "posizione": 6.93
         }
       ]
     },
@@ -149,6 +179,16 @@
           "page": "https://www.instagram.com/reel/Dg0PkzPTtWi/",
           "posizione": 4.0,
           "query": "come muoversi a torino"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://www.instagram.com/reel/DgFVRjPjcza/",
+          "posizione": 28.0,
+          "query": "gtt percorso calcola"
         },
         {
           "clic": 0,

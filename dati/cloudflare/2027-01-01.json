@@ -1,0 +1,37 @@
+{
+  "data": "2027-01-01",
+  "righe": [
+    {
+      "dispositivo": "mobile",
+      "paese": "IT",
+      "pagine_viste": 6,
+      "percorso": "/",
+      "provenienza": "l.instagram.com",
+      "visite": 6
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 2,
+      "percorso": "/privacy.html",
+      "provenienza": "",
+      "visite": 2
+    },
+    {
+      "dispositivo": "desktop",
+      "paese": "US",
+      "pagine_viste": 17,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 17
+    },
+    {
+      "dispositivo": "mobile",
+      "paese": "US",
+      "pagine_viste": 1,
+      "percorso": "/",
+      "provenienza": "",
+      "visite": 1
+    }
+  ]
+}
