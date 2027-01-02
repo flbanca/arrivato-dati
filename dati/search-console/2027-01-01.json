@@ -57,6 +57,16 @@
           "clic": 0,
           "country": "ita",
           "ctr": 0.0,
+          "device": "DESKTOP",
+          "impressioni": 1,
+          "page": "https://arriva-to.it/",
+          "posizione": 9.0,
+          "query": "arrivi in fermata"
+        },
+        {
+          "clic": 0,
+          "country": "ita",
+          "ctr": 0.0,
           "device": "MOBILE",
           "impressioni": 5,
           "page": "https://arriva-to.it/",
@@ -128,9 +138,9 @@
           "country": "ita",
           "ctr": 0.0,
           "device": "MOBILE",
-          "impressioni": 26,
+          "impressioni": 28,
           "page": "https://arriva-to.it/",
-          "posizione": 6.69,
+          "posizione": 6.96,
           "query": "gtt arrivi in fermata"
         },
         {
@@ -168,9 +178,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 111,
+          "impressioni": 114,
           "page": "https://arriva-to.it/",
-          "posizione": 7.05
+          "posizione": 7.12
         }
       ]
     },
@@ -272,9 +282,9 @@
         {
           "clic": 0,
           "ctr": 0.0,
-          "impressioni": 2,
+          "impressioni": 3,
           "page": "https://www.instagram.com/reel/DgFVRjPjcza/",
-          "posizione": 9.5
+          "posizione": 9.67
         },
         {
           "clic": 0,

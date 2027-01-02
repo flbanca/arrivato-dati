@@ -1,9 +1,12 @@
 {
-  "accounts_engaged": 14,
+  "accounts_engaged": 15,
   "data": "2027-01-01",
-  "follower_alla_raccolta": 194,
-  "profile_views": 37,
-  "reach": 825,
-  "total_interactions": 266,
-  "website_clicks": 5
+  "follower_alla_raccolta": 197,
+  "non_misurati": [
+    "18123136364013985"
+  ],
+  "profile_views": 45,
+  "reach": 928,
+  "total_interactions": 269,
+  "website_clicks": 8
 }
